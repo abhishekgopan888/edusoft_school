@@ -87,6 +87,13 @@ if ($class_id == $class["id"]) {
                 <div class="box-header ptbnull"></div>
                 <div class="box-header with-border">
                     <h3 class="box-title"><i class="fa fa-users"> </i> <?php echo $this->lang->line('daily_assignment_list'); ?></h3>
+                    <?php if ($this->rbac->hasPrivilege('daily_assignment', 'can_add')) { ?>
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#addDailyAssignmentModal">
+                                <i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?>
+                            </button>
+                        </div>
+                    <?php } ?>
                 </div>
                 <div class="box-body table-responsive">                    
                     <table class="table table-striped table-bordered table-hover dailyassignmentlist" data-export-title="<?php echo $this->lang->line('daily_assignment_list')." ".$this->customlib->get_postmessage();?>">
@@ -442,8 +449,171 @@ if ($class_id == $class["id"]) {
          });
 });
 </script>
+<div class="modal fade" id="addDailyAssignmentModal" tabindex="-1" role="dialog" aria-labelledby="addDailyAssignmentLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content modal-media-content">
+            <div class="modal-header modal-media-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="box-title" id="addDailyAssignmentLabel"><?php echo $this->lang->line('add_daily_assignment'); ?></h4>
+            </div>
+            <form id="formadddaily" method="post" class="ptt10" enctype="multipart/form-data">
+                <div class="modal-body pt0 pb0">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label><?php echo $this->lang->line('class'); ?></label><small class="req"> *</small>
+                                <select class="form-control" name="modal_daily_class_id" id="modal_daily_class_id">
+                                    <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                    <?php foreach ($classlist as $class) { ?>
+                                        <option value="<?php echo $class['id']; ?>"><?php echo $class['class']; ?></option>
+                                    <?php } ?>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label><?php echo $this->lang->line('section'); ?></label><small class="req"> *</small>
+                                <select class="form-control" name="modal_daily_section_id" id="modal_daily_section_id">
+                                    <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label><?php echo $this->lang->line('student'); ?></label><small class="req"> *</small>
+                                <select class="form-control" name="modal_daily_student_session_id" id="modal_daily_student_session_id">
+                                    <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label><?php echo $this->lang->line('subject_group'); ?></label><small class="req"> *</small>
+                                <select class="form-control" name="modal_daily_subject_group_id" id="modal_daily_subject_group_id">
+                                    <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label><?php echo $this->lang->line('subject'); ?></label><small class="req"> *</small>
+                                <select class="form-control" name="modal_daily_subject_id" id="modal_daily_subject_id">
+                                    <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label><?php echo $this->lang->line('date'); ?></label><small class="req"> *</small>
+                                <input type="text" name="modal_daily_date" id="modal_daily_date" class="form-control date" value="<?php echo date($this->customlib->getSchoolDateFormat()); ?>" readonly>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label><?php echo $this->lang->line('title'); ?></label><small class="req"> *</small>
+                                <input type="text" name="modal_daily_title" id="modal_daily_title" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label><?php echo $this->lang->line('attach_document'); ?></label>
+                                <input type="file" name="userfile" id="modal_daily_file" class="form-control filestyle">
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label><?php echo $this->lang->line('description'); ?></label>
+                                <textarea name="modal_daily_description" id="modal_daily_description" rows="4" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info pull-right" data-loading-text="<i class='fa fa-spinner fa-spin '></i> <?php echo $this->lang->line('please_wait'); ?>"><?php echo $this->lang->line('save'); ?></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <script type="text/javascript">
     $(document).ready(function() {
         displayDataTable('dailyassignmentlist');
+
+        $(document).on('change', '#modal_daily_class_id', function () {
+            var class_id = $(this).val();
+            $('#modal_daily_student_session_id').html('<option value=""><?php echo $this->lang->line('select'); ?></option>');
+            $('#modal_daily_subject_group_id').html('<option value=""><?php echo $this->lang->line('select'); ?></option>');
+            $('#modal_daily_subject_id').html('<option value=""><?php echo $this->lang->line('select'); ?></option>');
+            getSectionByClass(class_id, 0, 'modal_daily_section_id');
+        });
+
+        $(document).on('change', '#modal_daily_section_id', function () {
+            var class_id = $('#modal_daily_class_id').val();
+            var section_id = $(this).val();
+            getSubjectGroup(class_id, section_id, 0, 'modal_daily_subject_group_id');
+
+            if (class_id != "" && section_id != "") {
+                var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
+                $.ajax({
+                    type: 'GET',
+                    url: base_url + 'student/getByClassAndSection',
+                    data: {'class_id': class_id, 'section_id': section_id},
+                    dataType: 'JSON',
+                    success: function (data) {
+                        $.each(data, function (i, obj) {
+                            div_data += '<option value="' + obj.student_session_id + '">' + obj.full_name + ' (' + obj.admission_no + ')</option>';
+                        });
+                        $('#modal_daily_student_session_id').html(div_data);
+                    }
+                });
+            }
+        });
+
+        $(document).on('change', '#modal_daily_subject_group_id', function () {
+            var class_id = $('#modal_daily_class_id').val();
+            var section_id = $('#modal_daily_section_id').val();
+            var subject_group_id = $(this).val();
+            getsubjectBySubjectGroup(class_id, section_id, subject_group_id, 0, 'modal_daily_subject_id');
+        });
+
+        $('#formadddaily').on('submit', function (e) {
+            e.preventDefault();
+            var $btn = $(this).find('button[type=submit]');
+            $.ajax({
+                url: "<?php echo site_url('homework/createdailyassignment'); ?>",
+                type: "POST",
+                data: new FormData(this),
+                dataType: 'json',
+                contentType: false,
+                cache: false,
+                processData: false,
+                beforeSend: function () {
+                    $btn.button('loading');
+                },
+                success: function (res) {
+                    if (res.status == "fail") {
+                        var message = "";
+                        $.each(res.error, function (index, value) {
+                            message += value;
+                        });
+                        errorMsg(message);
+                    } else {
+                        successMsg(res.message);
+                        $('#addDailyAssignmentModal').modal('hide');
+                        $('#formadddaily')[0].reset();
+                        if ($.fn.DataTable.isDataTable('.dailyassignmentlist')) {
+                            $('.dailyassignmentlist').DataTable().ajax.reload(null, false);
+                        }
+                    }
+                },
+                error: function () {
+                    errorMsg("<?php echo $this->lang->line('error_occurred_please_try_again'); ?>");
+                },
+                complete: function () {
+                    $btn.button('reset');
+                }
+            });
+        });
     });
 </script>

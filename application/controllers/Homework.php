@@ -912,6 +912,62 @@ class Homework extends Admin_Controller
         $this->load->view("layout/footer");
     }
 
+    public function createdailyassignment()
+    {
+        if (!$this->rbac->hasPrivilege('daily_assignment', 'can_add')) {
+            access_denied();
+        }
+
+        $this->form_validation->set_rules('modal_daily_class_id', $this->lang->line('class'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('modal_daily_section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('modal_daily_student_session_id', $this->lang->line('student'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('modal_daily_subject_group_id', $this->lang->line('subject_group'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('modal_daily_subject_id', $this->lang->line('subject'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('modal_daily_title', $this->lang->line('title'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('modal_daily_date', $this->lang->line('date'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('userfile', $this->lang->line('image'), 'callback_handle_upload');
+
+        if ($this->form_validation->run() == false) {
+            $msg = array(
+                'modal_daily_class_id'           => form_error('modal_daily_class_id'),
+                'modal_daily_section_id'         => form_error('modal_daily_section_id'),
+                'modal_daily_student_session_id' => form_error('modal_daily_student_session_id'),
+                'modal_daily_subject_group_id'   => form_error('modal_daily_subject_group_id'),
+                'modal_daily_subject_id'         => form_error('modal_daily_subject_id'),
+                'modal_daily_title'              => form_error('modal_daily_title'),
+                'modal_daily_date'               => form_error('modal_daily_date'),
+                'userfile'                       => form_error('userfile'),
+            );
+            $array = array('status' => 'fail', 'error' => $msg, 'message' => '');
+        } else {
+            try {
+                $img_name = $this->media_storage->fileupload("userfile", "./uploads/homework/daily_assignment/");
+                $raw_date = $this->input->post('modal_daily_date');
+                $formatted_date = !empty($raw_date)
+                    ? date('Y-m-d', $this->customlib->datetostrtotime($raw_date))
+                    : date('Y-m-d');
+
+                $data = array(
+                    'student_session_id'       => (int)$this->input->post('modal_daily_student_session_id'),
+                    'subject_group_subject_id' => (int)$this->input->post('modal_daily_subject_id'),
+                    'title'                    => $this->input->post('modal_daily_title'),
+                    'description'              => $this->input->post('modal_daily_description'),
+                    'attachment'               => $img_name,
+                    'date'                     => $formatted_date,
+                    'evaluated_by'             => NULL,
+                );
+
+                $this->homework_model->adddailyassignment($data);
+                $array = array('status' => 'success', 'error' => '', 'message' => $this->lang->line('success_message'));
+            } catch (\Throwable $e) {
+                log_message('error', 'Daily assignment create error: ' . $e->getMessage());
+                $array = array('status' => 'fail', 'error' => array('errors' => $e->getMessage()), 'message' => '');
+            }
+        }
+
+        echo json_encode($array);
+    }
+
     public function searchdailyassignment()
     {
         $class_id                 = $this->input->post('class_id');
