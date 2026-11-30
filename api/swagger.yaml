@@ -1105,13 +1105,13 @@ paths:
           schema:
             type: integer
             example: 2
-        - name: bus_id
+        - name: student_id
           in: query
           required: false
-          description: Bus / Vehicle ID (e.g. 12)
+          description: Student ID to filter student and resolve route
           schema:
-            type: string
-            example: 12
+            type: integer
+            example: 825
         - name: pickup_point_id
           in: query
           required: false

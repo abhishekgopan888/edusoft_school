@@ -314,11 +314,25 @@ class Routes extends Base
                         'schema' => ['type' => 'integer', 'example' => 2]
                     ],
                     [
-                        'name' => 'bus_id',
+                        'name' => 'student_id',
                         'in' => 'query',
                         'required' => false,
-                        'description' => 'Bus / Vehicle ID (e.g. 12)',
-                        'schema' => ['type' => 'string', 'example' => '12']
+                        'description' => 'Student ID to filter student and resolve route',
+                        'schema' => ['type' => 'integer', 'example' => 825]
+                    ],
+                    [
+                        'name' => 'pickup_point_id',
+                        'in' => 'query',
+                        'required' => false,
+                        'description' => 'Pickup Point ID to filter stop or students',
+                        'schema' => ['type' => 'integer', 'example' => 2]
+                    ],
+                    [
+                        'name' => 'search',
+                        'in' => 'query',
+                        'required' => false,
+                        'description' => 'Search student name or admission number in timeline',
+                        'schema' => ['type' => 'string', 'example' => 'KAILAS']
                     ]
                 ],
                 'responses' => [
@@ -480,21 +494,23 @@ class Routes extends Base
 
     /**
      * GET /api/routes/timeline
-     * Query: route_id (optional), bus_id (optional)
+     * Query: route_id (optional), student_id (optional), pickup_point_id (optional), search (optional)
      * Returns standalone route stop timeline in requested format
      */
     public function timeline()
     {
         $this->_check_auth([], false);
 
-        $route_id   = $this->input->get('route_id') ?? $this->input->get('routeid') ?? $this->input->get('id');
-        $bus_id     = $this->input->get('bus_id') ?? $this->input->get('vehicle_id');
+        $route_id        = $this->input->get('route_id') ?? $this->input->get('routeid') ?? $this->input->get('id');
+        $student_id      = $this->input->get('student_id') ?? $this->input->get('studentid');
+        $pickup_point_id = $this->input->get('pickup_point_id') ?? $this->input->get('pickuppointid');
+        $search          = $this->input->get('search') ?? $this->input->get('q');
 
-        // If route_id is missing, try to resolve via bus_id / vehicle_routes
-        if (empty($route_id) && !empty($bus_id) && $this->db->table_exists('vehicle_routes')) {
-            $vr = $this->db->where('vehicle_id', $bus_id)->get('vehicle_routes')->row_array();
-            if (!empty($vr['route_id'])) {
-                $route_id = (int)$vr['route_id'];
+        // If route_id is missing and student_id is provided, resolve route_id from student
+        if (empty($route_id) && !empty($student_id)) {
+            $matched_st = $this->_get_route_students(null, $pickup_point_id, null, $search, $student_id);
+            if (!empty($matched_st) && !empty($matched_st[0]['route_id'])) {
+                $route_id = (int)$matched_st[0]['route_id'];
             }
         }
         if (empty($route_id) && $this->db->table_exists('transport_route')) {
@@ -512,9 +528,9 @@ class Routes extends Base
             }
         }
 
-        $route_data = $this->_build_route_timeline($route_id, $bus_id);
+        $route_data = $this->_build_route_timeline($route_id);
 
-        $route_students = $this->_get_route_students($route_id);
+        $route_students = $this->_get_route_students($route_id, $pickup_point_id, null, $search, $student_id);
         $students_by_stop = [];
         foreach ($route_students as $st) {
             $sp_id = !empty($st['pickup_point_id']) ? $st['pickup_point_id'] : 0;
@@ -536,6 +552,7 @@ class Routes extends Base
         $response_data = [
             'route_id'                 => !empty($route_id) ? (int)$route_id : 0,
             'route_name'               => (string)$route_name,
+            'student_id'               => !empty($student_id) ? (int)$student_id : null,
             'total_students_count'     => count($route_students),
             'students'                 => $route_students,
             'routing_progress'         => $route_data['routing_progress'],
