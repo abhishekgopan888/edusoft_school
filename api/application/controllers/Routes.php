@@ -175,6 +175,61 @@ class Routes extends Base
                     '401' => ['description' => 'Unauthorized']
                 ]
             ],
+            'student_timeline' => [
+                'path' => '/api/routes/student_timeline',
+                'summary' => 'Get route-against full student timeline',
+                'description' => 'Retrieves the complete timeline of a route against its assigned students, including each student\'s stop-by-stop route timeline and chronological day-wise boarding/drop transit timeline.',
+                'http_method' => 'get',
+                'security' => [['BearerAuth' => []], ['ApiKeyAuth' => []], []],
+                'parameters' => [
+                    [
+                        'name' => 'route_id',
+                        'in' => 'query',
+                        'required' => false,
+                        'description' => 'Filter by Route ID (e.g. 2). Auto-resolved from student_id if omitted.',
+                        'schema' => ['type' => 'integer', 'example' => 2]
+                    ],
+                    [
+                        'name' => 'student_id',
+                        'in' => 'query',
+                        'required' => false,
+                        'description' => 'Filter by Student ID (e.g. 825)',
+                        'schema' => ['type' => 'integer', 'example' => 825]
+                    ],
+                    [
+                        'name' => 'search',
+                        'in' => 'query',
+                        'required' => false,
+                        'description' => 'Search student by name, admission number, or mobile',
+                        'schema' => ['type' => 'string']
+                    ],
+                    [
+                        'name' => 'date',
+                        'in' => 'query',
+                        'required' => false,
+                        'description' => 'Filter transit timeline by date (YYYY-MM-DD)',
+                        'schema' => ['type' => 'string', 'format' => 'date']
+                    ],
+                    [
+                        'name' => 'date_from',
+                        'in' => 'query',
+                        'required' => false,
+                        'description' => 'Filter transit timeline from start date (YYYY-MM-DD)',
+                        'schema' => ['type' => 'string', 'format' => 'date']
+                    ],
+                    [
+                        'name' => 'date_to',
+                        'in' => 'query',
+                        'required' => false,
+                        'description' => 'Filter transit timeline up to end date (YYYY-MM-DD)',
+                        'schema' => ['type' => 'string', 'format' => 'date']
+                    ]
+                ],
+                'responses' => [
+                    '200' => ['description' => 'Route-against student full timeline retrieved successfully'],
+                    '401' => ['description' => 'Unauthorized']
+                ]
+            ],
             'history' => [
                 'path' => '/api/routes/history',
                 'summary' => 'Get student transit and day-wise timeline history by route_id and student_id',
@@ -497,6 +552,91 @@ class Routes extends Base
         ];
 
         $this->_success('Route timeline retrieved successfully', $response_data);
+    }
+
+    /**
+     * GET /api/routes/student_timeline
+     * Full timeline of a route against its students (stop timeline + transit timeline per student)
+     */
+    public function student_timeline()
+    {
+        $this->_check_auth([], false);
+
+        $route_id   = $this->input->get('route_id') ?? $this->input->get('routeid') ?? $this->input->get('id');
+        $student_id = $this->input->get('student_id') ?? $this->input->get('studentid');
+        $search     = $this->input->get('search') ?? $this->input->get('q');
+        $date       = $this->input->get('date');
+        $date_from  = $this->input->get('date_from');
+        $date_to    = $this->input->get('date_to');
+
+        $students = $this->_get_route_students($route_id, null, null, $search, $student_id);
+
+        if (empty($route_id) && !empty($students) && !empty($students[0]['route_id'])) {
+            $route_id = (int)$students[0]['route_id'];
+        }
+        if (empty($route_id) && $this->db->table_exists('transport_route')) {
+            $r = $this->db->select('id')->order_by('id', 'ASC')->limit(1)->get('transport_route')->row_array();
+            if (!empty($r['id'])) {
+                $route_id = (int)$r['id'];
+            }
+        }
+
+        $route_name = '';
+        if (!empty($route_id) && $this->db->table_exists('transport_route')) {
+            $r = $this->db->where('id', (int)$route_id)->get('transport_route')->row_array();
+            if (!empty($r['route_title'])) {
+                $route_name = $r['route_title'];
+            }
+        }
+
+        $route_data = $this->_build_route_timeline($route_id);
+        $base_timeline = $route_data['timeline'] ?? [];
+
+        $history_result = $this->_get_student_day_wise_history(
+            $students,
+            $route_id,
+            null,
+            null,
+            $date,
+            $date_from,
+            $date_to,
+            200,
+            0
+        );
+
+        $history_by_student = [];
+        foreach (($history_result['student_history'] ?? []) as $h_item) {
+            $sid = (int)$h_item['student_id'];
+            $history_by_student[$sid][] = $h_item;
+        }
+
+        $students_timeline = [];
+        foreach ($students as $st) {
+            $sid = (int)$st['student_id'];
+            $st_pp_id = !empty($st['pickup_point_id']) ? (int)$st['pickup_point_id'] : 0;
+
+            $st_stop_timeline = [];
+            foreach ($base_timeline as $stop_item) {
+                $tl_pp_id = !empty($stop_item['pickup_point_id']) ? (int)$stop_item['pickup_point_id'] : (!empty($stop_item['stop_id']) ? (int)$stop_item['stop_id'] : 0);
+                $stop_copy = $stop_item;
+                $stop_copy['is_student_stop'] = ($st_pp_id > 0 && $tl_pp_id === $st_pp_id);
+                $st_stop_timeline[] = $stop_copy;
+            }
+
+            $st['stop_timeline']    = $st_stop_timeline;
+            $st['transit_timeline'] = $history_by_student[$sid] ?? [];
+            $students_timeline[]    = $st;
+        }
+
+        $this->_success('Route-against student full timeline retrieved successfully', [
+            'route_id'          => !empty($route_id) ? (int)$route_id : null,
+            'route_title'       => (string)$route_name,
+            'student_id'        => !empty($student_id) ? (int)$student_id : null,
+            'total_students'    => count($students_timeline),
+            'routing_progress'  => $route_data['routing_progress'] ?? 0,
+            'route_timeline'    => $base_timeline,
+            'students_timeline' => $students_timeline
+        ]);
     }
 
     /**

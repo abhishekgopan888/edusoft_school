@@ -1029,6 +1029,63 @@ paths:
         - BearerAuth: {}
         - ApiKeyAuth: {}
         - {}
+  /routes/student_timeline:
+    get:
+      summary: Get route-against student full timeline
+      description: "Retrieves the complete timeline of a route against its assigned students, including each student's stop-by-stop route timeline and chronological day-wise boarding/drop transit timeline."
+      tags:
+        - Route Management
+      security:
+        - BearerAuth: {}
+        - ApiKeyAuth: {}
+        - {}
+      parameters:
+        - name: route_id
+          in: query
+          required: false
+          description: "Filter by Route ID (e.g. 2). Auto-resolved from student_id if omitted."
+          schema:
+            type: integer
+            example: 2
+        - name: student_id
+          in: query
+          required: false
+          description: Filter by Student ID (e.g. 825)
+          schema:
+            type: integer
+            example: 825
+        - name: search
+          in: query
+          required: false
+          description: "Search student by name, admission number, or mobile"
+          schema:
+            type: string
+        - name: date
+          in: query
+          required: false
+          description: "Filter transit timeline by date (YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date
+        - name: date_from
+          in: query
+          required: false
+          description: "Filter transit timeline from start date (YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date
+        - name: date_to
+          in: query
+          required: false
+          description: "Filter transit timeline up to end date (YYYY-MM-DD)"
+          schema:
+            type: string
+            format: date
+      responses:
+        200:
+          description: Route-against student full timeline retrieved successfully
+        401:
+          description: Unauthorized
   /routes/timeline:
     get:
       summary: Get sequential stop timeline and live progress for a route
