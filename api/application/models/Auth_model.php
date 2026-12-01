@@ -542,12 +542,27 @@ class Auth_model extends CI_Model
         if ($should_query_routes && $this->db->table_exists('transport_route')) {
             $stops_by_route = [];
             if ($this->db->table_exists('route_pickup_point')) {
-                $stops_raw = $this->db->select('rpp.id as route_pickup_point_id, rpp.transport_route_id, rpp.pickup_point_id, pp.name as pickup_point_name, rpp.pickup_time, rpp.fees, rpp.destination_distance, rpp.order_number, rpp.point_type, pp.latitude, pp.longitude')
+                $has_point_type   = $this->db->field_exists('point_type', 'route_pickup_point');
+                $has_order_number = $this->db->field_exists('order_number', 'route_pickup_point');
+                $has_latitude     = $this->db->table_exists('pickup_point') && $this->db->field_exists('latitude', 'pickup_point');
+                $has_longitude    = $this->db->table_exists('pickup_point') && $this->db->field_exists('longitude', 'pickup_point');
+
+                $select_cols = 'rpp.id as route_pickup_point_id, rpp.transport_route_id, rpp.pickup_point_id, pp.name as pickup_point_name, rpp.pickup_time, rpp.fees, rpp.destination_distance';
+                $select_cols .= $has_order_number ? ', rpp.order_number' : ', 1 as order_number';
+                $select_cols .= $has_point_type ? ', rpp.point_type' : ', "stop" as point_type';
+                $select_cols .= $has_latitude ? ', pp.latitude' : ', NULL as latitude';
+                $select_cols .= $has_longitude ? ', pp.longitude' : ', NULL as longitude';
+
+                $this->db->select($select_cols)
                     ->from('route_pickup_point rpp')
                     ->join('pickup_point pp', 'pp.id = rpp.pickup_point_id', 'left')
-                    ->order_by('rpp.transport_route_id', 'ASC')
-                    ->order_by('rpp.order_number', 'ASC')
-                    ->get()->result_array();
+                    ->order_by('rpp.transport_route_id', 'ASC');
+                if ($has_order_number) {
+                    $this->db->order_by('rpp.order_number', 'ASC');
+                } else {
+                    $this->db->order_by('rpp.id', 'ASC');
+                }
+                $stops_raw = $this->db->get()->result_array();
                 foreach ($stops_raw as $sp) {
                     $tr_id = (int)$sp['transport_route_id'];
                     $stops_by_route[$tr_id][] = [
