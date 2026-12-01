@@ -1404,26 +1404,6 @@
                         }
                     },
                     {
-                        "name": "pickup_point_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Pickup Point ID to filter students by stop (e.g. 2)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 2
-                        }
-                    },
-                    {
-                        "name": "vehicle_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Vehicle ID or Bus Number (e.g. 12 or \"KL 17 Y 8989\")",
-                        "schema": {
-                            "type": "string",
-                            "example": "12"
-                        }
-                    },
-                    {
                         "name": "search",
                         "in": "query",
                         "required": false,
@@ -1431,59 +1411,6 @@
                         "schema": {
                             "type": "string",
                             "example": "KAILAS"
-                        }
-                    },
-                    {
-                        "name": "date",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter student day-wise history by exact date (YYYY-MM-DD)",
-                        "schema": {
-                            "type": "string",
-                            "format": "date",
-                            "example": "2026-11-26"
-                        }
-                    },
-                    {
-                        "name": "date_from",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter student history from start date (YYYY-MM-DD)",
-                        "schema": {
-                            "type": "string",
-                            "format": "date",
-                            "example": "2026-11-01"
-                        }
-                    },
-                    {
-                        "name": "date_to",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter student history up to end date (YYYY-MM-DD)",
-                        "schema": {
-                            "type": "string",
-                            "format": "date",
-                            "example": "2026-11-30"
-                        }
-                    },
-                    {
-                        "name": "limit",
-                        "in": "query",
-                        "required": false,
-                        "description": "Number of history records to return (default 50, max 200)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 50
-                        }
-                    },
-                    {
-                        "name": "offset",
-                        "in": "query",
-                        "required": false,
-                        "description": "Number of records to skip (default 0)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 0
                         }
                     }
                 ],
