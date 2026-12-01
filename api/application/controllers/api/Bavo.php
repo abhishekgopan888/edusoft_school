@@ -22,27 +22,6 @@ class Bavo extends Base
                         'required' => true,
                         'description' => '4-digit Student Admission No / Student ID (e.g. 1020)',
                         'schema' => ['type' => 'integer', 'example' => 1020]
-                    ],
-                    [
-                        'name' => 'route_id',
-                        'in' => 'query',
-                        'required' => false,
-                        'description' => 'Optional Route ID (auto-resolved from student transport assignment if omitted)',
-                        'schema' => ['type' => 'integer', 'example' => 2]
-                    ],
-                    [
-                        'name' => 'date',
-                        'in' => 'query',
-                        'required' => false,
-                        'description' => 'Tracking date (YYYY-MM-DD). Defaults to today.',
-                        'schema' => ['type' => 'string', 'format' => 'date', 'example' => '2026-11-27']
-                    ],
-                    [
-                        'name' => 'limit',
-                        'in' => 'query',
-                        'required' => false,
-                        'description' => 'Max records for route history and notifications (default 30, max 100)',
-                        'schema' => ['type' => 'integer', 'example' => 30]
                     ]
                 ],
                 'responses' => [
