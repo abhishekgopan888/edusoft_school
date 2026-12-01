@@ -131,7 +131,7 @@ class Attender_model extends MY_Model
     {
         $this->db->trans_start();
         $this->db->trans_strict(false);
-        if (isset($data['id'])) {
+        if (isset($data['id']) && (int)$data['id'] > 0) {
             $this->db->where('id', $data['id']);
             $this->db->update('attenders', $data);
             $message   = UPDATE_RECORD_CONSTANT . " On attenders id " . $data['id'];
@@ -143,7 +143,11 @@ class Attender_model extends MY_Model
                 $this->db->trans_rollback();
                 return false;
             }
+            return (int)$data['id'];
         } else {
+            if (isset($data['id'])) {
+                unset($data['id']);
+            }
             $this->db->insert('attenders', $data);
             $insert_id = $this->db->insert_id();
             $message   = INSERT_RECORD_CONSTANT . " On attenders id " . $insert_id;

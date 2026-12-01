@@ -254,7 +254,7 @@ $("#addattenderform").on('submit', function (e) {
                 window.location.reload(true);
             }
         },
-        error: function () { alert("An error occurred. Please try again."); $this.button('reset'); },
+        error: function () { errorMsg("An error occurred. Please try again."); $this.button('reset'); },
         complete: function () { $this.button('reset'); }
     });
 });
@@ -305,7 +305,7 @@ $("#editattenderform").on('submit', function (e) {
                 window.location.reload(true);
             }
         },
-        error: function () { alert("An error occurred. Please try again."); $this.button('reset'); },
+        error: function () { errorMsg("An error occurred. Please try again."); $this.button('reset'); },
         complete: function () { $this.button('reset'); }
     });
 });
