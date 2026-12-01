@@ -1929,10 +1929,10 @@ paths:
         - name: student_id
           in: query
           required: true
-          description: Student ID (e.g. 825)
+          description: 4-digit Student Admission No / Student ID (e.g. 1020)
           schema:
             type: integer
-            example: 825
+            example: 1020
         - name: route_id
           in: query
           required: false

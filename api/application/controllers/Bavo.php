@@ -20,8 +20,8 @@ class Bavo extends Base
                         'name' => 'student_id',
                         'in' => 'query',
                         'required' => true,
-                        'description' => 'Student ID (e.g. 825)',
-                        'schema' => ['type' => 'integer', 'example' => 825]
+                        'description' => '4-digit Student Admission No / Student ID (e.g. 1020)',
+                        'schema' => ['type' => 'integer', 'example' => 1020]
                     ],
                     [
                         'name' => 'route_id',
@@ -82,12 +82,11 @@ class Bavo extends Base
     {
         $this->_check_auth([], false);
 
-        $student_id = $this->input->get('student_id') ?? $this->input->get('studentid');
-        if (empty($student_id) || !is_numeric($student_id)) {
-            $this->_error('student_id is required and must be numeric', 400);
+        $student_id_input = trim((string)($this->input->get('student_id') ?? $this->input->get('studentid') ?? ''));
+        if ($student_id_input === '') {
+            $this->_error('student_id is required', 400);
             return;
         }
-        $student_id = (int)$student_id;
 
         $route_id_param = $this->input->get('route_id') ?? $this->input->get('routeid');
         $date           = $this->input->get('date') ? date('Y-m-d', strtotime($this->input->get('date'))) : date('Y-m-d');
@@ -137,7 +136,15 @@ class Bavo extends Base
         ->join('drivers d_vr', 'd_vr.id = vr.driver_id', 'left')
         ->join('drivers d_v', 'd_v.id = v.driver_id', 'left')
         ->join('attenders att', 'att.id = vr.attender_id', 'left')
-        ->where('s.id', $student_id)
+        ->join('users u', 'u.user_id = s.id AND u.role = "student"', 'left')
+        ->group_start()
+            ->where('s.id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
+            ->or_where('s.admission_no', $student_id_input)
+            ->or_where('s.roll_no', $student_id_input)
+            ->or_where('s.parent_id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
+            ->or_where('ss.id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
+            ->or_where('u.id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
+        ->group_end()
         ->order_by('ss.id', 'DESC')
         ->limit(1)
         ->get()->row_array();
@@ -146,6 +153,8 @@ class Bavo extends Base
             $this->_error('Student not found', 404);
             return;
         }
+
+        $student_id = (int)$student_row['student_id'];
 
         $route_id   = !empty($route_id_param) ? (int)$route_id_param : (!empty($student_row['route_id']) ? (int)$student_row['route_id'] : null);
         $vehicle_id = !empty($student_row['vehicle_id']) ? (int)$student_row['vehicle_id'] : null;
