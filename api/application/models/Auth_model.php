@@ -474,16 +474,20 @@ class Auth_model extends CI_Model
         // 2. Resolve assigned bus_id & route_id for staff (driver / attender)
         $role = '';
         $matched_driver_id = null;
-        $matched_attender_id = null;
+        $matched_attender_ids = [];
 
         if ($staff_user !== null) {
             $role = !empty($staff_user->role_name) ? strtolower($staff_user->role_name) : '';
             $name = !empty($staff_user->name) ? trim($staff_user->name) : '';
+            $first_name = $name !== '' ? explode(' ', $name)[0] : '';
 
             if ($role === 'driver' && $this->db->table_exists('drivers')) {
                 $this->db->select('id')->from('drivers');
                 if (!empty($name)) {
-                    $this->db->like('driver_name', $name);
+                    $this->db->group_start()
+                        ->like('driver_name', $name)
+                        ->or_like('driver_name', $first_name)
+                        ->group_end();
                 }
                 $drv = $this->db->limit(1)->get()->row_array();
                 if ($drv) {
@@ -506,23 +510,31 @@ class Auth_model extends CI_Model
                 }
             } elseif ($role === 'attender' && $this->db->table_exists('attenders')) {
                 $this->db->select('id')->from('attenders');
+                $this->db->group_start();
                 if (!empty($name)) {
                     $this->db->like('attender_name', $name);
+                    if (!empty($first_name) && $first_name !== $name) {
+                        $this->db->or_like('attender_name', $first_name);
+                    }
                 }
-                $att = $this->db->limit(1)->get()->row_array();
-                if ($att) {
-                    $matched_attender_id = (int)$att['id'];
-                    if ($this->db->table_exists('vehicle_routes')) {
-                        $vr = $this->db->select('vr.vehicle_id, vr.route_id, v.vehicle_no')
-                            ->from('vehicle_routes vr')
-                            ->join('vehicles v', 'v.id = vr.vehicle_id', 'left')
-                            ->where('vr.attender_id', $matched_attender_id)
-                            ->limit(1)->get()->row_array();
-                        if ($vr) {
-                            $assigned_bus_id     = !empty($vr['vehicle_id']) ? (int)$vr['vehicle_id'] : null;
-                            $assigned_bus_number = !empty($vr['vehicle_no']) ? $vr['vehicle_no'] : null;
-                            $assigned_route_id   = !empty($vr['route_id']) ? (int)$vr['route_id'] : null;
-                        }
+                if (!empty($staff_user->id)) {
+                    $this->db->or_where('note', 'Staff ID: ' . (int)$staff_user->id);
+                }
+                $this->db->group_end();
+                $att_rows = $this->db->get()->result_array();
+                foreach ($att_rows as $ar) {
+                    $matched_attender_ids[] = (int)$ar['id'];
+                }
+                if (!empty($matched_attender_ids) && $this->db->table_exists('vehicle_routes')) {
+                    $vr = $this->db->select('vr.vehicle_id, vr.route_id, v.vehicle_no')
+                        ->from('vehicle_routes vr')
+                        ->join('vehicles v', 'v.id = vr.vehicle_id', 'left')
+                        ->where_in('vr.attender_id', $matched_attender_ids)
+                        ->limit(1)->get()->row_array();
+                    if ($vr) {
+                        $assigned_bus_id     = !empty($vr['vehicle_id']) ? (int)$vr['vehicle_id'] : null;
+                        $assigned_bus_number = !empty($vr['vehicle_no']) ? $vr['vehicle_no'] : null;
+                        $assigned_route_id   = !empty($vr['route_id']) ? (int)$vr['route_id'] : null;
                     }
                 }
             }
@@ -531,7 +543,7 @@ class Auth_model extends CI_Model
         // 3. Fetch only matching route details with bus, driver, attender, and stops
         $route_details = [];
         $should_query_routes = true;
-        if ($role === 'attender' && empty($matched_attender_id)) {
+        if ($role === 'attender' && empty($matched_attender_ids)) {
             $should_query_routes = false;
         } elseif ($role === 'driver' && empty($matched_driver_id)) {
             $should_query_routes = false;
@@ -602,8 +614,8 @@ class Auth_model extends CI_Model
             ->join('drivers d_v', 'd_v.id = v.driver_id', 'left')
             ->join('attenders att', 'att.id = vr.attender_id', 'left');
 
-            if ($role === 'attender' && !empty($matched_attender_id)) {
-                $this->db->where('vr.attender_id', $matched_attender_id);
+            if ($role === 'attender' && !empty($matched_attender_ids)) {
+                $this->db->where_in('vr.attender_id', $matched_attender_ids);
             } elseif ($role === 'driver' && !empty($matched_driver_id)) {
                 $this->db->group_start()
                     ->where('vr.driver_id', $matched_driver_id)
