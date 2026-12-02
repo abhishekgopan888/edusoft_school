@@ -25760,7 +25760,7 @@ form[name="employeeform"] .pagetitleh2,
     border: 1px solid #edf2f7 !important;
     /* border-radius: 10px !important; */
     padding: 18px 22px !important;
-    margin: 22px 0 16px 0 !important;
+    /* margin: 22px 0 16px 0 !important; */
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -26393,9 +26393,20 @@ table#sampledata thead th:hover,
     background: rgba(255, 255, 255, 0.12) !important;
 }
 
+#sampledata thead th span,
+table#sampledata thead th span,
+.box:has(#sampledata) table#sampledata thead th span,
+.box:has(form[action*="student/import"]) table#sampledata thead th span {
+    display: inline !important;
+    vertical-align: middle !important;
+}
+
 #sampledata thead th .text-red,
 table#sampledata thead th .text-red,
-.box:has(#sampledata) table#sampledata thead th .text-red {
+.box:has(#sampledata) table#sampledata thead th .text-red,
+.box:has(form[action*="student/import"]) table#sampledata thead th .text-red {
+    display: inline !important;
+    vertical-align: middle !important;
     color: #fecdd3 !important;
     font-weight: 700 !important;
     margin-right: 4px !important;
@@ -26407,6 +26418,8 @@ table#sampledata tbody td,
 .box:has(#sampledata) table#sampledata tbody td,
 .box:has(form[action*="student/import"]) table#sampledata tbody td {
     padding: 13px 18px !important;
+    text-align: left !important;
+    vertical-align: middle !important;
     font-size: 12.5px !important;
     color: #64748b !important;
     border-top: 1px solid #f1f5f9 !important;
@@ -41152,7 +41165,7 @@ body:not(.dark) .content-wrapper .box>.ptt10>.bordertop,
 body:not(.dark) .content-wrapper .box>.bordertop {
     position: relative !important;
     overflow: hidden !important;
-    border-radius: 18px 18px 28px 10px !important;
+    /* border-radius: 18px 18px 28px 10px !important; */
     border: 1px solid rgba(96, 60, 216, 0.13) !important;
     border-left: 3.5px solid #7c4dff !important;
     box-shadow: 0 6px 22px rgba(64, 9, 126, 0.055), 0 1px 4px rgba(196, 78, 204, 0.04) !important;
@@ -41241,4 +41254,343 @@ body:not(.dark) .modal-content .form-group:has(> .form-control, > select, > .sel
 body:not(.dark) .content-wrapper .dataTables_filter label input[type="search"],
 body:not(.dark) .content-wrapper .dataTables_filter label input.form-control {
     margin-left: 10px !important;
+}
+
+/* Match File Upload / Dropify Fields (even wrapped in <div>) & Standalone Column Fields to Floating Pill Style */
+body:not(.dark) .content-wrapper .form-group:has(.dropify-wrapper, input[type="file"], .filestyle),
+body:not(.dark) .modal-content .form-group:has(.dropify-wrapper, input[type="file"], .filestyle),
+body:not(.dark) .content-wrapper [class*="col-"]:has(> label + .form-control):not(:has(> .form-group)),
+body:not(.dark) .modal-content [class*="col-"]:has(> label + .form-control):not(:has(> .form-group)) {
+    position: relative !important;
+    padding-top: 8px !important;
+}
+
+body:not(.dark) .content-wrapper .form-group:has(.dropify-wrapper, input[type="file"], .filestyle)>label,
+body:not(.dark) .modal-content .form-group:has(.dropify-wrapper, input[type="file"], .filestyle)>label,
+body:not(.dark) .content-wrapper [class*="col-"]:has(> label + .form-control):not(:has(> .form-group))>label,
+body:not(.dark) .modal-content [class*="col-"]:has(> label + .form-control):not(:has(> .form-group))>label {
+    position: absolute !important;
+    top: 0 !important;
+    left: 16px !important;
+    z-index: 4 !important;
+    background: #ffffff !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: #000000a8 !important;
+    line-height: 1.2 !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+    max-width: calc(100% - 32px) !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+body:not(.dark) .content-wrapper [class*="col-"]:has(> label + .form-control):not(:has(> .form-group))>label {
+    left: 31px !important;
+    max-width: calc(100% - 62px) !important;
+}
+
+body:not(.dark) .content-wrapper .form-group:has(.dropify-wrapper, input[type="file"], .filestyle)>small.req,
+body:not(.dark) .modal-content .form-group:has(.dropify-wrapper, input[type="file"], .filestyle)>small.req {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper .form-group:has(.dropify-wrapper, input[type="file"], .filestyle)>label:has(+ small.req)::after,
+body:not(.dark) .modal-content .form-group:has(.dropify-wrapper, input[type="file"], .filestyle)>label:has(+ small.req)::after {
+    content: " *" !important;
+    color: #e11d48 !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(#admission_no) .dropify-wrapper,
+body:not(.dark) .content-wrapper form#employeeform .dropify-wrapper,
+body:not(.dark) .content-wrapper .dropify-wrapper,
+body:not(.dark) .modal-content .dropify-wrapper {
+    background: #ffffff !important;
+    background-image: none !important;
+    /* border: 1.5px solid rgba(96, 60, 216, 0.18) !important; */
+    /* border-radius: 22px !important; */
+    min-height: 48px !important;
+    height: 48px !important;
+    padding: 0 16px !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(#admission_no) .dropify-wrapper:hover,
+body:not(.dark) .content-wrapper form#employeeform .dropify-wrapper:hover,
+body:not(.dark) .content-wrapper .dropify-wrapper:hover,
+body:not(.dark) .modal-content .dropify-wrapper:hover {
+    background: #ffffff !important;
+    background-image: none !important;
+    border-color: rgba(96, 60, 216, 0.38) !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(#admission_no) .dropify-wrapper .dropify-message,
+body:not(.dark) .content-wrapper .dropify-wrapper .dropify-message,
+body:not(.dark) .modal-content .dropify-wrapper .dropify-message {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(#admission_no) .dropify-wrapper .dropify-message span.file-icon,
+body:not(.dark) .content-wrapper .dropify-wrapper .dropify-message span.file-icon,
+body:not(.dark) .modal-content .dropify-wrapper .dropify-message span.file-icon {
+    font-size: 16px !important;
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(#admission_no) .dropify-wrapper .dropify-message p,
+body:not(.dark) .content-wrapper .dropify-wrapper .dropify-message p,
+body:not(.dark) .modal-content .dropify-wrapper .dropify-message p {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #4b4563 !important;
+    margin: 0 !important;
+}
+
+/* Match jQuery MultiSelect (.ms-options-wrap) to Pill Select Style */
+body:not(.dark) .content-wrapper .ms-options-wrap>button,
+body:not(.dark) .content-wrapper .ms-options-wrap>button:focus,
+body:not(.dark) .modal-content .ms-options-wrap>button,
+body:not(.dark) .modal-content .ms-options-wrap>button:focus {
+    background-color: #ffffff !important;
+    /* border: 1.5px solid rgba(96, 60, 216, 0.18) !important; */
+    border-radius: 9px !important;
+    min-height: 42px !important;
+    height: 48px !important;
+    padding: 8px 34px 8px 16px !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: #241d3b !important;
+    box-shadow: none !important;
+    margin-top: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .ms-options-wrap>button:hover,
+body:not(.dark) .modal-content .ms-options-wrap>button:hover {
+    border-color: rgba(96, 60, 216, 0.38) !important;
+}
+
+body:not(.dark) .content-wrapper .ms-options-wrap.ms-active>button,
+body:not(.dark) .content-wrapper .ms-options-wrap>button:focus,
+body:not(.dark) .modal-content .ms-options-wrap.ms-active>button,
+body:not(.dark) .modal-content .ms-options-wrap>button:focus {
+    border-color: #603cd8 !important;
+    box-shadow: 0 0 0 3.5px rgba(96, 60, 216, 0.12) !important;
+    outline: none !important;
+}
+
+body:not(.dark) .content-wrapper .ms-options-wrap>.ms-options,
+body:not(.dark) .modal-content .ms-options-wrap>.ms-options {
+    border: 1.5px solid rgba(96, 60, 216, 0.16) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 28px rgba(64, 9, 126, 0.12) !important;
+    margin-top: 6px !important;
+    padding: 6px !important;
+}
+
+/* Modernize Horizontal Modal Forms (e.g., Add Sibling) to Match Floating Pill Style */
+body:not(.dark) .modal-content::before {
+    display: none !important;
+    content: none !important;
+}
+
+body:not(.dark) .modal-content .modal-body {
+    padding: 22px 24px 12px !important;
+}
+
+body:not(.dark) .modal-content .form-horizontal .form-group {
+    position: relative !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 18px !important;
+    padding-top: 8px !important;
+}
+
+body:not(.dark) .modal-content .form-horizontal .form-group>label.control-label {
+    position: absolute !important;
+    top: 0 !important;
+    left: 16px !important;
+    z-index: 4 !important;
+    width: auto !important;
+    float: none !important;
+    text-align: left !important;
+    background: #ffffff !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: #603cd8 !important;
+    line-height: 1.2 !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
+}
+
+body:not(.dark) .modal-content .form-horizontal .form-group>[class*="col-"]:not(label) {
+    width: 100% !important;
+    float: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* ==========================================================================
+   13. ADD MORE DETAILS BANNER & .bozero SECTION CARDS (Student Address, Misc, Docs)
+   ========================================================================== */
+body:not(.dark) .content-wrapper .box-group .panel.box {
+    background: transparent !important;
+    border: none !important;
+    border-left: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin-bottom: 16px !important;
+}
+
+body:not(.dark) .content-wrapper .box-group .panel.box::after {
+    display: none !important;
+    content: none !important;
+}
+
+body:not(.dark) .content-wrapper .box-group .panel.box>.box-body {
+    padding: 18px 0 0 0 !important;
+}
+
+body:not(.dark) .content-wrapper .addmoredetail-title {
+    padding: 0 !important;
+    margin: 15px 0 15px !important;
+    background: transparent !important;
+}
+
+body:not(.dark) .content-wrapper .addmoredetail-title>a.btn.boxplus {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    padding: 13px 20px !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, rgba(96, 60, 216, 0.06) 0%, rgba(196, 78, 204, 0.06) 100%) !important;
+    border: 1.5px dashed rgba(96, 60, 216, 0.28) !important;
+    color: #5432c8 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px !important;
+    box-shadow: none !important;
+    transition: all 0.22s ease !important;
+}
+
+body:not(.dark) .content-wrapper .addmoredetail-title>a.btn.boxplus:hover {
+    background: linear-gradient(135deg, rgba(96, 60, 216, 0.11) 0%, rgba(196, 78, 204, 0.10) 100%) !important;
+    border-color: #603cd8 !important;
+    border-style: solid !important;
+    color: #401fb3 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 14px rgba(96, 60, 216, 0.12) !important;
+}
+
+body:not(.dark) .content-wrapper .addmoredetail-title>a.btn.boxplus>i.fa {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #603cd8 0%, #c44ecc 100%) !important;
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 12px !important;
+    margin: 0 !important;
+}
+
+/* Uniform Card Border & Header Divider for .bozero Sections */
+body:not(.dark) .content-wrapper .bozero {
+    background: #ffffff !important;
+    /* border: 1px solid rgba(96, 60, 216, 0.13) !important; */
+    /* border-radius: 16px !important; */
+    /* box-shadow: 0 4px 16px rgba(64, 9, 126, 0.04) !important; */
+    overflow: hidden !important;
+    margin-bottom: 10px !important;
+}
+
+body:not(.dark) .content-wrapper .bozero h4.pagetitleh2 {
+    background: linear-gradient(180deg, rgb(127 66 213 / 8%) 0%, rgb(125 65 212 / 4%) 100%) !important;
+    border-bottom: 1.5px solid rgba(96, 60, 216, 0.13) !important;
+    padding: 13px 20px !important;
+    margin: 0 !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: #3a237a !important;
+}
+
+body:not(.dark) .content-wrapper .bozero>.around10,
+body:not(.dark) .content-wrapper .bozero>.row.around10 {
+    padding: 18px 20px 10px !important;
+    margin: 0 !important;
+}
+
+/* Upload Documents Table inside .bozero: Borderless, Spaced & Aligned Header/Body */
+body:not(.dark) .content-wrapper .bozero .around10 table.table,
+body:not(.dark) .content-wrapper .box:has(#admission_no) .bozero table.table {
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    margin-bottom: 0 !important;
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+
+body:not(.dark) .content-wrapper .bozero .around10 table.table>tbody>tr>th,
+body:not(.dark) .content-wrapper .box:has(#admission_no) .bozero table.table>tbody>tr>th {
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    background: transparent !important;
+    text-align: left !important;
+    padding: 4px 10px 10px 10px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #4c2db3 !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper .bozero .around10 table.table>tbody>tr>td,
+body:not(.dark) .content-wrapper .box:has(#admission_no) .bozero table.table>tbody>tr>td {
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    background: transparent !important;
+    text-align: left !important;
+    padding: 8px 10px !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper .bozero .around10 table.table>tbody>tr>th:first-child,
+body:not(.dark) .content-wrapper .bozero .around10 table.table>tbody>tr>td:first-child {
+    width: 34px !important;
+    padding-left: 4px !important;
+    padding-right: 6px !important;
+    font-weight: 600 !important;
+    color: #4b4563 !important;
+}
+
+body:not(.dark) .content-wrapper .bozero .around10 table.table>tbody>tr>th:nth-child(2),
+body:not(.dark) .content-wrapper .bozero .around10 table.table>tbody>tr>td:nth-child(2) {
+    width: 46% !important;
+}
+
+body:not(.dark) .content-wrapper .bozero .around10 table.table>tbody>tr>th:nth-child(3),
+body:not(.dark) .content-wrapper .bozero .around10 table.table>tbody>tr>td:nth-child(3) {
+    width: auto !important;
 }
