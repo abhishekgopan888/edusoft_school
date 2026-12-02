@@ -3350,7 +3350,7 @@ a:focus {
     border-color: var(--bs-btn-border-color);
     transition: .3s;
     font-size: var(--bs-font-size);
-    padding: 6px 10px;
+    padding: 8px 17px;
     border-radius: var(--bs-card-border-radius);
 }
 
@@ -20899,6 +20899,7 @@ div.dataTables_wrapper .dataTables_filter,
     position: relative !important;
     margin: 0 !important;
     float: none !important;
+    gap: 15px;
 }
 
 div.dt-container .dt-search label,
@@ -21477,10 +21478,10 @@ div.dt-container .dt-scroll-body::-webkit-scrollbar-thumb:hover {
    ========================================================================== */
 
 /* 1. First Column (# / Index / ID): Strictly Centered */
-.content table:not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:first-child,
-.content table:not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) tbody td:first-child,
-.box.box-info table:not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:nth-child(1),
-.box.box-info table:not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) tbody td:nth-child(1) {
+.content table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:first-child,
+.content table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) tbody td:first-child,
+.box.box-info table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:nth-child(1),
+.box.box-info table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) tbody td:nth-child(1) {
     text-align: center !important;
     width: 42px !important;
     min-width: 40px !important;
@@ -39928,6 +39929,7 @@ body:not(.dark) .left-side {
 }
 
 @media (max-width: 767px) {
+
     body:not(.dark) .main-sidebar,
     body:not(.dark) #alert2,
     body:not(.dark) #alert2.main-sidebar {
@@ -39998,6 +40000,7 @@ body.sidebar-collapse.skin-blue .main-header .navbar .sidebar-toggle>i {
 }
 
 @media (max-width: 767px) {
+
     body:not(.dark) .main-header .navbar .sidebar-toggle,
     .skin-blue .main-header .navbar .sidebar-toggle {
         position: relative !important;
@@ -40256,7 +40259,8 @@ body:not(.dark) #alert2 .sidebar-menu>li {
     margin: 2px 10px !important;
 }
 
-body:not(.dark) .main-sidebar .sidebar-menu>li>a, body:not(.dark) #alert2 .sidebar-menu>li>a {
+body:not(.dark) .main-sidebar .sidebar-menu>li>a,
+body:not(.dark) #alert2 .sidebar-menu>li>a {
     padding: 9px 12px !important;
     border-radius: 10px !important;
     border: none !important;
@@ -40506,11 +40510,13 @@ body:not(.dark) #alert2 .sidebar-menu {
     padding: 10px 0 42px 0 !important;
 }
 
-body:not(.dark) .main-sidebar .sidebar-menu>li, body:not(.dark) #alert2 .sidebar-menu>li {
+body:not(.dark) .main-sidebar .sidebar-menu>li,
+body:not(.dark) #alert2 .sidebar-menu>li {
     margin: 6px 10px 10px !important;
 }
 
-body:not(.dark) .main-sidebar .sidebar-menu>li>a, body:not(.dark) #alert2 .sidebar-menu>li>a {
+body:not(.dark) .main-sidebar .sidebar-menu>li>a,
+body:not(.dark) #alert2 .sidebar-menu>li>a {
     font-size: 15px !important;
     padding: 13px 12px !important;
 }
@@ -40790,9 +40796,9 @@ body:not(.dark) .modal-content .form-group:has(> .form-control, > select, > .sel
 
 body:not(.dark) .content-wrapper label,
 body:not(.dark) .modal-content label {
-    font-size: 12.5px !important;
-    font-weight: 600 !important;
-    color: #3a3154 !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
     margin-bottom: 6px !important;
 }
 
@@ -41593,4 +41599,416 @@ body:not(.dark) .content-wrapper .bozero .around10 table.table>tbody>tr>td:nth-c
 body:not(.dark) .content-wrapper .bozero .around10 table.table>tbody>tr>th:nth-child(3),
 body:not(.dark) .content-wrapper .bozero .around10 table.table>tbody>tr>td:nth-child(3) {
     width: auto !important;
+}
+
+/* Student Name Link Black Color in Student List Table & Card View */
+body:not(.dark) .content-wrapper table.student-list tbody td a:not(.btn),
+body:not(.dark) .content-wrapper #student-list tbody td a:not(.btn),
+body:not(.dark) .content-wrapper .student-list h4 a {
+    color: #111827 !important;
+    font-weight: 600 !important;
+}
+
+body:not(.dark) .content-wrapper table.student-list tbody td a:not(.btn):hover,
+body:not(.dark) .content-wrapper #student-list tbody td a:not(.btn):hover,
+body:not(.dark) .content-wrapper .student-list h4 a:hover {
+    color: #603cd8 !important;
+}
+
+/* ==========================================================================
+   14. STUDENT PROFILE CARD & ACTION ICON BAR (student/view)
+   ========================================================================== */
+body:not(.dark) .content-wrapper .box:has(.widget-user-2) {
+    border: 1px solid rgba(96, 60, 216, 0.13) !important;
+    border-left: 1px solid rgba(96, 60, 216, 0.13) !important;
+    border-radius: 18px !important;
+    background: #ffffff !important;
+    box-shadow: 0 6px 22px rgba(64, 9, 126, 0.06) !important;
+    overflow: hidden !important;
+}
+
+body:not(.dark) .content-wrapper .box.widget-user-2 {
+    border: none !important;
+    border-left: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    margin-bottom: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .box.widget-user-2::after {
+    display: none !important;
+    content: none !important;
+}
+
+body:not(.dark) .content-wrapper .box.widget-user-2 .widget-user-header {
+    background: white !important;
+    padding: 18px 16px !important;
+    border-bottom: 1px solid rgba(96, 60, 216, 0.10) !important;
+}
+
+body:not(.dark) .content-wrapper .box.widget-user-2 .widget-user-username {
+    color: #1e1b4b !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+}
+
+/* Crisp White Action Icons on Purple Profile Action Bar (.iconnav) */
+body:not(.dark) .content-wrapper ul.nav.nav-tabs.iconnav {
+    background: linear-gradient(90deg, #603cd8 0%, #9b45d2 50%, #c44ecc 100%) !important;
+    border: none !important;
+    padding: 6px 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    gap: 4px !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper ul.nav.nav-tabs.iconnav>li {
+    float: none !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper ul.nav.nav-tabs.iconnav>li>a,
+body:not(.dark) .content-wrapper ul.nav.nav-tabs.iconnav>li>a.text-red,
+body:not(.dark) .content-wrapper ul.nav.nav-tabs.iconnav>li>a.text-green,
+body:not(.dark) .content-wrapper ul.nav.nav-tabs.iconnav>li>a.text-aqua {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    border: none !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: background 0.2s ease, transform 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper ul.nav.nav-tabs.iconnav>li>a i.fa {
+    color: #ffffff !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper ul.nav.nav-tabs.iconnav>li>a:hover,
+body:not(.dark) .content-wrapper ul.nav.nav-tabs.iconnav>li.open>a {
+    background: rgba(255, 255, 255, 0.28) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ==========================================================================
+   15. STUDENT PROFILE TABS & DETAIL TABLES (.nav-tabs-custom on student/view)
+   ========================================================================== */
+body:not(.dark) .content-wrapper .nav-tabs-custom {
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.12) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 6px 22px rgba(64, 9, 126, 0.05) !important;
+    overflow: hidden !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs {
+    background: linear-gradient(180deg, rgb(127 66 213 / 8%) 0%, rgb(125 65 212 / 4%) 100%) !important;
+    border-bottom: 1.5px solid rgba(96, 60, 216, 0.12) !important;
+    padding: 10px 16px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 6px !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs::before,
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs::after {
+    display: none !important;
+    content: none !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs>li {
+    margin: 0 !important;
+    border-top: none !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs>li.pull-right,
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs>li:has(.btn_student_analysis) {
+    margin-left: auto !important;
+    float: none !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs>li>button.btn_student_analysis {
+    margin: 0 !important;
+    border-radius: 20px !important;
+    padding: 7px 16px !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs>li:has(> a:empty) {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs>li>a {
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    padding: 11px 20px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
+    background: transparent !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs>li>a:hover {
+    background: rgba(96, 60, 216, 0.08) !important;
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs>li.active>a,
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs>li.active>a:hover,
+body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs>li.active>a:focus {
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.16) !important;
+    color: #603cd8 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 8px rgba(96, 60, 216, 0.10) !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom>.tab-content {
+    padding: 20px !important;
+    background: #ffffff !important;
+}
+
+/* Clean Key-Value Profile Detail Tables inside .nav-tabs-custom */
+body:not(.dark) .content-wrapper .nav-tabs-custom .tab-pane .tshadow {
+    box-shadow: none !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom .tab-pane .table-responsive {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom .tab-pane .bozero .table-responsive {
+    padding: 4px 8px !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom .tab-pane>.tshadow.mb25:not(.bozero) {
+    border: 1px solid rgba(96, 60, 216, 0.13) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 16px rgba(64, 9, 126, 0.04) !important;
+    padding: 4px 8px !important;
+    margin-bottom: 20px !important;
+}
+
+body:not(.dark) .content-wrapper #activity table.table:not(th table):not(td table):not(table table),
+body:not(.dark) .content-wrapper #activity table.table3:not(th table):not(td table):not(table table) {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+    width: 100% !important;
+    background: transparent !important;
+    border-collapse: collapse !important;
+    empty-cells: show !important;
+}
+
+body:not(.dark) .content-wrapper #activity table.table>tbody>tr,
+body:not(.dark) .content-wrapper #activity table.table3>tbody>tr {
+    background: transparent !important;
+}
+
+body:not(.dark) .content-wrapper #activity table.table>tbody>tr>td,
+body:not(.dark) .content-wrapper #activity table.table3>tbody>tr>td {
+    border: none !important;
+    border-bottom: 1px solid rgba(96, 60, 216, 0.08) !important;
+    padding: 11px 16px !important;
+    font-size: 13px !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+    background: transparent !important;
+}
+
+body:not(.dark) .content-wrapper #activity table.table>tbody>tr:last-child>td,
+body:not(.dark) .content-wrapper #activity table.table3>tbody>tr:last-child>td {
+    border-bottom: none !important;
+}
+
+body:not(.dark) .content-wrapper #activity table.table>tbody>tr:hover>td,
+body:not(.dark) .content-wrapper #activity table.table3>tbody>tr:hover>td {
+    background: rgba(96, 60, 216, 0.03) !important;
+}
+
+body:not(.dark) .content-wrapper #activity table.table>tbody>tr>td:first-child,
+body:not(.dark) .content-wrapper #activity table.table3>tbody>tr>td:first-child {
+    width: 220px !important;
+    font-weight: 600 !important;
+    color: #5b5275 !important;
+    text-align: left !important;
+}
+
+body:not(.dark) .content-wrapper #activity table.table>tbody>tr>td:nth-child(2),
+body:not(.dark) .content-wrapper #activity table.table3>tbody>tr>td:nth-child(2) {
+    font-weight: 600 !important;
+    color: #1e1b4b !important;
+    text-align: left !important;
+}
+
+/* Fees Tab Table Alignment & Header Text Color (#fee) */
+body:not(.dark) .content-wrapper #fee table.table thead th {
+    color: #ffffff !important;
+    padding: 12px 14px !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper #fee table.table thead th:first-child,
+body:not(.dark) .content-wrapper #fee table.table tbody td:first-child {
+    width: auto !important;
+    min-width: 150px !important;
+    text-align: left !important;
+}
+
+body:not(.dark) .content-wrapper #fee table.table thead th.text-right,
+body:not(.dark) .content-wrapper #fee table.table tbody td.text-right {
+    text-align: right !important;
+}
+
+body:not(.dark) .content-wrapper #fee table.table thead th.text-left,
+body:not(.dark) .content-wrapper #fee table.table tbody td.text-left {
+    text-align: left !important;
+}
+
+body:not(.dark) .content-wrapper #fee table.table tbody td {
+    padding: 11px 14px !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom #fee.tab-pane table.table.table-hover.table-striped>tbody>tr,
+body:not(.dark) .content-wrapper .nav-tabs-custom #fee.tab-pane table.table.table-hover.table-striped>tbody>tr.danger,
+body:not(.dark) .content-wrapper .nav-tabs-custom #fee.tab-pane table.table.table-hover.table-striped>tbody>tr.danger.font12,
+body:not(.dark) .content-wrapper .nav-tabs-custom #fee.tab-pane table.table.table-hover.table-striped>tbody>tr>td,
+body:not(.dark) .content-wrapper .nav-tabs-custom #fee.tab-pane table.table.table-hover.table-striped>tbody>tr.danger>td,
+body:not(.dark) .content-wrapper .nav-tabs-custom #fee.tab-pane table.table.table-hover.table-striped>tbody>tr.danger.font12>td {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom #fee.tab-pane table.table.table-hover.table-striped>tbody>tr:hover>td,
+body:not(.dark) .content-wrapper .nav-tabs-custom #fee.tab-pane table.table.table-hover.table-striped>tbody>tr.danger:hover>td {
+    background: #faf8ff !important;
+    background-color: #faf8ff !important;
+}
+
+/* Student Analysis Modal Header Alignment (#modal_student_analysis) */
+body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    padding: 16px 22px !important;
+    flex-direction: row-reverse !important;
+}
+
+body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header::before,
+body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header::after {
+    display: none !important;
+    content: none !important;
+}
+
+body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header .modal-title {
+    margin: 0 auto 0 0 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #1e1b4b !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header .analysis-header-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+}
+
+body:not(.dark) #modal_student_analysis #btn_modal_export_top {
+    border-radius: 20px !important;
+    padding: 7px 16px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header button.close {
+    position: static !important;
+    float: none !important;
+    margin: 0 !important;
+}
+
+/* Student Fees Header Row Full Width (Back Button at Right) & Collect Selected Button Theme */
+body:not(.dark) .content-wrapper .box-header>.row {
+    width: 100% !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+body:not(.dark) .content-wrapper .box-header>.row::before,
+body:not(.dark) .content-wrapper .box-header>.row::after {
+    display: none !important;
+    content: none !important;
+}
+
+body:not(.dark) .content-wrapper .box-header>.row>[class*="col-"]:first-child {
+    width: auto !important;
+    padding-left: 0 !important;
+    float: none !important;
+}
+
+body:not(.dark) .content-wrapper .box-header>.row>[class*="col-"]:last-child {
+    width: auto !important;
+    margin-left: auto !important;
+    padding-right: 0 !important;
+    text-align: right !important;
+    float: none !important;
+}
+
+body:not(.dark) .content-wrapper .box-header>.row .box-title {
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper button.btn-warning.collectSelected,
+body:not(.dark) .content-wrapper .btn-warning.collectSelected {
+    background: linear-gradient(135deg, #b64bce 0%, #4e32c9e8 100%) !important;
+    border: 1px solid rgba(49, 27, 146, 0.25) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(49, 27, 146, 0.24) !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper button.btn-warning.collectSelected:hover,
+body:not(.dark) .content-wrapper .btn-warning.collectSelected:hover,
+body:not(.dark) .content-wrapper button.btn-warning.collectSelected:focus {
+    background: linear-gradient(135deg, #271478 0%, #4127b3 100%) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(49, 27, 146, 0.32) !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom .tab-pane img.img-thumbnail {
+    border-radius: 12px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    box-shadow: 0 2px 8px rgba(64, 9, 126, 0.06) !important;
+    padding: 3px !important;
 }
