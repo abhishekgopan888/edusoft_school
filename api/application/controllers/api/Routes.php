@@ -114,60 +114,11 @@ class Routes extends Base
                         'schema' => ['type' => 'integer', 'example' => 2]
                     ],
                     [
-                        'name' => 'pickup_point_id',
-                        'in' => 'query',
-                        'required' => false,
-                        'description' => 'Pickup Point ID to filter students by stop (e.g. 2)',
-                        'schema' => ['type' => 'integer', 'example' => 2]
-                    ],
-                    [
-                        'name' => 'vehicle_id',
-                        'in' => 'query',
-                        'required' => false,
-                        'description' => 'Vehicle ID or Bus Number (e.g. 12 or "KL 17 Y 8989")',
-                        'schema' => ['type' => 'string', 'example' => '12']
-                    ],
-                    [
                         'name' => 'search',
                         'in' => 'query',
                         'required' => false,
                         'description' => 'Search student by name, admission number, or mobile',
                         'schema' => ['type' => 'string', 'example' => 'KAILAS']
-                    ],
-                    [
-                        'name' => 'date',
-                        'in' => 'query',
-                        'required' => false,
-                        'description' => 'Filter student day-wise history by date (YYYY-MM-DD)',
-                        'schema' => ['type' => 'string', 'format' => 'date', 'example' => '2026-11-26']
-                    ],
-                    [
-                        'name' => 'date_from',
-                        'in' => 'query',
-                        'required' => false,
-                        'description' => 'Filter history from start date (YYYY-MM-DD)',
-                        'schema' => ['type' => 'string', 'format' => 'date', 'example' => '2026-11-01']
-                    ],
-                    [
-                        'name' => 'date_to',
-                        'in' => 'query',
-                        'required' => false,
-                        'description' => 'Filter history up to end date (YYYY-MM-DD)',
-                        'schema' => ['type' => 'string', 'format' => 'date', 'example' => '2026-11-30']
-                    ],
-                    [
-                        'name' => 'limit',
-                        'in' => 'query',
-                        'required' => false,
-                        'description' => 'Number of history records to return (default 50, max 200)',
-                        'schema' => ['type' => 'integer', 'example' => 50]
-                    ],
-                    [
-                        'name' => 'offset',
-                        'in' => 'query',
-                        'required' => false,
-                        'description' => 'Number of records to skip (default 0)',
-                        'schema' => ['type' => 'integer', 'example' => 0]
                     ]
                 ],
                 'responses' => [
@@ -314,11 +265,25 @@ class Routes extends Base
                         'schema' => ['type' => 'integer', 'example' => 2]
                     ],
                     [
-                        'name' => 'bus_id',
+                        'name' => 'student_id',
                         'in' => 'query',
                         'required' => false,
-                        'description' => 'Bus / Vehicle ID (e.g. 12)',
-                        'schema' => ['type' => 'string', 'example' => '12']
+                        'description' => 'Student ID to filter student and resolve route',
+                        'schema' => ['type' => 'integer', 'example' => 825]
+                    ],
+                    [
+                        'name' => 'pickup_point_id',
+                        'in' => 'query',
+                        'required' => false,
+                        'description' => 'Pickup Point ID to filter stop or students',
+                        'schema' => ['type' => 'integer', 'example' => 2]
+                    ],
+                    [
+                        'name' => 'search',
+                        'in' => 'query',
+                        'required' => false,
+                        'description' => 'Search student name or admission number in timeline',
+                        'schema' => ['type' => 'string', 'example' => 'KAILAS']
                     ]
                 ],
                 'responses' => [
@@ -480,21 +445,23 @@ class Routes extends Base
 
     /**
      * GET /api/routes/timeline
-     * Query: route_id (optional), bus_id (optional)
-     * Returns standalone route stop timeline in requested format
+     * Query: route_id (optional), student_id (optional), pickup_point_id (optional), search (optional)
+     * Returns student timeline history for the route
      */
     public function timeline()
     {
         $this->_check_auth([], false);
 
-        $route_id   = $this->input->get('route_id') ?? $this->input->get('routeid') ?? $this->input->get('id');
-        $bus_id     = $this->input->get('bus_id') ?? $this->input->get('vehicle_id');
+        $route_id        = $this->input->get('route_id') ?? $this->input->get('routeid') ?? $this->input->get('id');
+        $student_id      = $this->input->get('student_id') ?? $this->input->get('studentid');
+        $pickup_point_id = $this->input->get('pickup_point_id') ?? $this->input->get('pickuppointid');
+        $search          = $this->input->get('search') ?? $this->input->get('q');
 
-        // If route_id is missing, try to resolve via bus_id / vehicle_routes
-        if (empty($route_id) && !empty($bus_id) && $this->db->table_exists('vehicle_routes')) {
-            $vr = $this->db->where('vehicle_id', $bus_id)->get('vehicle_routes')->row_array();
-            if (!empty($vr['route_id'])) {
-                $route_id = (int)$vr['route_id'];
+        // If route_id is missing and student_id is provided, resolve route_id from student
+        if (empty($route_id) && !empty($student_id)) {
+            $matched_st = $this->_get_route_students(null, $pickup_point_id, null, $search, $student_id);
+            if (!empty($matched_st) && !empty($matched_st[0]['route_id'])) {
+                $route_id = (int)$matched_st[0]['route_id'];
             }
         }
         if (empty($route_id) && $this->db->table_exists('transport_route')) {
@@ -506,52 +473,140 @@ class Routes extends Base
 
         $route_name = '';
         if (!empty($route_id) && $this->db->table_exists('transport_route')) {
-            $r = $this->db->where('id', $route_id)->get('transport_route')->row_array();
+            $r = $this->db->where('id', (int)$route_id)->get('transport_route')->row_array();
             if (!empty($r['route_title'])) {
                 $route_name = $r['route_title'];
             }
         }
 
-        $route_data = $this->_build_route_timeline($route_id, $bus_id);
+        $students = $this->_get_route_students($route_id, $pickup_point_id, null, $search, $student_id);
+        $history_result = $this->_get_student_day_wise_history($students, $route_id, null, $pickup_point_id, null, null, null, 50, 0);
 
-        $route_students = $this->_get_route_students($route_id);
-        $students_by_stop = [];
-        foreach ($route_students as $st) {
-            $sp_id = !empty($st['pickup_point_id']) ? $st['pickup_point_id'] : 0;
-            if (!isset($students_by_stop[$sp_id])) {
-                $students_by_stop[$sp_id] = [];
-            }
-            $students_by_stop[$sp_id][] = $st;
+        $history_by_student = [];
+        foreach (($history_result['student_history'] ?? []) as $h_item) {
+            $sid = (int)$h_item['student_id'];
+            $history_by_student[$sid][] = $h_item;
         }
 
-        if (!empty($route_data['timeline'])) {
-            foreach ($route_data['timeline'] as &$tl) {
-                $tl_sp_id = !empty($tl['pickup_point_id']) ? $tl['pickup_point_id'] : (!empty($tl['stop_id']) ? $tl['stop_id'] : 0);
-                $tl['students'] = isset($students_by_stop[$tl_sp_id]) ? $students_by_stop[$tl_sp_id] : [];
-                $tl['students_count'] = count($tl['students']);
+        $school_name = 'School';
+        if ($this->db->table_exists('sch_settings')) {
+            $sch = $this->db->select('name')->limit(1)->get('sch_settings')->row_array();
+            if (!empty($sch['name'])) {
+                $school_name = $sch['name'];
             }
-            unset($tl);
         }
 
-        $response_data = [
-            'route_id'                 => !empty($route_id) ? (int)$route_id : 0,
-            'route_name'               => (string)$route_name,
-            'total_students_count'     => count($route_students),
-            'students'                 => $route_students,
-            'routing_progress'         => $route_data['routing_progress'],
-            'next_stop'                => $route_data['next_stop'],
-            'next_stop_name'           => $route_data['next_stop_name'],
-            'time_to_reach_next_stop'  => $route_data['time_to_reach_next_stop'],
-            'estimated_arrival_time'   => $route_data['estimated_arrival_time'],
-            'distance_to_next_stop_km' => $route_data['distance_to_next_stop_km'],
-            'pickup_point'             => $route_data['pickup_point'],
-            'drop_point'               => $route_data['drop_point'],
-            'between_stops'            => $route_data['between_stops'],
-            'between_routes'           => $route_data['between_stops'],
-            'timeline'                 => $route_data['timeline'],
-        ];
+        $stop_coords = [];
+        if ($this->db->table_exists('pickup_point') && $this->db->field_exists('latitude', 'pickup_point')) {
+            $pp_rows = $this->db->select('id, latitude, longitude')->get('pickup_point')->result_array();
+            foreach ($pp_rows as $pp) {
+                $stop_coords[(int)$pp['id']] = [
+                    'latitude'  => is_numeric($pp['latitude']) ? (float)$pp['latitude'] : null,
+                    'longitude' => is_numeric($pp['longitude']) ? (float)$pp['longitude'] : null,
+                ];
+            }
+        }
 
-        $this->_success('Route timeline retrieved successfully', $response_data);
+        $formatted_items = [];
+        foreach ($students as $st) {
+            $sid   = (int)$st['student_id'];
+            $pp_id = !empty($st['pickup_point_id']) ? (int)$st['pickup_point_id'] : 0;
+            $lat   = isset($stop_coords[$pp_id]['latitude']) ? $stop_coords[$pp_id]['latitude'] : null;
+            $lng   = isset($stop_coords[$pp_id]['longitude']) ? $stop_coords[$pp_id]['longitude'] : null;
+
+            $student_obj = [
+                'id'           => $sid,
+                'name'         => $st['student_name'],
+                'admission_no' => $st['admission_no'],
+                'grade'        => $st['class'],
+                'section'      => $st['section'],
+                'stop_name'    => $st['pickup_point_name']
+            ];
+
+            $route_obj = [
+                'route_id'   => !empty($st['route_id']) ? (int)$st['route_id'] : (!empty($route_id) ? (int)$route_id : null),
+                'route_name' => !empty($st['route_title']) ? $st['route_title'] : $route_name,
+                'bus_id'     => !empty($st['vehicle_id']) ? (int)$st['vehicle_id'] : null,
+                'vehicle_no' => $st['bus_number']
+            ];
+
+            $timeline_list = [];
+            $st_hist = $history_by_student[$sid] ?? [];
+            foreach ($st_hist as $idx => $h) {
+                $t_type      = !empty($h['trip_type']) ? $h['trip_type'] : 'pickup';
+                $trip_code   = 'TRIP_' . str_replace('-', '', $h['date']) . '_' . strtoupper($t_type === 'pickup' ? 'AM' : 'PM');
+                $pickup_stop = !empty($h['pickup_point_name']) ? $h['pickup_point_name'] : $st['pickup_point_name'];
+                $drop_stop   = $school_name;
+                $marked_by   = !empty($h['attender_name']) ? $h['attender_name'] : (!empty($h['driver_name']) ? $h['driver_name'] : '');
+
+                $events = [];
+                if (!empty($h['boarded_time'])) {
+                    $events[] = [
+                        'event'     => 'boarded',
+                        'title'     => 'Boarded Bus',
+                        'location'  => $pickup_stop,
+                        'timestamp' => $h['boarded_time'],
+                        'latitude'  => $lat,
+                        'longitude' => $lng
+                    ];
+                }
+                if (!empty($h['dropped_time'])) {
+                    $events[] = [
+                        'event'     => 'dropped',
+                        'title'     => 'Dropped at School',
+                        'location'  => $drop_stop,
+                        'timestamp' => $h['dropped_time'],
+                        'latitude'  => $lat,
+                        'longitude' => $lng
+                    ];
+                }
+
+                $timeline_list[] = [
+                    'id'          => !empty($h['trip_id']) ? (int)$h['trip_id'] : ($idx + 1),
+                    'date'        => $h['date'],
+                    'trip_id'     => $trip_code,
+                    'trip_type'   => $t_type,
+                    'status'      => strtolower($h['status']),
+                    'boarded_at'  => $h['boarded_time'],
+                    'dropped_at'  => $h['dropped_time'],
+                    'pickup_stop' => $pickup_stop,
+                    'drop_stop'   => $drop_stop,
+                    'marked_by'   => $marked_by,
+                    'events'      => $events
+                ];
+            }
+
+            $formatted_items[] = [
+                'student'  => $student_obj,
+                'route'    => $route_obj,
+                'timeline' => $timeline_list
+            ];
+        }
+
+        if (count($formatted_items) === 1) {
+            $response_data = $formatted_items[0];
+        } elseif (!empty($formatted_items)) {
+            $response_data = [
+                'student'        => $formatted_items[0]['student'],
+                'route'          => $formatted_items[0]['route'],
+                'timeline'       => $formatted_items[0]['timeline'],
+                'total_students' => count($formatted_items),
+                'students'       => $formatted_items
+            ];
+        } else {
+            $response_data = [
+                'student'  => null,
+                'route'    => [
+                    'route_id'   => !empty($route_id) ? (int)$route_id : null,
+                    'route_name' => $route_name,
+                    'bus_id'     => null,
+                    'vehicle_no' => null
+                ],
+                'timeline' => []
+            ];
+        }
+
+        $this->_success('Student timeline history retrieved successfully', $response_data);
     }
 
     /**
@@ -641,29 +696,16 @@ class Routes extends Base
 
     /**
      * GET /api/routes/students
-     * Query parameters: route_id, vehicle_id, bus_number, pickup_point_id, search, date, date_from, date_to, limit, offset
+     * Query parameters: route_id, search
      */
     public function students()
     {
         $this->_check_auth([], false);
 
-        $route_id        = $this->input->get('route_id') ?? $this->input->get('routeid') ?? $this->input->get('id');
-        $pickup_point_id = $this->input->get('pickup_point_id') ?? $this->input->get('pickuppointid');
-        $vehicle_id      = $this->input->get('vehicle_id') ?? $this->input->get('bus_id') ?? $this->input->get('busid');
-        $bus_number      = $this->input->get('bus_number') ?? $this->input->get('bus_no') ?? $this->input->get('vehicle_no');
-        $search          = $this->input->get('search') ?? $this->input->get('q');
-        $date            = $this->input->get('date');
-        $date_from       = $this->input->get('date_from');
-        $date_to         = $this->input->get('date_to');
-        $limit           = min(200, max(1, (int)($this->input->get('limit') ?: 50)));
-        $offset          = max(0, (int)($this->input->get('offset') ?: 0));
+        $route_id = $this->input->get('route_id') ?? $this->input->get('routeid') ?? $this->input->get('id');
+        $search   = $this->input->get('search') ?? $this->input->get('q');
 
-        if (!empty($vehicle_id) && !is_numeric($vehicle_id) && empty($bus_number)) {
-            $bus_number = $vehicle_id;
-            $vehicle_id = null;
-        }
-
-        $students = $this->_get_route_students($route_id, $pickup_point_id, !empty($bus_number) ? $bus_number : $vehicle_id, $search);
+        $students = $this->_get_route_students($route_id, null, null, $search);
 
         $route_name = '';
         if (!empty($route_id) && $this->db->table_exists('transport_route')) {
@@ -673,14 +715,12 @@ class Routes extends Base
             }
         }
 
-        $response_data = [
+        $this->_success('Assigned route students retrieved successfully', [
             'route_id'       => !empty($route_id) ? (int)$route_id : null,
             'route_title'    => $route_name,
             'total_students' => count($students),
             'students'       => $students
-        ];
-
-        $this->_success('Assigned route students retrieved successfully', $response_data);
+        ]);
     }
 
     /**

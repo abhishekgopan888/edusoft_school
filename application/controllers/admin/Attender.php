@@ -81,18 +81,23 @@ class Attender extends Admin_Controller
         $this->form_validation->set_rules('documents', 'Documents', 'callback_handle_upload[documents]');
 
         $storage_array = "attender_image,id_proof,documents";
-        $this->form_validation->set_rules('attender_image', 'Storage', "callback_validateCanUploadFile[$storage_array]");
+        $this->form_validation->set_rules('validate_storage', 'Storage', "callback_validateCanUploadFile[$storage_array]");
 
         if ($this->form_validation->run() == false) {
             $msg   = array(
-                'attender_name' => form_error('attender_name'), 
-                'attender_image' => form_error('attender_image'),
-                'id_proof' => form_error('id_proof'),
-                'documents' => form_error('documents')
+                'attender_name'    => form_error('attender_name'),
+                'attender_image'   => form_error('attender_image'),
+                'id_proof'         => form_error('id_proof'),
+                'documents'        => form_error('documents'),
+                'validate_storage' => form_error('validate_storage')
             );
             $array = array('status' => 'fail', 'error' => $msg, 'message' => '');
         } else {
             try {
+                if (!is_dir('./uploads/attender_documents/')) {
+                    @mkdir('./uploads/attender_documents/', 0755, true);
+                }
+
                 $total_failed_size = 0;
                 $storage_array_list = ['attender_image', 'id_proof', 'documents'];
                 $this->saasvalidation->updateStorageLimit('storage', $storage_array_list);
@@ -116,6 +121,7 @@ class Attender extends Admin_Controller
                     $this->saasvalidation->deleteResouceQuota('storage', $total_failed_size);
                 }
 
+                $status_val = $this->input->post('status');
                 $data = array(
                     'attender_name'  => $this->input->post('attender_name'),
                     'age'            => $this->input->post('age'),
@@ -123,13 +129,17 @@ class Attender extends Admin_Controller
                     'id_proof'       => $id_proof,
                     'attender_image' => $attender_image,
                     'note'           => $this->input->post('note'),
-                    'status'         => $this->input->post('status'),
+                    'status'         => !empty($status_val) ? $status_val : 'Active',
                     'documents'      => $documents,
                 );
 
-                $this->attender_model->add($data);
-                $msg   = $this->lang->line('success_message');
-                $array = array('status' => 'success', 'error' => '', 'message' => $msg);
+                $insert_id = $this->attender_model->add($data);
+                if (!$insert_id) {
+                    $array = array('status' => 'fail', 'error' => array('attender_name' => 'Failed to save attender record.'), 'message' => '');
+                } else {
+                    $msg   = $this->lang->line('success_message');
+                    $array = array('status' => 'success', 'error' => '', 'message' => $msg);
+                }
             } catch (Exception $e) {
                 $array = array('status' => 'fail', 'error' => $e->getMessage(), 'message' => '');
             }
@@ -160,7 +170,7 @@ class Attender extends Admin_Controller
         $this->form_validation->set_rules('documents', 'Documents', 'callback_handle_upload[documents]');
 
         $storage_array = "attender_image,id_proof,documents";
-        $this->form_validation->set_rules('attender_image', 'Storage', "callback_validateCanUploadFile[$storage_array]");
+        $this->form_validation->set_rules('validate_storage', 'Storage', "callback_validateCanUploadFile[$storage_array]");
 
         $id       = $this->input->post('id');
         $attender = $this->attender_model->get($id);

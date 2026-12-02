@@ -37,17 +37,27 @@ class Auth_model extends CI_Model
             $token      = $this->getToken();
             $expired_at = date('Y-m-d H:i:s', strtotime('+8760 hours'));
             $this->db->insert('users_authentication', array('users_id' => $staff_user->id, 'token' => $token, 'expired_at' => $expired_at));
+
+            $transport_info = $this->_get_transport_route_details($staff_user, null);
+
             return array(
-                'status'  => 1,
-                'message' => 'Successfully login.',
-                'id'      => $staff_user->id,
-                'token'   => $token,
-                'role'    => $staff_role,
-                'record'  => array(
-                    'id'    => $staff_user->id,
-                    'name'  => $staff_user->name,
-                    'email' => $staff_user->email,
-                    'role'  => $staff_role,
+                'status'        => 1,
+                'message'       => 'Successfully login.',
+                'id'            => $staff_user->id,
+                'token'         => $token,
+                'role'          => $staff_role,
+                'bus_id'        => $transport_info['bus_id'],
+                'bus_number'    => $transport_info['bus_number'],
+                'route_id'      => $transport_info['route_id'],
+                'route_details' => $transport_info['route_details'],
+                'record'        => array(
+                    'id'         => $staff_user->id,
+                    'name'       => $staff_user->name,
+                    'email'      => $staff_user->email,
+                    'role'       => $staff_role,
+                    'bus_id'     => $transport_info['bus_id'],
+                    'bus_number' => $transport_info['bus_number'],
+                    'route_id'   => $transport_info['route_id'],
                 ),
             );
         }
@@ -145,7 +155,22 @@ class Auth_model extends CI_Model
                                 return array('status' => 0, 'message' => 'Internal server error.');
                             } else {
                                 $this->db->trans_commit();
-                                return array('status' => 1, 'message' => 'Successfully login.', 'id' => $q->id, 'token' => $token, 'role' => $q->role, 'record' => $session_data);
+                                $transport_info = $this->_get_transport_route_details(null, $result->student_session_id);
+                                $session_data['bus_id']     = $transport_info['bus_id'];
+                                $session_data['bus_number'] = $transport_info['bus_number'];
+                                $session_data['route_id']   = $transport_info['route_id'];
+                                return array(
+                                    'status'        => 1,
+                                    'message'       => 'Successfully login.',
+                                    'id'            => $q->id,
+                                    'token'         => $token,
+                                    'role'          => $q->role,
+                                    'bus_id'        => $transport_info['bus_id'],
+                                    'bus_number'    => $transport_info['bus_number'],
+                                    'route_id'      => $transport_info['route_id'],
+                                    'route_details' => $transport_info['route_details'],
+                                    'record'        => $session_data
+                                );
                             }
                         }
                     } else {
@@ -248,7 +273,24 @@ class Auth_model extends CI_Model
                         $session_data['parent_childs'] = $child_student;
                         $this->session->set_userdata('student', $session_data);
 
-                        return array('status' => 1, 'message' => 'Successfully login.', 'id' => $q->id, 'token' => $token, 'role' => $q->role, 'record' => $session_data);
+                        $first_ss_id = !empty($child_student[0]['student_session_id']) ? $child_student[0]['student_session_id'] : $result->student_session_id;
+                        $transport_info = $this->_get_transport_route_details(null, $first_ss_id);
+                        $session_data['bus_id']     = $transport_info['bus_id'];
+                        $session_data['bus_number'] = $transport_info['bus_number'];
+                        $session_data['route_id']   = $transport_info['route_id'];
+
+                        return array(
+                            'status'        => 1,
+                            'message'       => 'Successfully login.',
+                            'id'            => $q->id,
+                            'token'         => $token,
+                            'role'          => $q->role,
+                            'bus_id'        => $transport_info['bus_id'],
+                            'bus_number'    => $transport_info['bus_number'],
+                            'route_id'      => $transport_info['route_id'],
+                            'route_details' => $transport_info['route_details'],
+                            'record'        => $session_data
+                        );
                         
                     }else{
                         return array('status' => 0, 'message' => 'Invalid Username or Password');
@@ -405,6 +447,213 @@ class Auth_model extends CI_Model
         } else {
             return array('status' => 200, 'message' => 'Authorized.');
         }
+    }
+
+    private function _get_transport_route_details($staff_user = null, $student_session_id = null)
+    {
+        $assigned_bus_id     = null;
+        $assigned_bus_number = null;
+        $assigned_route_id   = null;
+
+        // 1. Resolve assigned bus_id & route_id for student/parent
+        if (!empty($student_session_id) && $this->db->table_exists('student_session')) {
+            $ss = $this->db->select('vr.vehicle_id, vr.route_id, v.vehicle_no, rpp.transport_route_id')
+                ->from('student_session ss')
+                ->join('vehicle_routes vr', 'vr.id = ss.vehroute_id', 'left')
+                ->join('vehicles v', 'v.id = vr.vehicle_id', 'left')
+                ->join('route_pickup_point rpp', 'rpp.id = ss.route_pickup_point_id', 'left')
+                ->where('ss.id', (int)$student_session_id)
+                ->get()->row_array();
+            if ($ss) {
+                $assigned_bus_id     = !empty($ss['vehicle_id']) ? (int)$ss['vehicle_id'] : null;
+                $assigned_bus_number = !empty($ss['vehicle_no']) ? $ss['vehicle_no'] : null;
+                $assigned_route_id   = !empty($ss['route_id']) ? (int)$ss['route_id'] : (!empty($ss['transport_route_id']) ? (int)$ss['transport_route_id'] : null);
+            }
+        }
+
+        // 2. Resolve assigned bus_id & route_id for staff (driver / attender)
+        $role = '';
+        $matched_driver_id = null;
+        $matched_attender_ids = [];
+
+        if ($staff_user !== null) {
+            $role = !empty($staff_user->role_name) ? strtolower($staff_user->role_name) : '';
+            $name = !empty($staff_user->name) ? trim($staff_user->name) : '';
+            $first_name = $name !== '' ? explode(' ', $name)[0] : '';
+
+            if ($role === 'driver' && $this->db->table_exists('drivers')) {
+                $this->db->select('id')->from('drivers');
+                if (!empty($name)) {
+                    $this->db->group_start()
+                        ->like('driver_name', $name)
+                        ->or_like('driver_name', $first_name)
+                        ->group_end();
+                }
+                $drv = $this->db->limit(1)->get()->row_array();
+                if ($drv) {
+                    $matched_driver_id = (int)$drv['id'];
+                    if ($this->db->table_exists('vehicle_routes')) {
+                        $vr = $this->db->select('vr.vehicle_id, vr.route_id, v.vehicle_no')
+                            ->from('vehicle_routes vr')
+                            ->join('vehicles v', 'v.id = vr.vehicle_id', 'left')
+                            ->group_start()
+                                ->where('vr.driver_id', $matched_driver_id)
+                                ->or_where('v.driver_id', $matched_driver_id)
+                            ->group_end()
+                            ->limit(1)->get()->row_array();
+                        if ($vr) {
+                            $assigned_bus_id     = !empty($vr['vehicle_id']) ? (int)$vr['vehicle_id'] : null;
+                            $assigned_bus_number = !empty($vr['vehicle_no']) ? $vr['vehicle_no'] : null;
+                            $assigned_route_id   = !empty($vr['route_id']) ? (int)$vr['route_id'] : null;
+                        }
+                    }
+                }
+            } elseif ($role === 'attender' && $this->db->table_exists('attenders')) {
+                $this->db->select('id')->from('attenders');
+                $this->db->group_start();
+                if (!empty($name)) {
+                    $this->db->like('attender_name', $name);
+                    if (!empty($first_name) && $first_name !== $name) {
+                        $this->db->or_like('attender_name', $first_name);
+                    }
+                }
+                if (!empty($staff_user->id)) {
+                    $this->db->or_where('note', 'Staff ID: ' . (int)$staff_user->id);
+                }
+                $this->db->group_end();
+                $att_rows = $this->db->get()->result_array();
+                foreach ($att_rows as $ar) {
+                    $matched_attender_ids[] = (int)$ar['id'];
+                }
+                if (!empty($matched_attender_ids) && $this->db->table_exists('vehicle_routes')) {
+                    $vr = $this->db->select('vr.vehicle_id, vr.route_id, v.vehicle_no')
+                        ->from('vehicle_routes vr')
+                        ->join('vehicles v', 'v.id = vr.vehicle_id', 'left')
+                        ->where_in('vr.attender_id', $matched_attender_ids)
+                        ->limit(1)->get()->row_array();
+                    if ($vr) {
+                        $assigned_bus_id     = !empty($vr['vehicle_id']) ? (int)$vr['vehicle_id'] : null;
+                        $assigned_bus_number = !empty($vr['vehicle_no']) ? $vr['vehicle_no'] : null;
+                        $assigned_route_id   = !empty($vr['route_id']) ? (int)$vr['route_id'] : null;
+                    }
+                }
+            }
+        }
+
+        // 3. Fetch only matching route details with bus, driver, attender, and stops
+        $route_details = [];
+        $should_query_routes = true;
+        if ($role === 'attender' && empty($matched_attender_ids)) {
+            $should_query_routes = false;
+        } elseif ($role === 'driver' && empty($matched_driver_id)) {
+            $should_query_routes = false;
+        } elseif (!empty($student_session_id) && empty($assigned_route_id)) {
+            $should_query_routes = false;
+        }
+
+        if ($should_query_routes && $this->db->table_exists('transport_route')) {
+            $stops_by_route = [];
+            if ($this->db->table_exists('route_pickup_point')) {
+                $has_point_type   = $this->db->field_exists('point_type', 'route_pickup_point');
+                $has_order_number = $this->db->field_exists('order_number', 'route_pickup_point');
+                $has_latitude     = $this->db->table_exists('pickup_point') && $this->db->field_exists('latitude', 'pickup_point');
+                $has_longitude    = $this->db->table_exists('pickup_point') && $this->db->field_exists('longitude', 'pickup_point');
+
+                $select_cols = 'rpp.id as route_pickup_point_id, rpp.transport_route_id, rpp.pickup_point_id, pp.name as pickup_point_name, rpp.pickup_time, rpp.fees, rpp.destination_distance';
+                $select_cols .= $has_order_number ? ', rpp.order_number' : ', 1 as order_number';
+                $select_cols .= $has_point_type ? ', rpp.point_type' : ', "stop" as point_type';
+                $select_cols .= $has_latitude ? ', pp.latitude' : ', NULL as latitude';
+                $select_cols .= $has_longitude ? ', pp.longitude' : ', NULL as longitude';
+
+                $this->db->select($select_cols)
+                    ->from('route_pickup_point rpp')
+                    ->join('pickup_point pp', 'pp.id = rpp.pickup_point_id', 'left')
+                    ->order_by('rpp.transport_route_id', 'ASC');
+                if ($has_order_number) {
+                    $this->db->order_by('rpp.order_number', 'ASC');
+                } else {
+                    $this->db->order_by('rpp.id', 'ASC');
+                }
+                $stops_raw = $this->db->get()->result_array();
+                foreach ($stops_raw as $sp) {
+                    $tr_id = (int)$sp['transport_route_id'];
+                    $stops_by_route[$tr_id][] = [
+                        'route_pickup_point_id' => (int)$sp['route_pickup_point_id'],
+                        'pickup_point_id'       => !empty($sp['pickup_point_id']) ? (int)$sp['pickup_point_id'] : null,
+                        'pickup_point_name'     => (string)$sp['pickup_point_name'],
+                        'pickup_time'           => (string)$sp['pickup_time'],
+                        'fees'                  => $sp['fees'],
+                        'destination_distance'  => $sp['destination_distance'],
+                        'order_number'          => !empty($sp['order_number']) ? (int)$sp['order_number'] : 1,
+                        'point_type'            => !empty($sp['point_type']) ? $sp['point_type'] : 'stop',
+                        'latitude'              => $sp['latitude'],
+                        'longitude'             => $sp['longitude']
+                    ];
+                }
+            }
+
+            $this->db->select('
+                tr.id as route_id,
+                tr.route_title,
+                tr.note,
+                tr.is_active,
+                vr.vehicle_id as bus_id,
+                v.vehicle_no as bus_number,
+                v.vehicle_model,
+                v.max_seating_capacity,
+                COALESCE(vr.driver_id, v.driver_id) as driver_id,
+                COALESCE(d_vr.driver_name, d_v.driver_name) as driver_name,
+                COALESCE(d_vr.contact, d_v.contact) as driver_contact,
+                vr.attender_id,
+                att.attender_name
+            ')
+            ->from('transport_route tr')
+            ->join('vehicle_routes vr', 'vr.route_id = tr.id', 'left')
+            ->join('vehicles v', 'v.id = vr.vehicle_id', 'left')
+            ->join('drivers d_vr', 'd_vr.id = vr.driver_id', 'left')
+            ->join('drivers d_v', 'd_v.id = v.driver_id', 'left')
+            ->join('attenders att', 'att.id = vr.attender_id', 'left');
+
+            if ($role === 'attender' && !empty($matched_attender_ids)) {
+                $this->db->where_in('vr.attender_id', $matched_attender_ids);
+            } elseif ($role === 'driver' && !empty($matched_driver_id)) {
+                $this->db->group_start()
+                    ->where('vr.driver_id', $matched_driver_id)
+                    ->or_where('v.driver_id', $matched_driver_id)
+                    ->group_end();
+            } elseif (!empty($assigned_route_id)) {
+                $this->db->where('tr.id', $assigned_route_id);
+            }
+
+            $routes_raw = $this->db->order_by('tr.id', 'ASC')->get()->result_array();
+
+            foreach ($routes_raw as $r) {
+                $rid = (int)$r['route_id'];
+                $route_details[] = [
+                    'route_id'             => $rid,
+                    'route_title'          => (string)$r['route_title'],
+                    'note'                 => $r['note'],
+                    'is_active'            => $r['is_active'],
+                    'bus_id'               => !empty($r['bus_id']) ? (int)$r['bus_id'] : null,
+                    'bus_number'           => $r['bus_number'],
+                    'vehicle_model'        => $r['vehicle_model'],
+                    'max_seating_capacity' => $r['max_seating_capacity'],
+                    'driver_id'            => !empty($r['driver_id']) ? (int)$r['driver_id'] : null,
+                    'driver_name'          => $r['driver_name'],
+                    'driver_contact'       => $r['driver_contact'],
+                    'attender_id'          => !empty($r['attender_id']) ? (int)$r['attender_id'] : null,
+                    'attender_name'        => $r['attender_name'],
+                    'stops'                => isset($stops_by_route[$rid]) ? $stops_by_route[$rid] : []
+                ];
+            }
+        }
+
+        return [
+            'bus_id'        => $assigned_bus_id,
+            'bus_number'    => $assigned_bus_number,
+            'route_id'      => $assigned_route_id,
+            'route_details' => $route_details
+        ];
     }
 
 }

@@ -38,7 +38,7 @@ class Vehroute extends Admin_Controller
             $vehicle             = $this->input->post('vehicle');
             $route_id            = $this->input->post('route_id');
             $driver_id           = $this->input->post('driver_id');
-            $attender_id         = $this->input->post('attender_id');
+            $attender_id         = $this->_resolve_attender_id($this->input->post('attender_id'));
             $vehicle_batch_array = array();
             foreach ($vehicle as $vec_key => $vec_value) {
 
@@ -114,7 +114,7 @@ class Vehroute extends Admin_Controller
             $pre_route_id   = $this->input->post('pre_route_id');
             $route_id       = $this->input->post('route_id');
             $driver_id      = $this->input->post('driver_id');
-            $attender_id    = $this->input->post('attender_id');
+            $attender_id    = $this->_resolve_attender_id($this->input->post('attender_id'));
 
             $add_result    = array_diff($vehicle, $prev_vec_route);
             $delete_result = array_diff($prev_vec_route, $vehicle);
@@ -168,6 +168,45 @@ class Vehroute extends Admin_Controller
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">' . $this->lang->line('update_message') . '</div>');
             redirect('admin/vehroute/index');
         }
+    }
+
+    /**
+     * Resolve synthetic staff attender IDs (e.g. "staff_5") into a valid integer attenders.id
+     */
+    private function _resolve_attender_id($attender_id)
+    {
+        if ($attender_id === '' || $attender_id === null) {
+            return null;
+        }
+        if (is_string($attender_id) && strpos($attender_id, 'staff_') === 0) {
+            $staff_id = (int)str_replace('staff_', '', $attender_id);
+            $staff    = $this->db->where('id', $staff_id)->get('staff')->row_array();
+            if (!$staff) {
+                return null;
+            }
+            $name_first = trim($staff['name']);
+            $full_name  = trim($staff['name'] . ' ' . $staff['surname']);
+
+            $existing = $this->db->group_start()
+                ->where('attender_name', $full_name)
+                ->or_where('attender_name', $name_first)
+                ->group_end()
+                ->limit(1)
+                ->get('attenders')->row_array();
+
+            if ($existing) {
+                return (int)$existing['id'];
+            }
+
+            $new_id = $this->attender_model->add(array(
+                'attender_name' => $name_first ?: $full_name,
+                'address'       => !empty($staff['local_address']) ? $staff['local_address'] : '-',
+                'note'          => 'Staff ID: ' . $staff_id,
+                'status'        => ($staff['is_active'] == 1) ? 'Active' : 'Inactive',
+            ));
+            return $new_id ? (int)$new_id : null;
+        }
+        return (int)$attender_id;
     }
 
 }

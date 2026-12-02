@@ -837,10 +837,20 @@ class Student extends Admin_Controller
 
                         $student_phone = !empty($student_data['mobileno']) ? $student_data['mobileno'] : '';
                         $guardian_phone = !empty($student_data['guardian_phone']) ? $student_data['guardian_phone'] : '';
+                        $admission_no = !empty($response['data']['admission_no'])
+                            ? $response['data']['admission_no']
+                            : trim((string)$this->input->post('admission_no'));
+                        if (empty($admission_no) && !empty($student_id)) {
+                            $saved_student = $this->student_model->get($student_id);
+                            if (!empty($saved_student['admission_no'])) {
+                                $admission_no = $saved_student['admission_no'];
+                            }
+                        }
 
                         // Call external registration, supplying the generated credentials
                         $external_registration_result = $this->send_external_student_registration([
                             'name' => trim($student_data['firstname'] . ' ' . $student_data['lastname']),
+                            'admission_no' => $admission_no,
                             'student_class' => $student_class_name,
                             'division' => $division_name,
                             'address' => !empty($student_data['permanent_address'])
@@ -855,7 +865,8 @@ class Student extends Admin_Controller
                             'link' => 'https://school.onedusoft.in/site/userlogin'
                         ], $base_url, [
                             'username' => $this->student_login_prefix . $student_id,
-                            'password' => $user_password
+                            'password' => $user_password,
+                            'admission_no' => $admission_no
                         ]);
 
 
@@ -1882,9 +1893,12 @@ class Student extends Admin_Controller
             log_message('debug', 'Store‑credentials URL: ' . rtrim($base_url, '/') . '/api/v1/edusoft/store-credentials');
             $store_credentials_url = rtrim($base_url, '/') . '/api/v1/edusoft/store-credentials';
             $cred_payload = [
-                'student_id' => $objectId,
-                'username' => isset($credentials['username']) ? $credentials['username'] : '',
-                'password' => isset($credentials['password']) ? $credentials['password'] : ''
+                'student_id'   => $objectId,
+                'username'     => isset($credentials['username']) ? $credentials['username'] : '',
+                'password'     => isset($credentials['password']) ? $credentials['password'] : '',
+                'admission_no' => !empty($credentials['admission_no'])
+                    ? $credentials['admission_no']
+                    : (!empty($payload['admission_no']) ? $payload['admission_no'] : '')
             ];
 
             $ch2 = curl_init($store_credentials_url);
@@ -2237,8 +2251,17 @@ class Student extends Admin_Controller
                                 $student_phone = !empty($student_data[$i]['mobileno']) ? $student_data[$i]['mobileno'] : '';
                                 $guardian_phone = !empty($student_data[$i]['guardian_phone']) ? $student_data[$i]['guardian_phone'] : '';
 
+                                $import_adm_no = !empty($admission_no) ? $admission_no : (!empty($student_data[$i]['admission_no']) ? $student_data[$i]['admission_no'] : '');
+                                if (empty($import_adm_no) && !empty($insert_id)) {
+                                    $saved_imp = $this->student_model->get($insert_id);
+                                    if (!empty($saved_imp['admission_no'])) {
+                                        $import_adm_no = $saved_imp['admission_no'];
+                                    }
+                                }
+
                                 $external_registration_result = $this->send_external_student_registration([
                                     'name' => trim($student_data[$i]['firstname'] . ' ' . $student_data[$i]['lastname']),
+                                    'admission_no' => $import_adm_no,
                                     'student_class' => $student_class_name,
                                     'division' => $division_name,
                                     'address' => !empty($student_data[$i]['permanent_address']) ? $student_data[$i]['permanent_address'] : $student_data[$i]['current_address'],
@@ -2251,7 +2274,8 @@ class Student extends Admin_Controller
                                     'link' => 'https://school.onedusoft.in/site/userlogin'
                                 ], 'http://43.205.138.36:8000', [
                                     'username' => $this->student_login_prefix . $insert_id,
-                                    'password' => $user_password
+                                    'password' => $user_password,
+                                    'admission_no' => $import_adm_no
                                 ]);
 
                                 if (!$external_registration_result['success']) {
