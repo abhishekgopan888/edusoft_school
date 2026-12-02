@@ -457,4 +457,30 @@ class Subjectgroup_model extends MY_Model {
         return $query->result();
     }
 
+    public function getSyllabusByClassSection($class_id, $section_id, $session_id = null) {
+        if (empty($class_id) || empty($section_id)) {
+            return '';
+        }
+        $this->ensure_schema();
+        $session_id = IsNullOrEmptyString($session_id) ? $this->current_session : $session_id;
+        $this->db->select('subject_groups.syllabus');
+        $this->db->from('subject_group_class_sections');
+        $this->db->join('class_sections', 'class_sections.id = subject_group_class_sections.class_section_id');
+        $this->db->join('subject_groups', 'subject_groups.id = subject_group_class_sections.subject_group_id');
+        $this->db->where('class_sections.class_id', $class_id);
+        $this->db->where('class_sections.section_id', $section_id);
+        if (!empty($session_id)) {
+            $this->db->where("(subject_groups.session_id = " . $this->db->escape($session_id) . " OR subject_groups.session_id IS NULL OR subject_groups.session_id = 0)", null, false);
+        }
+        $this->db->where('subject_groups.syllabus IS NOT NULL', null, false);
+        $this->db->where("subject_groups.syllabus != ''", null, false);
+        $this->db->order_by('subject_groups.id', 'DESC');
+        $this->db->limit(1);
+        $query = $this->db->get();
+        if ($query && $query->num_rows() > 0) {
+            return (string) $query->row()->syllabus;
+        }
+        return '';
+    }
+
 }

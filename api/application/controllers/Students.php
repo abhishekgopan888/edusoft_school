@@ -1,5 +1,5 @@
-<?php
 defined('BASEPATH') or exit('No direct script access allowed');
+<?php
 
 require_once APPPATH . 'controllers/api/Base.php';
 

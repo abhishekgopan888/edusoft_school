@@ -178,22 +178,6 @@ if ($this->rbac->hasPrivilege('routes', 'can_add') || $this->rbac->hasPrivilege(
                                             <?php
 } else {
     $count = 1;
-    $shortStopName = function ($name, $maxLen = 22) {
-        $name = trim((string)$name);
-        if ($name === '' || $name === '-') {
-            return '-';
-        }
-        $firstPart = trim(explode(',', $name)[0]);
-        if ($firstPart === '') {
-            $firstPart = $name;
-        }
-        if (function_exists('mb_strlen') && mb_strlen($firstPart) > $maxLen) {
-            return mb_substr($firstPart, 0, $maxLen - 3) . '...';
-        } elseif (strlen($firstPart) > $maxLen) {
-            return substr($firstPart, 0, $maxLen - 3) . '...';
-        }
-        return $firstPart;
-    };
     foreach ($listroute as $data) {
         $start_display = !empty($data['start_point_name']) ? $data['start_point_name'] : (!empty($data['pickup_point_names']) ? explode(',', $data['pickup_point_names'])[0] : '-');
         $drop_display  = !empty($data['drop_point_name']) ? $data['drop_point_name'] : '-';
@@ -202,7 +186,7 @@ if ($this->rbac->hasPrivilege('routes', 'can_add') || $this->rbac->hasPrivilege(
                                                     <td class="mailbox-name"> <?php echo $data['route_title'] ?></td>
                                                     <td class="mailbox-name">
                                                         <?php if (!empty($start_display) && $start_display !== '-') { ?>
-                                                            <span class="label label-success" style="font-size:11px; font-weight:normal;" data-toggle="tooltip" title="<?php echo htmlspecialchars($start_display); ?>"><i class="fa fa-map-marker"></i> <?php echo htmlspecialchars($shortStopName($start_display)); ?></span>
+                                                            <span class="label label-success"><i class="fa fa-map-marker"></i></span> <?php echo htmlspecialchars($start_display); ?>
                                                         <?php } else { ?>
                                                             <span class="text-muted">-</span>
                                                         <?php } ?>
@@ -211,10 +195,10 @@ if ($this->rbac->hasPrivilege('routes', 'can_add') || $this->rbac->hasPrivilege(
                                                         <?php
                                                         if (!empty($data['between_stops_array'])) {
                                                             foreach ($data['between_stops_array'] as $b_idx => $b_name) {
-                                                                echo '<span class="label label-info" style="display:inline-block; margin:2px 2px; font-weight:normal; font-size:11px;" data-toggle="tooltip" title="' . htmlspecialchars($b_name) . '"><i class="fa fa-map-pin"></i> ' . ($b_idx + 1) . '. ' . htmlspecialchars($shortStopName($b_name)) . '</span> ';
+                                                                echo '<span class="label label-info" style="display:inline-block; margin:2px 2px; font-weight:normal; font-size:11px;"><i class="fa fa-map-pin"></i> ' . ($b_idx + 1) . '. ' . htmlspecialchars($b_name) . '</span> ';
                                                             }
                                                         } elseif (!empty($data['between_stops_names'])) {
-                                                            echo '<span data-toggle="tooltip" title="' . htmlspecialchars($data['between_stops_names']) . '">' . htmlspecialchars($shortStopName($data['between_stops_names'])) . '</span>';
+                                                            echo htmlspecialchars($data['between_stops_names']);
                                                         } else {
                                                             echo '<span class="text-muted">-</span>';
                                                         }
@@ -222,7 +206,7 @@ if ($this->rbac->hasPrivilege('routes', 'can_add') || $this->rbac->hasPrivilege(
                                                     </td>
                                                     <td class="mailbox-name">
                                                         <?php if (!empty($drop_display) && $drop_display !== '-') { ?>
-                                                            <span class="label label-danger" style="font-size:11px; font-weight:normal;" data-toggle="tooltip" title="<?php echo htmlspecialchars($drop_display); ?>"><i class="fa fa-flag-checkered"></i> <?php echo htmlspecialchars($shortStopName($drop_display)); ?></span>
+                                                            <span class="label label-danger"><i class="fa fa-flag-checkered"></i></span> <?php echo htmlspecialchars($drop_display); ?>
                                                         <?php } else { ?>
                                                             <span class="text-muted">-</span>
                                                         <?php } ?>

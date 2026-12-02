@@ -248,6 +248,8 @@ class Student extends Admin_Controller
         $data['student_doc_id'] = $id;
         $data['category_list'] = $this->category_model->get();
 
+        $student_syllabus = !empty($student['syllabus']) ? $student['syllabus'] : $this->subjectgroup_model->getSyllabusByClassSection($student['class_id'], $student['section_id']);
+        $data['student_syllabus'] = $student_syllabus;
         $data['student'] = $student;
 
         $data["class_section"] = $this->student_model->getClassSection($student["class_id"]);
@@ -574,6 +576,10 @@ class Student extends Admin_Controller
 
                 $class_id = $this->input->post('class_id');
                 $section_id = $this->input->post('section_id');
+                $syllabus = trim((string) $this->input->post('syllabus'));
+                if ($syllabus === '' && !empty($class_id) && !empty($section_id)) {
+                    $syllabus = $this->subjectgroup_model->getSyllabusByClassSection($class_id, $section_id);
+                }
                 $fees_discount = $this->input->post('fees_discount');
                 $route_pickup_point_id = $this->input->post('route_pickup_point_id');
                 $vehroute_id = $this->input->post('vehroute_id');
@@ -614,6 +620,7 @@ class Student extends Admin_Controller
                     'guardian_phone' => $this->input->post('guardian_phone'),
                     'guardian_address' => $this->input->post('guardian_address'),
                     'hostel_room_id' => $hostel_room_id,
+                    'syllabus' => $syllabus,
                     'note' => $this->input->post('note'),
                     'is_active' => 'yes',
                 );
@@ -853,6 +860,7 @@ class Student extends Admin_Controller
                             'admission_no' => $admission_no,
                             'student_class' => $student_class_name,
                             'division' => $division_name,
+                            'syllabus' => $syllabus,
                             'address' => !empty($student_data['permanent_address'])
                                 ? $student_data['permanent_address']
                                 : $student_data['current_address'],
@@ -866,7 +874,8 @@ class Student extends Admin_Controller
                         ], $base_url, [
                             'username' => $this->student_login_prefix . $student_id,
                             'password' => $user_password,
-                            'admission_no' => $admission_no
+                            'admission_no' => $admission_no,
+                            'syllabus' => $syllabus
                         ]);
 
 
@@ -1898,7 +1907,10 @@ class Student extends Admin_Controller
                 'password'     => isset($credentials['password']) ? $credentials['password'] : '',
                 'admission_no' => !empty($credentials['admission_no'])
                     ? $credentials['admission_no']
-                    : (!empty($payload['admission_no']) ? $payload['admission_no'] : '')
+                    : (!empty($payload['admission_no']) ? $payload['admission_no'] : ''),
+                'syllabus'     => !empty($credentials['syllabus'])
+                    ? $credentials['syllabus']
+                    : (!empty($payload['syllabus']) ? $payload['syllabus'] : '')
             ];
 
             $ch2 = curl_init($store_credentials_url);
@@ -2259,11 +2271,16 @@ class Student extends Admin_Controller
                                     }
                                 }
 
+                                $import_syllabus = !empty($student_data[$i]['syllabus'])
+                                    ? $student_data[$i]['syllabus']
+                                    : $this->subjectgroup_model->getSyllabusByClassSection($class_id, $section_id);
+
                                 $external_registration_result = $this->send_external_student_registration([
                                     'name' => trim($student_data[$i]['firstname'] . ' ' . $student_data[$i]['lastname']),
                                     'admission_no' => $import_adm_no,
                                     'student_class' => $student_class_name,
                                     'division' => $division_name,
+                                    'syllabus' => $import_syllabus,
                                     'address' => !empty($student_data[$i]['permanent_address']) ? $student_data[$i]['permanent_address'] : $student_data[$i]['current_address'],
                                     'dob' => $student_data[$i]['dob'],
                                     'student_phone' => $student_phone,
@@ -2275,7 +2292,8 @@ class Student extends Admin_Controller
                                 ], 'http://43.205.138.36:8000', [
                                     'username' => $this->student_login_prefix . $insert_id,
                                     'password' => $user_password,
-                                    'admission_no' => $import_adm_no
+                                    'admission_no' => $import_adm_no,
+                                    'syllabus' => $import_syllabus
                                 ]);
 
                                 if (!$external_registration_result['success']) {
@@ -2378,6 +2396,9 @@ class Student extends Admin_Controller
         $data['title'] = $this->lang->line('edit_student');
         $data['id'] = $id;
         $student = $this->student_model->get($id);
+        if (empty($student['syllabus']) && !empty($student['class_id']) && !empty($student['section_id'])) {
+            $student['syllabus'] = $this->subjectgroup_model->getSyllabusByClassSection($student['class_id'], $student['section_id']);
+        }
         $genderList = $this->customlib->getGender();
         $data['student'] = $student;
         $data["month"] = $this->customlib->getMonthDropdown();
@@ -2587,6 +2608,10 @@ class Student extends Admin_Controller
                 $total_siblings = count($siblings);
                 $class_id = $this->input->post('class_id');
                 $section_id = $this->input->post('section_id');
+                $syllabus = trim((string) $this->input->post('syllabus'));
+                if ($syllabus === '' && !empty($class_id) && !empty($section_id)) {
+                    $syllabus = $this->subjectgroup_model->getSyllabusByClassSection($class_id, $section_id);
+                }
                 $hostel_room_id = $this->input->post('hostel_room_id');
                 $fees_discount = $this->input->post('fees_discount');
                 $route_pickup_point_id = $this->input->post('route_pickup_point_id');
@@ -2626,6 +2651,7 @@ class Student extends Admin_Controller
                     'guardian_phone' => $this->input->post('guardian_phone'),
                     'guardian_address' => $this->input->post('guardian_address'),
                     'hostel_room_id' => $hostel_room_id,
+                    'syllabus' => $syllabus,
                     'note' => $this->input->post('note'),
                     'is_active' => 'yes',
                 );
@@ -4673,5 +4699,13 @@ class Student extends Admin_Controller
         if ($percentage >= 40)
             return 'D';
         return 'F';
+    }
+
+    public function getSyllabusByClassSection()
+    {
+        $class_id = $this->input->get('class_id');
+        $section_id = $this->input->get('section_id');
+        $syllabus = $this->subjectgroup_model->getSyllabusByClassSection($class_id, $section_id);
+        echo json_encode(array('syllabus' => $syllabus));
     }
 }

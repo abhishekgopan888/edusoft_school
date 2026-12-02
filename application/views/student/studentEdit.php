@@ -97,6 +97,18 @@ $count++;
                                                 <span class="text-danger"><?php echo form_error('section_id'); ?></span>
                                             </div>
                                         </div>
+                                        <?php $selected_syllabus = set_value('syllabus', isset($student['syllabus']) ? $student['syllabus'] : ''); ?>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="syllabus"><?php echo $this->lang->line('syllabus') ? $this->lang->line('syllabus') : 'Syllabus'; ?></label>
+                                                <select id="syllabus" name="syllabus" class="form-control">
+                                                    <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                                    <option value="NCERT" <?php echo $selected_syllabus == 'NCERT' ? 'selected="selected"' : ''; ?>>NCERT</option>
+                                                    <option value="SCERT" <?php echo $selected_syllabus == 'SCERT' ? 'selected="selected"' : ''; ?>>SCERT</option>
+                                                </select>
+                                                <span class="text-danger"><?php echo form_error('syllabus'); ?></span>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-3">
@@ -1229,9 +1241,34 @@ echo set_value('rte', $student['rte']) == "No" ? "checked" : "";
 
         $(document).on('change', '#class_id', function (e) {
             $('#section_id').html("");
+            $('#syllabus').val("");
             var class_id = $(this).val();
             getSectionByClass(class_id, 0, 'section_id');
         });
+
+        $(document).on('change', '#section_id', function (e) {
+            syncSyllabusByClassSection($('#class_id').val(), $(this).val());
+        });
+
+        function syncSyllabusByClassSection(class_id, section_id) {
+            if (!class_id || !section_id) {
+                return;
+            }
+            $.ajax({
+                type: "GET",
+                url: '<?php echo base_url() ?>student/getSyllabusByClassSection',
+                data: {'class_id': class_id, 'section_id': section_id},
+                dataType: "json",
+                success: function (res) {
+                    if (res && res.syllabus) {
+                        if ($('#syllabus option[value="' + res.syllabus + '"]').length === 0) {
+                            $('#syllabus').append($('<option>', {value: res.syllabus, text: res.syllabus}));
+                        }
+                        $('#syllabus').val(res.syllabus);
+                    }
+                }
+            });
+        }
 
         $(document).on('click', '#sibiling_class_id', function () {
             var class_id = $(this).val();
