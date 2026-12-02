@@ -41954,61 +41954,60 @@ body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header butt
     margin: 0 !important;
 }
 
-/* Student Fees Header Row Full Width (Back Button at Right) & Collect Selected Button Theme */
-body:not(.dark) .content-wrapper .box-header>.row {
-    width: 100% !important;
-    margin: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-}
-
-body:not(.dark) .content-wrapper .box-header>.row::before,
-body:not(.dark) .content-wrapper .box-header>.row::after {
-    display: none !important;
-    content: none !important;
-}
-
-body:not(.dark) .content-wrapper .box-header>.row>[class*="col-"]:first-child {
-    width: auto !important;
-    padding-left: 0 !important;
-    float: none !important;
-}
-
-body:not(.dark) .content-wrapper .box-header>.row>[class*="col-"]:last-child {
-    width: auto !important;
-    margin-left: auto !important;
-    padding-right: 0 !important;
-    text-align: right !important;
-    float: none !important;
-}
-
-body:not(.dark) .content-wrapper .box-header>.row .box-title {
-    white-space: nowrap !important;
-}
-
-body:not(.dark) .content-wrapper button.btn-warning.collectSelected,
-body:not(.dark) .content-wrapper .btn-warning.collectSelected {
-    background: linear-gradient(135deg, #b64bce 0%, #4e32c9e8 100%) !important;
-    border: 1px solid rgba(49, 27, 146, 0.25) !important;
-    color: #ffffff !important;
-    font-weight: 600 !important;
-    box-shadow: 0 4px 12px rgba(49, 27, 146, 0.24) !important;
-    transition: all 0.2s ease !important;
-}
-
-body:not(.dark) .content-wrapper button.btn-warning.collectSelected:hover,
-body:not(.dark) .content-wrapper .btn-warning.collectSelected:hover,
-body:not(.dark) .content-wrapper button.btn-warning.collectSelected:focus {
-    background: linear-gradient(135deg, #271478 0%, #4127b3 100%) !important;
-    color: #ffffff !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 6px 16px rgba(49, 27, 146, 0.32) !important;
-}
-
 body:not(.dark) .content-wrapper .nav-tabs-custom .tab-pane img.img-thumbnail {
     border-radius: 12px !important;
     border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
     box-shadow: 0 2px 8px rgba(64, 9, 126, 0.06) !important;
     padding: 3px !important;
+}
+
+/* Override Legacy Exam Schedule (#exam_group_id / #subjects_table) Select & Required Asterisk */
+body:not(.dark) .content-wrapper .box:has(#subjects_table) .form-group>small.req,
+body:not(.dark) .content-wrapper .box:has(form[action*="admin/exam_schedule"]) .form-group>small.req {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(#subjects_table) select#exam_group_id,
+body:not(.dark) .content-wrapper .box:has(form[action*="admin/exam_schedule"]) select#exam_group_id {
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 22px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
+    padding: 8px 36px 8px 16px !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: #241d3b !important;
+    box-shadow: none !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(#subjects_table) select#exam_group_id:focus,
+body:not(.dark) .content-wrapper .box:has(form[action*="admin/exam_schedule"]) select#exam_group_id:focus {
+    border-color: #603cd8 !important;
+    box-shadow: 0 0 0 3.5px rgba(96, 60, 216, 0.12) !important;
+    outline: none !important;
+}
+
+/* Pin Select2 Chevron Icon to Far Right */
+body:not(.dark) .content-wrapper .select2-container--default .select2-selection--single,
+body:not(.dark) .modal-content .select2-container--default .select2-selection--single {
+    position: relative !important;
+}
+
+body:not(.dark) .content-wrapper .select2-container--default .select2-selection--single .select2-selection__rendered,
+body:not(.dark) .modal-content .select2-container--default .select2-selection--single .select2-selection__rendered {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    padding-right: 34px !important;
+}
+
+body:not(.dark) .content-wrapper .select2-container--default .select2-selection--single .select2-selection__rendered::after,
+body:not(.dark) .content-wrapper .select2-container--default .select2-selection--single::after,
+body:not(.dark) .modal-content .select2-container--default .select2-selection--single .select2-selection__rendered::after,
+body:not(.dark) .modal-content .select2-container--default .select2-selection--single::after {
+    position: absolute !important;
+    right: 14px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
 }
