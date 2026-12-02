@@ -15,9 +15,13 @@
         </form>
     <?php } ?>
     <section class="sidebar" id="sibe-box">
-        <?php $this->load->view('layout/top_sidemenu'); ?>
-
         <ul class="sidebar-menu verttop">
+            <li class="home-menu-item <?php echo ($this->router->fetch_class() == 'admin' && $this->router->fetch_method() == 'dashboard') ? 'active' : ''; ?>">
+                <a href="<?php echo base_url(); ?>admin/admin/dashboard" title="<?php echo $this->lang->line('dashboard') ?: 'Dashboard'; ?>">
+                    <i class="fa fa-home"></i>
+                    <span><?php echo $this->lang->line('dashboard') ?: 'Dashboard'; ?></span>
+                </a>
+            </li>
 
             <!-- //==================sidebar dynamic======================= -->
 
