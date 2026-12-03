@@ -16033,7 +16033,7 @@ button.search.btn {
 .attachment-left-space {
     padding-left: 2.5rem;
     padding-bottom: 0.5rem;
-    color: var(--bs-success-color);
+    color: #000000e6;
 }
 
 .text-blue-light {
@@ -43353,4 +43353,92 @@ body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-gr
     background: #ef4444 !important;
     color: #ffffff !important;
     border-color: #ef4444 !important;
+}
+
+/* Copy Lesson (admin/lessonplan/copylesson): Divider Spacing, Flush Table, Aligned Topic Checkboxes & Select Subject Card */
+body:not(.dark) .content-wrapper .box.box-primary:has(form[action*="copylesson"]) form[action*="copylesson"] .box-body {
+    padding-bottom: 22px !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson h4.mb10 {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+    margin: 0 0 14px 0 !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson .table-responsive.mailbox-messages {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns li {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 6px !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns li label.checkbox-inline:empty {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns li>span {
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    min-width: 28px !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns li label.checkbox-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: #241d3b !important;
+    cursor: pointer !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns li label.checkbox-inline input[type="checkbox"] {
+    position: static !important;
+    margin: 0 !important;
+    width: 16px !important;
+    height: 16px !important;
+    accent-color: #603cd8 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson .col-md-4 {
+    background: #ffffff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 14px !important;
+    padding: 18px 18px 16px !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson table#headerTable tr:has(> th) th:first-child {
+    width: 64px !important;
+    min-width: 64px !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson table#headerTable tr:not(:has(> th)) td:first-child {
+    width: 64px !important;
+    min-width: 64px !important;
+    border-right: 1px solid rgba(96, 60, 216, 0.12) !important;
 }
