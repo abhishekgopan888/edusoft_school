@@ -42401,3 +42401,218 @@ body:not(.dark) #subjectmarkModal table#subjects_table tbody td:last-child {
 body:not(.dark) #subjectmarkModal table#subjects_table tbody tr:last-child td {
     border-bottom: none !important;
 }
+
+/* Student Attendance Table (.form_attendence): Horizontal Radio Options & Clean Table Inputs */
+body:not(.dark) .form_attendence .table-responsive {
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    overflow-x: auto !important;
+    background: #ffffff !important;
+}
+
+body:not(.dark) .form_attendence table.table thead th.noteinput {
+    text-align: left !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td:has(> .radio-inline) {
+    min-width: 360px !important;
+    white-space: nowrap !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td .radio-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 2px 10px 2px 0 !important;
+    padding-left: 20px !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td .radio-inline:last-child {
+    margin-right: 0 !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td .radio-inline label {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    padding-left: 4px !important;
+    margin-bottom: 0 !important;
+    cursor: pointer !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td input.form-control {
+    height: 36px !important;
+    min-height: 36px !important;
+    border-radius: 10px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
+    background-color: #ffffff !important;
+    color: #241d3b !important;
+    font-size: 13px !important;
+    padding: 6px 10px !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td input.form-control:focus {
+    border-color: #603cd8 !important;
+    box-shadow: 0 0 0 3px rgba(96, 60, 216, 0.12) !important;
+}
+
+/* Bootstrap Datetimepicker & Timepicker Dropdown Widget */
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu {
+    width: 210px !important;
+    min-width: 210px !important;
+    max-width: 230px !important;
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.16) !important;
+    background: #ffffff !important;
+    box-shadow: 0 10px 28px rgba(36, 29, 59, 0.14) !important;
+    z-index: 9999 !important;
+}
+
+body:not(.dark) .content-wrapper .bootstrap-datetimepicker-widget.dropdown-menu table,
+body:not(.dark) .box .bootstrap-datetimepicker-widget.dropdown-menu table,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table,
+body:not(.dark) .content-wrapper .bootstrap-timepicker-widget.dropdown-menu table,
+body:not(.dark) .box .bootstrap-timepicker-widget.dropdown-menu table,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    background: transparent !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table tbody tr,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table tbody tr:hover,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table tbody tr,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table tbody tr:hover {
+    background: transparent !important;
+    height: auto !important;
+}
+
+body:not(.dark) .content-wrapper .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) tbody tr td,
+body:not(.dark) .box .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) tbody tr td,
+body:not(.dark) .form_attendence table.table tbody td .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) tbody tr td,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) td,
+body:not(.dark) .content-wrapper .bootstrap-timepicker-widget.dropdown-menu table:not(#__never) tbody tr td,
+body:not(.dark) .box .bootstrap-timepicker-widget.dropdown-menu table:not(#__never) tbody tr td,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table:not(#__never) td {
+    padding: 3px 2px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    border: none !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    background: transparent !important;
+    color: #241d3b !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) tbody tr td.separator,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table:not(#__never) tbody tr td.separator {
+    min-width: 10px !important;
+    width: 10px !important;
+    padding: 0 !important;
+    color: #64748b !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td a,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table td a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    border-radius: 7px !important;
+    border: none !important;
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    transition: all 0.15s ease !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td a:hover,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table td a:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td a span,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td a i,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table td a i,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table td a span {
+    display: inline-block !important;
+    width: auto !important;
+    height: auto !important;
+    color: inherit !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td span.timepicker-hour,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td span.timepicker-minute {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 30px !important;
+    line-height: 30px !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+    background: #f8fafc !important;
+    border: 1px solid rgba(96, 60, 216, 0.18) !important;
+    border-radius: 8px !important;
+    margin: 0 auto !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td button[data-action="togglePeriod"] {
+    height: 30px !important;
+    min-width: 42px !important;
+    padding: 0 10px !important;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, #603cd8 0%, #8944e8 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 30px !important;
+    margin: 0 auto !important;
+    box-shadow: 0 2px 6px rgba(96, 60, 216, 0.25) !important;
+}
+
+body:not(.dark) .content-wrapper .bootstrap-timepicker-widget.dropdown-menu table tbody tr td input,
+body:not(.dark) .box .bootstrap-timepicker-widget.dropdown-menu table tbody tr td input,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table td input {
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 38px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 2px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    border-radius: 7px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.2) !important;
+    background: #ffffff !important;
+    color: #241d3b !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
