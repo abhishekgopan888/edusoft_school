@@ -258,11 +258,15 @@ class Front_Controller extends CI_Controller
 
         $this->front_setting = $this->frontcms_setting_model->get();
 
+        $front_cms_class  = $this->router->fetch_class();
+        $front_cms_method = $this->router->fetch_method();
+        $is_landing_page  = ($front_cms_class == "welcome" && $front_cms_method == "index");
+
         if (!$this->front_setting) {
-            redirect('site/userlogin');
+            if (!$is_landing_page) {
+                redirect('site/userlogin');
+            }
         } else {
-            $front_cms_class  = $this->router->fetch_class();
-            $front_cms_method = $this->router->fetch_method();
             if ($this->front_setting->is_active_front_cms) {
                 $this->config->set_item('front_layout', true);
             }
@@ -270,12 +274,13 @@ class Front_Controller extends CI_Controller
                 $this->config->set_item('front_layout', false);
             }
 
-            if (!$this->front_setting->is_active_front_cms && !$this->school_details->online_admission) {
+            if (!$this->front_setting->is_active_front_cms && !$this->school_details->online_admission && !$is_landing_page) {
                 redirect('site/userlogin');
             }
 
             if ($this->school_details->online_admission) {
                 if (!$this->front_setting->is_active_front_cms &&
+                    !$is_landing_page &&
                     !($front_cms_class == "welcome" && $front_cms_method == "admission") &&
                     !($front_cms_class == "welcome" && $front_cms_method == "editonlineadmission") &&
                     !($front_cms_class == "welcome" && $front_cms_method == "online_admission_review") &&
@@ -293,7 +298,7 @@ class Front_Controller extends CI_Controller
 
         }
 
-        $this->theme_path = $this->front_setting->theme;
+        $this->theme_path = !empty($this->front_setting->theme) ? $this->front_setting->theme : 'default';
 //================
         $language = ($this->school_details->language);
         $this->config->set_item('language', $language);
