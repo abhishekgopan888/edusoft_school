@@ -47,7 +47,7 @@
                                 ?>
                                 <span class="text-danger"><?php echo form_error('type'); ?></span>
 
-                                <div class="form-group"><br>
+                                <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('subject_code'); ?></label>
                                     <input id="category" name="code" placeholder="" type="text" class="form-control"  value="<?php echo set_value('code'); ?>" />
                                     <span class="text-danger"><?php echo form_error('code'); ?></span>

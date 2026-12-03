@@ -21485,11 +21485,17 @@ div.dt-container .dt-scroll-body::-webkit-scrollbar-thumb:hover {
     text-align: center !important;
     width: 42px !important;
     min-width: 40px !important;
-    color: #64748b !important;
     font-weight: 700 !important;
     font-size: 12.5px !important;
 }
 
+.content table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) tbody td:first-child,
+.box.box-info table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) tbody td:nth-child(1) {
+    color: #64748b !important;
+}
+
+.content table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:first-child,
+.box.box-info table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:nth-child(1),
 .content table:not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:first-child,
 .box.box-info table:not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:nth-child(1) {
     color: #ffffff !important;
@@ -40963,7 +40969,7 @@ body:not(.dark) .modal-content .modal-footer {
 body:not(.dark) .content-wrapper .box-footer .btn,
 body:not(.dark) .modal-content .modal-footer .btn {
     border-radius: 20px !important;
-    padding: 7px 18px !important;
+    padding: 8px 25px !important;
     font-weight: 600 !important;
 }
 
@@ -42722,4 +42728,138 @@ body:not(.dark) div.dt-button-collection .dt-button.active::after {
     font-weight: 700 !important;
     color: inherit !important;
     transform: none !important;
+}
+
+/* Global Fix: Hide <br> inside floating-label .form-group so labels sit flush on the top border */
+body:not(.dark) .content-wrapper .form-group:has(> .form-control, > select, > .select2, > .input-group)>br,
+body:not(.dark) .modal-content .form-group:has(> .form-control, > select, > .select2, > .input-group)>br {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="admin/subject"]) .radio-inline+.form-group {
+    margin-top: 14px !important;
+}
+
+/* Class Timetable Report (admin/timetable/classreport): Fix MONDAY Header, Column Widths, Cards & Print Button */
+body:not(.dark) .content-wrapper .box button.print_timetable,
+body:not(.dark) .content-wrapper .box button.print_timetable#load {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 10px !important;
+    margin: 12px 22px 8px 0 !important;
+    font-size: 14px !important;
+    box-shadow: 0 3px 10px rgba(96, 60, 216, 0.25) !important;
+}
+
+body:not(.dark) .content-wrapper .box button.print_timetable i {
+    margin: 0 !important;
+    font-size: 14px !important;
+}
+
+body:not(.dark) .content-wrapper .box .table-responsive:has(table.table-stripped .attachment-block) {
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    overflow-x: auto !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper .box .box-body .table-responsive table.table-stripped:not(#__never):has(.attachment-block) thead th,
+body:not(.dark) .content-wrapper .box .box-body .table-responsive table.table-stripped:not(#__never):has(.attachment-block) thead th:first-child {
+    color: #ffffff !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    width: 14.28% !important;
+    min-width: 135px !important;
+    padding: 12px 10px !important;
+}
+
+body:not(.dark) .content-wrapper .box .box-body .table-responsive table.table-stripped:not(#__never):has(.attachment-block) tbody td,
+body:not(.dark) .content-wrapper .box .box-body .table-responsive table.table-stripped:not(#__never):has(.attachment-block) tbody td:first-child {
+    width: 14.28% !important;
+    min-width: 135px !important;
+    vertical-align: top !important;
+    text-align: center !important;
+    padding: 12px 8px !important;
+    color: #334155 !important;
+    font-weight: 400 !important;
+    border-right: 1px solid rgba(96, 60, 216, 0.07) !important;
+    border-bottom: none !important;
+}
+
+body:not(.dark) .content-wrapper .box .box-body .table-responsive table.table-stripped:not(#__never):has(.attachment-block) tbody td:last-child {
+    border-right: none !important;
+}
+
+body:not(.dark) .content-wrapper .box table.table-stripped .attachment-block.block-b-noraml,
+body:not(.dark) .content-wrapper .box table.table-stripped .attachment-block.attachment-block-normal {
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 10px !important;
+    padding: 10px 12px !important;
+    margin-bottom: 8px !important;
+    box-shadow: 0 2px 8px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper .box table.table-stripped .attachment-block.attachment-block-normal {
+    text-align: left !important;
+}
+
+/* Edit Assign Class Teacher (admin/teacher/update_class_teacher): Match Assign Class Teacher Checkbox Cards */
+body:not(.dark) .content-wrapper .row:has(form[action*="update_class_teacher"]) .box-body .form-group:has(.checkbox)>label {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+    pointer-events: auto !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin-bottom: 10px !important;
+    display: inline-block !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="update_class_teacher"]) .box-body .checkbox {
+    margin: 6px 0 !important;
+    padding: 9px 14px !important;
+    border-radius: 9px !important;
+    background: #f8fafc !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="update_class_teacher"]) .box-body .checkbox:hover {
+    background: #f5f3ff !important;
+    border-color: rgba(96, 60, 216, 0.3) !important;
+    transform: translateX(2px) !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="update_class_teacher"]) .box-body .checkbox label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    color: #1e293b !important;
+    cursor: pointer !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="update_class_teacher"]) .box-body .checkbox input[type="checkbox"] {
+    position: static !important;
+    margin: 0 !important;
+    width: 17px !important;
+    height: 17px !important;
+    accent-color: #603cd8 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
 }
