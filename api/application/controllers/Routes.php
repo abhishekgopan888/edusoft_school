@@ -698,14 +698,27 @@ class Routes extends Base
      * GET /api/routes/students
      * Query parameters: route_id, search
      */
-    public function students()
+    public function students($route_id_param = null)
     {
         $this->_check_auth([], false);
 
-        $route_id = $this->input->get('route_id') ?? $this->input->get('routeid') ?? $this->input->get('id');
-        $search   = $this->input->get('search') ?? $this->input->get('q');
+        $json_input = json_decode(file_get_contents('php://input'), true);
+        if (!is_array($json_input)) {
+            $json_input = [];
+        }
 
-        $students = $this->_get_route_students($route_id, null, null, $search);
+        $route_id = $this->input->get('route_id')
+            ?? $this->input->get('routeid')
+            ?? $this->input->get('id')
+            ?? $this->input->post('route_id')
+            ?? $this->input->post('routeid')
+            ?? ($json_input['route_id'] ?? $json_input['routeid'] ?? $route_id_param);
+
+        $pickup_point_id = $this->input->get('pickup_point_id') ?? $this->input->get('pickuppointid') ?? ($json_input['pickup_point_id'] ?? null);
+        $vehicle_id      = $this->input->get('bus_id') ?? $this->input->get('vehicle_id') ?? ($json_input['bus_id'] ?? $json_input['vehicle_id'] ?? null);
+        $search          = $this->input->get('search') ?? $this->input->get('q') ?? $this->input->post('search') ?? ($json_input['search'] ?? null);
+
+        $students = $this->_get_route_students($route_id, $pickup_point_id, $vehicle_id, $search);
 
         $route_name = '';
         if (!empty($route_id) && $this->db->table_exists('transport_route')) {
@@ -1504,6 +1517,17 @@ class Routes extends Base
             return [];
         }
 
+        $current_session_id = null;
+        if ($this->db->table_exists('sch_settings')) {
+            $sch_row = $this->db->select('session_id')->from('sch_settings')->limit(1)->get()->row_array();
+            if (!empty($sch_row['session_id'])) {
+                $current_session_id = (int)$sch_row['session_id'];
+            }
+        }
+
+        $has_boarding_status = $this->db->field_exists('boarding_status', 'students');
+        $boarding_select = $has_boarding_status ? 's.boarding_status,' : 'NULL as boarding_status,';
+
         $this->db->select('
             s.id as student_id,
             s.admission_no,
@@ -1523,9 +1547,10 @@ class Routes extends Base
             s.guardian_relation,
             s.guardian_address,
             s.current_address,
-            s.boarding_status,
+            ' . $boarding_select . '
             c.class,
             sec.section,
+            ss.id as student_session_id,
             ss.route_pickup_point_id,
             ss.vehroute_id,
             COALESCE(vr.route_id, rpp.transport_route_id) as route_id,
@@ -1548,6 +1573,10 @@ class Routes extends Base
         ->join('vehicles v', 'v.id = vr.vehicle_id', 'left')
         ->where('s.is_active', 'yes')
         ->where('((ss.vehroute_id IS NOT NULL AND ss.vehroute_id > 0) OR (ss.route_pickup_point_id IS NOT NULL AND ss.route_pickup_point_id > 0))', null, false);
+
+        if ($current_session_id) {
+            $this->db->where('ss.session_id', $current_session_id);
+        }
 
         if (!empty($route_id)) {
             $this->db->where('(vr.route_id = ' . (int)$route_id . ' OR rpp.transport_route_id = ' . (int)$route_id . ')', null, false);
@@ -1585,10 +1614,37 @@ class Routes extends Base
             return [];
         }
 
+        $today = date('Y-m-d');
+        $bp_today = [];
+        if ($this->db->table_exists('boarding_point')) {
+            $bp_rows = $this->db->select('studentid, status')
+                ->from('boarding_point')
+                ->where('DATE(timestamp)', $today)
+                ->order_by('timestamp', 'DESC')
+                ->order_by('id', 'DESC')
+                ->get()->result_array();
+            foreach ($bp_rows as $bp) {
+                $sid = (int)$bp['studentid'];
+                if (!isset($bp_today[$sid]) && !empty($bp['status'])) {
+                    $bp_today[$sid] = ucfirst(strtolower(trim($bp['status'])));
+                }
+            }
+        }
+
         $students = [];
+        $seen_students = [];
         foreach ($rows as $r) {
+            $sid = (int)$r['student_id'];
+            if (isset($seen_students[$sid])) {
+                continue;
+            }
+            $seen_students[$sid] = true;
+            $resolved_status = isset($bp_today[$sid])
+                ? $bp_today[$sid]
+                : (!empty($r['boarding_status']) ? $r['boarding_status'] : 'Pending');
+
             $students[] = [
-                'student_id'            => (int)$r['student_id'],
+                'student_id'            => $sid,
                 'admission_no'          => (string)$r['admission_no'],
                 'roll_no'               => (string)$r['roll_no'],
                 'student_name'          => trim($r['student_name']),
@@ -1609,7 +1665,7 @@ class Routes extends Base
                 'class'                 => (string)$r['class'],
                 'section'               => (string)$r['section'],
                 'class_section'         => trim($r['class'] . ' ' . $r['section']),
-                'boarding_status'       => !empty($r['boarding_status']) ? $r['boarding_status'] : 'Pending',
+                'boarding_status'       => $resolved_status,
                 'route_id'              => !empty($r['route_id']) ? (int)$r['route_id'] : null,
                 'route_title'           => (string)$r['route_title'],
                 'route_pickup_point_id' => !empty($r['route_pickup_point_id']) ? (int)$r['route_pickup_point_id'] : null,
