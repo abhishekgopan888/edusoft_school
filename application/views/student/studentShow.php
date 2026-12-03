@@ -375,7 +375,7 @@ $currency_symbol = $admin_session['currency_symbol'];
 
                         <!------- CBSE Exam Start-------->
                         <?php
-                        if ($this->module_lib->hasModule('cbseexam')) {
+                        if ($this->module_lib->hasModule('cbseexam') && file_exists(APPPATH . 'models/cbseexam/Cbseexam_exam_model.php')) {
                         ?>
                             <li class=""><a href="#cbseexam" data-toggle="tab" aria-expanded="true"><?php echo $this->lang->line('cbse_exam'); ?></a></li>
                         <?php
@@ -417,7 +417,7 @@ $currency_symbol = $admin_session['currency_symbol'];
                         ?>
                         <!------- Behaviour Report End-------->
 
-                        <li class="pull-right">
+                        <li class="pull-right" style="margin-left: auto !important; float: none !important;">
                             <button type="button" class="btn btn-primary btn-sm btn_student_analysis" data-student_id="<?php echo $student['id']; ?>" style="margin: 4px 10px 0 0; font-weight: 600; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.12);"><i class="fa fa-line-chart"></i> Student Analysis</button>
                         </li>
                     </ul>
@@ -4132,11 +4132,11 @@ function storefile(data) {
 <div class="modal fade" id="modal_student_analysis" tabindex="-1" role="dialog" aria-labelledby="studentAnalysisModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="width: 90%; max-width: 1050px;">
         <div class="modal-content" style="border-radius: 8px; overflow: hidden; box-shadow: 0 5px 25px rgba(0,0,0,0.25);">
-            <div class="modal-header" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #fff; padding: 15px 20px;">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color: #fff; opacity: 0.9; font-size: 24px;">&times;</button>
-                <div style="display:flex; justify-content:space-between; align-items:center; padding-right: 20px;">
-                    <h4 class="modal-title" style="font-weight: 600; font-size: 18px;"><i class="fa fa-line-chart"></i> Comprehensive Student Analysis & Performance Insights</h4>
-                    <a href="#" id="btn_modal_export_top" target="_blank" class="btn btn-warning btn-sm" style="font-weight: 600; border-radius: 4px;"><i class="fa fa-print"></i> Export / Print Report</a>
+            <div class="modal-header analysis-modal-header">
+                <h4 class="modal-title"><i class="fa fa-line-chart"></i> Comprehensive Student Analysis &amp; Performance Insights</h4>
+                <div class="analysis-header-actions">
+                    <a href="#" id="btn_modal_export_top" target="_blank" class="btn btn-primary btn-sm"><i class="fa fa-print"></i> Export / Print Report</a>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
                 </div>
             </div>
 
