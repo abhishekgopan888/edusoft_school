@@ -40822,7 +40822,7 @@ body:not(.dark) .content-wrapper .form-control,
 body:not(.dark) .modal-content .form-control {
     background-color: #ffffff !important;
     border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
-    border-radius: 22px !important;
+    border-radius: 9px !important;
     padding: 9px 16px !important;
     min-height: 48px;
     font-size: 13.5px !important;
@@ -40842,7 +40842,7 @@ body:not(.dark) .content-wrapper textarea.form-control,
 body:not(.dark) .modal-content textarea.form-control {
     height: auto !important;
     min-height: 92px;
-    border-radius: 16px !important;
+    border-radius: 9px !important;
     padding: 14px 16px 10px !important;
     line-height: 1.5 !important;
 }
@@ -40894,7 +40894,7 @@ body:not(.dark) .modal-content .input-group-addon {
     border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
     color: #603cd8 !important;
     font-weight: 600;
-    border-radius: 22px;
+    border-radius: 9px;
     padding: 6px 14px !important;
 }
 
@@ -40918,7 +40918,7 @@ body:not(.dark) .modal-content .select2-container--default .select2-selection--s
     height: 42px !important;
     background-color: #ffffff !important;
     border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
-    border-radius: 22px !important;
+    border-radius: 9px !important;
     display: flex !important;
     align-items: center !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
@@ -41059,7 +41059,7 @@ body:not(.dark) :is(#follow_up, #myModaledit, #myModal, #visitordetails, #editvi
 body:not(.dark) :is(#follow_up, #myModaledit, #myModal, #visitordetails, #editvisitormodal, #calldetails, #complaintdetails, #receviedetails) .form-control {
     background-color: #ffffff !important;
     border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
-    border-radius: 22px !important;
+    border-radius: 9px !important;
     padding: 9px 16px !important;
     min-height: 42px !important;
     height: 42px !important;
@@ -41071,7 +41071,7 @@ body:not(.dark) :is(#follow_up, #myModaledit, #myModal, #visitordetails, #editvi
 body:not(.dark) :is(#follow_up, #myModaledit, #myModal, #visitordetails, #editvisitormodal, #calldetails, #complaintdetails, #receviedetails) textarea.form-control {
     height: auto !important;
     min-height: 92px !important;
-    border-radius: 16px !important;
+    border-radius: 9px !important;
     padding: 14px 16px 10px !important;
 }
 
@@ -42862,4 +42862,495 @@ body:not(.dark) .content-wrapper .row:has(form[action*="update_class_teacher"]) 
     accent-color: #603cd8 !important;
     cursor: pointer !important;
     flex-shrink: 0 !important;
+}
+
+/* Manage Lesson Plan (admin/syllabus) & Teacher Timetable (#getTimetable): Align Select & Search Button */
+body:not(.dark) .content-wrapper form#getTimetable {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-end !important;
+}
+
+body:not(.dark) .content-wrapper form#getTimetable .form-group {
+    padding-top: 8px !important;
+    margin-bottom: 18px !important;
+}
+
+body:not(.dark) .content-wrapper form#getTimetable .form-group label.dhide {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper form#getTimetable button#load {
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 22px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 22px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+/* Lesson Plan / Teacher Timetable Results (#weekdates_result) */
+body:not(.dark) .content-wrapper #weekdates_result .box-header.text-center {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: #faf9ff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    padding: 10px 16px !important;
+    margin-bottom: 14px !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .box-header .datearrow {
+    width: 34px !important;
+    height: 34px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
+    border-radius: 10px !important;
+    color: #603cd8 !important;
+    font-size: 16px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .box-header .datearrow:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+    border-color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .box-header h3.box-title.bmedium {
+    margin: 0 auto !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .table-responsive {
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    overflow-x: auto !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) thead th,
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) thead th:first-child {
+    color: #ffffff !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    width: 14.28% !important;
+    min-width: 160px !important;
+    padding: 12px 10px !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) thead th:last-child {
+    border-right: none !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) tbody td,
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) tbody td:first-child {
+    width: 14.28% !important;
+    min-width: 160px !important;
+    vertical-align: top !important;
+    padding: 12px 10px !important;
+    color: #334155 !important;
+    font-weight: 400 !important;
+    border-right: 1px solid rgba(96, 60, 216, 0.08) !important;
+    border-bottom: none !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) tbody td:last-child {
+    border-right: none !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .attachment-block.attachment-block-normal {
+    background: #ffffff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-top: 3px solid #603cd8 !important;
+    border-radius: 12px !important;
+    padding: 12px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 3px 10px rgba(96, 60, 216, 0.06) !important;
+    text-align: left !important;
+    color: #241d3b !important;
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .attachment-block.attachment-block-normal i {
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .attachment-block.block-b-noraml {
+    background: #fef2f2 !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 10px !important;
+    padding: 10px 12px !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    font-size: 12.5px !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped tbody td>.d-flex.mright5 {
+    right: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Fix Nested .form-group > .form-group > .input-group Floating Labels (e.g. Time From / Time To in Add Lesson Plan) */
+body:not(.dark) .content-wrapper .form-group:has(> .form-group > .input-group),
+body:not(.dark) .modal-content .form-group:has(> .form-group > .input-group) {
+    position: relative !important;
+    padding-top: 8px !important;
+}
+
+body:not(.dark) .content-wrapper .form-group:has(> .form-group > .input-group)>label,
+body:not(.dark) .modal-content .form-group:has(> .form-group > .input-group)>label {
+    position: absolute !important;
+    top: 0 !important;
+    left: 16px !important;
+    z-index: 4 !important;
+    background: #ffffff !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: #000000b8 !important;
+    line-height: 1.2 !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper .form-group:has(> .form-group > .input-group)>.form-group,
+body:not(.dark) .modal-content .form-group:has(> .form-group > .input-group)>.form-group {
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Common 9px Border Radius for All Form Inputs, Selects, Textareas & Select2 Across All Pages & Modals */
+body:not(.dark) .content-wrapper .form-control,
+body:not(.dark) .modal-content .form-control,
+body:not(.dark) .content-wrapper select.form-control,
+body:not(.dark) .modal-content select.form-control,
+body:not(.dark) .content-wrapper textarea.form-control,
+body:not(.dark) .modal-content textarea.form-control,
+body:not(.dark) .content-wrapper .select2-container--default .select2-selection--single,
+body:not(.dark) .modal-content .select2-container--default .select2-selection--single,
+body:not(.dark) .content-wrapper .box:has(#subjects_table) select#exam_group_id,
+body:not(.dark) #examModal select#marksheet,
+body:not(.dark) #allotStudentModal .form-group>input.form-control,
+body:not(.dark) #allotStudentModal .form-group>select.form-control {
+    border-radius: 9px !important;
+}
+
+body:not(.dark) .content-wrapper .input-group .form-control:first-child,
+body:not(.dark) .modal-content .input-group .form-control:first-child {
+    border-radius: 9px 0 0 9px !important;
+}
+
+body:not(.dark) .content-wrapper .input-group .form-control:last-child,
+body:not(.dark) .modal-content .input-group .form-control:last-child {
+    border-radius: 0 9px 9px 0 !important;
+}
+
+body:not(.dark) .content-wrapper .input-group-addon:first-child,
+body:not(.dark) .modal-content .input-group-addon:first-child {
+    border-radius: 9px 0 0 9px !important;
+}
+
+body:not(.dark) .content-wrapper .input-group-addon:last-child,
+body:not(.dark) .modal-content .input-group-addon:last-child {
+    border-radius: 0 9px 9px 0 !important;
+}
+
+/* Global Fix: Remove Purple Left-Side Border on All .box / .box-primary Cards */
+body:not(.dark) .content-wrapper .box:not(.topprograssstart):not(.flex-card):not(.info-box):not(.row-flex3):not(:has(> .ptt10 > .bordertop)):not(:has(> .bordertop)),
+body:not(.dark) .content-wrapper .box.box-primary:not(.topprograssstart):not(.flex-card):not(.info-box):not(.row-flex3):not(:has(> .ptt10 > .bordertop)):not(:has(> .bordertop)),
+body:not(.dark) .content-wrapper .box.box-info:not(.topprograssstart):not(.flex-card):not(.info-box):not(.row-flex3):not(:has(> .ptt10 > .bordertop)):not(:has(> .bordertop)) {
+    border: 1px solid rgba(96, 60, 216, 0.11) !important;
+    border-left: 1px solid rgba(96, 60, 216, 0.11) !important;
+    border-top: 1px solid rgba(96, 60, 216, 0.11) !important;
+}
+
+/* Syllabus Status (admin/syllabus/status): Top Border Above Header, Export Buttons & Purple Table Header */
+body:not(.dark) .content-wrapper .box.box-primary:has(form[action*="admin/syllabus/status"]) form[action*="admin/syllabus/status"] .box-body {
+    padding-bottom: 22px !important;
+}
+
+body:not(.dark) .content-wrapper .box.box-primary:has(form[action*="admin/syllabus/status"])>form+.box-header,
+body:not(.dark) .content-wrapper .box:has(#headerTable)>form+.box-header {
+    border-top: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-bottom: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 0 !important;
+    padding: 16px 22px !important;
+}
+
+body:not(.dark) .content-wrapper #transfee p.pull-right {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+}
+
+body:not(.dark) .content-wrapper #transfee a#btnExport,
+body:not(.dark) .content-wrapper #transfee a#print {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    border: 1.5px solid rgba(226, 232, 240, 0.95) !important;
+    color: #64748b !important;
+    font-size: 14px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper #transfee a#btnExport:hover {
+    background: #10b981 !important;
+    border-color: #10b981 !important;
+    color: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper #transfee a#print:hover {
+    background: #603cd8 !important;
+    border-color: #603cd8 !important;
+    color: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper #transfee .table-responsive:has(#headerTable) {
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    overflow-x: auto !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable {
+    width: 100% !important;
+    margin-bottom: 0 !important;
+    border: none !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable tr:has(> th) {
+    background: linear-gradient(90deg, rgb(96, 60, 216) 0%, rgb(148, 69, 210) 50%, rgb(196, 78, 204) 100%) !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable tr:has(> th) th,
+body:not(.dark) .content-wrapper table#headerTable tr:has(> th) th:first-child {
+    background: transparent !important;
+    color: #ffffff !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.45px !important;
+    padding: 13px 14px !important;
+    border: none !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable tr:has(> th) th div {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable tr:not(:has(> th)) td {
+    padding: 14px !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(96, 60, 216, 0.1) !important;
+    vertical-align: top !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable tr:last-child td {
+    border-bottom: none !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable h4 {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+    margin: 0 0 10px 0 !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable ul.stausbtns li {
+    padding: 8px 0 !important;
+    border-top: 1px dashed rgba(96, 60, 216, 0.12) !important;
+}
+
+/* Syllabus Status Badges: Completed (#0e0e0e) -> Green, Incomplete (#b3b3b3) -> Amber */
+body:not(.dark) .content-wrapper table#headerTable span.label {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable span.label[style*="#0e0e0e"] {
+    background: #ecfdf5 !important;
+    color: #059669 !important;
+    border: 1px solid #a7f3d0 !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable span.label[style*="#b3b3b3"] {
+    background: #fff7ed !important;
+    color: #ea580c !important;
+    border: 1px solid #fed7aa !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable.topictable tr:has(> th) th:first-child,
+body:not(.dark) .content-wrapper table#headerTable.topictable tr:not(:has(> th)) td:first-child {
+    text-align: center !important;
+    width: 52px !important;
+    min-width: 52px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+/* Add/Edit Lesson & Topic (admin/lessonplan/lesson, editlesson, topic, edittopic) */
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .box-body>br {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has([onclick*="add_lesson"], [onclick*="add_topic"]) {
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin: 4px 0 14px 0 !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) lebel[onclick*="add_lesson"],
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) [onclick*="add_lesson"].btn,
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) [onclick*="add_topic"].btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 7px 14px !important;
+    border-radius: 9px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.22) !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) lebel[onclick*="add_lesson"]:hover,
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) [onclick*="add_lesson"].btn:hover,
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) [onclick*="add_topic"].btn:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+    border-color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has(> input.lessinput) {
+    position: relative !important;
+    padding-top: 8px !important;
+    margin-bottom: 16px !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has(> input.lessinput)>br,
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has(> input.lessinput)>small.req {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has(> input.lessinput)>label {
+    position: absolute !important;
+    top: 0 !important;
+    left: 16px !important;
+    z-index: 4 !important;
+    background: #ffffff !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: #000000b8 !important;
+    line-height: 1.2 !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has(> input.lessinput)>label:has(+ small.req)::after {
+    content: " *" !important;
+    color: #e11d48 !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group>input.lessinput {
+    width: 100% !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 9px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
+    background: #ffffff !important;
+    color: #241d3b !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    padding: 8px 46px 8px 16px !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group>input.lessinput:focus {
+    border-color: #603cd8 !important;
+    box-shadow: 0 0 0 3.5px rgba(96, 60, 216, 0.12) !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group>:is(span[onclick*="remove_lesson"], span[onclick*="remove_topic"]) {
+    position: absolute !important;
+    right: 6px !important;
+    top: calc(50% + 4px) !important;
+    transform: translateY(-50%) !important;
+    width: 30px !important;
+    height: 30px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #fef2f2 !important;
+    color: #ef4444 !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 8px !important;
+    font-size: 0 !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    z-index: 5 !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group>:is(span[onclick*="remove_lesson"], span[onclick*="remove_topic"]) i {
+    font-size: 13px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: inherit !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group>:is(span[onclick*="remove_lesson"], span[onclick*="remove_topic"]):hover {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    border-color: #ef4444 !important;
 }
