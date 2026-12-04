@@ -392,25 +392,54 @@ $userdata = $this->customlib->getUserData();
                                                         <ul class="todolist">
                                                             <?php
 $tasklist = $this->customlib->getincompleteTask($userdata["id"],$userdata["role_id"]);
+        if (empty($tasklist)) {
+            ?>
+                                                                <li class="todolist-empty" style="text-align:center; padding: 20px 16px; color: #7c7596; font-size: 12.5px;">
+                                                                    <i class="fa fa-check-circle-o" style="display:block; font-size: 24px; color: #a78bfa; margin-bottom: 6px;"></i>
+                                                                    All caught up! No pending tasks.
+                                                                </li>
+                                                            <?php
+        } else {
         foreach ($tasklist as $key => $value) {
             ?>
                                                                 <li><div class="checkbox">
                                                                         <label><input type="checkbox" id="newcheck<?php echo $value["id"] ?>" onclick="markc('<?php echo $value["id"] ?>')" name="eventcheck"  value="<?php echo $value["id"]; ?>"><?php echo $value["event_title"] ?></label>
                                                                     </div></li>
-                                                            <?php }?>
+                                                            <?php } } ?>
                                                         </ul>
                                                     </li>
                                                 </ul>
                                             </li>
                                         <li class="dropdown d-lg-none d-sm-block ellipsis-px-3">
-                                        <a class="dropdown-toggle" data-toggle="dropdown" href="#"><i class="fa fa-ellipsis-v"></i>
+                                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="12" cy="5.5" r="2" fill="#EDE9FE" stroke="#603CD8" stroke-width="1.6"/>
+                                                <circle cx="12" cy="12" r="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+                                                <circle cx="12" cy="18.5" r="2" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.6"/>
+                                            </svg>
                                         </a>
                                         <ul class="dropdown-menu min-w-full sm-drop-down">
-                                          <li><a href="<?php echo base_url() ?>admin/calendar/events"><i class="fa fa-calendar"></i></a></li>
+                                          <li>
+                                              <a href="<?php echo base_url() ?>admin/calendar/events">
+                                                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                      <rect x="3" y="4" width="18" height="17" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+                                                      <path d="M3 9.5H21" stroke="#059669" stroke-width="1.8"/>
+                                                      <path d="M8 2.5V5.5M16 2.5V5.5" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+                                                  </svg>
+                                                  <span><?php echo $this->lang->line('calendar'); ?></span>
+                                              </a>
+                                          </li>
                                           <?php 
                                           if ($this->module_lib->hasActive('chat')) {
                                             if ($this->rbac->hasPrivilege('chat', 'can_view')) { ?>
-                                          <li><a href="<?php echo base_url() ?>admin/chat"><i class="fa fa-comment-o"></i></a></li>
+                                          <li>
+                                              <a href="<?php echo base_url() ?>admin/chat">
+                                                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                      <path d="M4 6.5C4 4.84315 5.34315 3.5 7 3.5H17C18.6569 3.5 20 4.84315 20 6.5V14.5C20 16.1569 18.6569 17.5 17 17.5H9L4.8 20.5C4.4 20.8 4 20.5 4 20V6.5Z" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.8" stroke-linejoin="round"/>
+                                                  </svg>
+                                                  <span><?php echo $this->lang->line('chat'); ?></span>
+                                              </a>
+                                          </li>
                                       <?php } } ?>
                                          
 
