@@ -1089,24 +1089,26 @@ if ($student['guardian_is'] == "other") {
                                     <div class="row">
                                                 <?php if ($sch_setting->current_address) {?>
                                             <div class="col-md-6">
-                                                <label>
-                                                    <input type="checkbox" id="autofill_current_address" onclick="return auto_fill_guardian_address();">
-    <?php echo $this->lang->line('if_guardian_address_is_current_address'); ?>
-                                                </label>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="checkbox" id="autofill_current_address" onclick="return auto_fill_guardian_address();">
+                                                        <?php echo $this->lang->line('if_guardian_address_is_current_address'); ?>
+                                                    </label>
+                                                </div>
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('current_address'); ?></label>
                                                     <textarea id="current_address" name="current_address" placeholder=""  class="form-control" ><?php echo set_value('current_address', $student['current_address']); ?></textarea>
                                                     <span class="text-danger"><?php echo form_error('current_address'); ?></span>
                                                 </div>
-                                                <div class="checkbox">
-                                                </div>
                                             </div>
                                                 <?php }if ($sch_setting->permanent_address) {?>
                                             <div class="col-md-6">
-                                                <label>
-                                                    <input type="checkbox" id="autofill_address"onclick="return auto_fill_address();">
-    <?php echo $this->lang->line('if_permanent_address_is_current_address'); ?>
-                                                </label>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="checkbox" id="autofill_address" onclick="return auto_fill_address();">
+                                                        <?php echo $this->lang->line('if_permanent_address_is_current_address'); ?>
+                                                    </label>
+                                                </div>
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('permanent_address'); ?></label>
                                                     <textarea id="permanent_address" name="permanent_address" placeholder="" class="form-control"><?php echo set_value('permanent_address', $student['permanent_address']) ?></textarea>

@@ -10,7 +10,7 @@
                 <div class="col-md-4">
                     <div class="box box-primary">
                         <div class="box-header with-border">
-                            <h3 class="box-title"><i class="fa fa-users"></i> <?php echo $this->lang->line('edit_disable_reason'); ?></h3>
+                            <h3 class="box-title"><i class="fa fa-ban"></i> <?php echo $this->lang->line('edit_disable_reason'); ?></h3>
                         </div> 
                         <form id="form1" action="<?php echo base_url(); ?>admin/disable_reason/edit/<?php echo $id; ?>" id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                             <div class="box-body">
@@ -50,7 +50,7 @@
             ?>">             
                 <div class="box box-primary">
                     <div class="box-header ptbnull">
-                        <h3 class="box-title"><i class="fa fa-users"></i> <?php echo $this->lang->line('disable_reason_list'); ?></h3>                
+                        <h3 class="box-title"><i class="fa fa-list"></i> <?php echo $this->lang->line('disable_reason_list'); ?></h3>                
                     </div>
                     <div class="box-body">
                         <div class="download_label"><?php echo $this->lang->line('disable_reason_list'); ?></div>

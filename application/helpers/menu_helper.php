@@ -137,6 +137,9 @@ if (!function_exists('main_menu_array')) {
                 'receive'         => array('index','editreceive'),
                 'complaint'       => array('index','edit'),
                 'visitorspurpose' => array('index','edit'),
+                'complainttype'   => array('index','edit'),
+                'source'          => array('index','edit'),
+                'reference'       => array('index','edit'),
             ),
             
             'student_information' => array(                
@@ -436,6 +439,9 @@ if (!function_exists("activate_submenu")) {
         // Getting router class to active.
         $class  = $CI->router->fetch_class();
         $method = $CI->router->fetch_method();
+        if ($arg_class == 'visitorspurpose' && in_array($class, array('complainttype', 'source', 'reference')) && in_array($method, array('index', 'edit'))) {
+            return $class_active;
+        }
         if (is_array($arg_methods)) {
             foreach ($arg_methods as $arg_methods_key => $arg_methods_value) {
                 if ($method == $arg_methods_value && $class == $arg_class) {

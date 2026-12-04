@@ -137,12 +137,10 @@
             <div class="form-group">
                 <label for="pwd"><?php echo $this->lang->line('in_time'); ?></label>
                 <div class="bootstrap-timepicker">
-                    <div class="form-group">
-                        <div class="input-group">
-                            <input type="text" name="time" class="form-control timepicker" id="stime_" value="<?php echo set_value('time', $visitor_data['in_time']); ?>">
-                            <div class="input-group-addon">
-                                <i class="fa fa-clock-o"></i>
-                            </div>
+                    <div class="input-group">
+                        <input type="text" name="time" class="form-control timepicker" id="stime_" value="<?php echo set_value('time', $visitor_data['in_time']); ?>">
+                        <div class="input-group-addon">
+                            <i class="fa fa-clock-o"></i>
                         </div>
                     </div>
                 </div>
@@ -153,12 +151,10 @@
             <div class="form-group">
                 <label for="pwd"><?php echo $this->lang->line('out_time'); ?></label>
                 <div class="bootstrap-timepicker">
-                    <div class="form-group">
-                        <div class="input-group">
-                            <input type="text" name="out_time" class="form-control timepicker" id="stime_" value="<?php echo set_value('out_time', $visitor_data['out_time']); ?>">
-                            <div class="input-group-addon">
-                                <i class="fa fa-clock-o"></i>
-                            </div>
+                    <div class="input-group">
+                        <input type="text" name="out_time" class="form-control timepicker" id="stime_" value="<?php echo set_value('out_time', $visitor_data['out_time']); ?>">
+                        <div class="input-group-addon">
+                            <i class="fa fa-clock-o"></i>
                         </div>
                     </div>
                 </div>
