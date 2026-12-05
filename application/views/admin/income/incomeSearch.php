@@ -32,7 +32,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             <div class="col-md-6">
                                 <div class="row">
 
-                                        <div class="col-sm-6 col-md-6">
+                                        <div class="col-sm-12 col-md-12" id="search_type_col">
                                             <div class="form-group">
                                                 <label><?php echo $this->lang->line('search_type'); ?></label><small class="req"> *</small>
                                                 <select class="form-control" name="search_type" id="search_type" onchange="showdate(this.value)">
@@ -219,4 +219,19 @@ function resetFields(search_type){
              $('#search_text').val("");
         }
     }
+
+function updateSearchTypeWidth(val) {
+    if (val === 'period') {
+        $('#search_type_col').removeClass('col-sm-12 col-md-12').addClass('col-sm-6 col-md-6');
+    } else {
+        $('#search_type_col').removeClass('col-sm-6 col-md-6').addClass('col-sm-12 col-md-12');
+    }
+}
+
+$(document).ready(function() {
+    updateSearchTypeWidth($('#search_type').val());
+    $('#search_type').on('change', function() {
+        updateSearchTypeWidth($(this).val());
+    });
+});
 </script>

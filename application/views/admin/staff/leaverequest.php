@@ -118,7 +118,7 @@ $i++;
                 <div class="row">
                     <form role="form" id="leavedetails_form" action="">
                         <div class="col-md-12 table-responsive">
-                            <table class="table mb0 table-striped table-bordered ">
+                            <table class="table mb0 table-striped">
                                 <tr>
                                     <th width="15%"><?php echo $this->lang->line('name'); ?></th>
                                     <td width="35%"><span id='name'></span></td>

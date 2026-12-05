@@ -95,7 +95,7 @@
                                         <th ><?php echo $this->lang->line('sections'); ?>
                                         </th>
 
-                                        <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
+                                        <th class="text-center noExport" style="text-align: center !important;"><?php echo $this->lang->line('action'); ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>

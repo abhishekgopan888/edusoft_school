@@ -29474,8 +29474,8 @@ table[data-export-title*="income" i] tbody td:nth-child(1),
 table.income-list tbody td:first-child a.detail_popover,
 table[data-export-title*="income" i] tbody td:first-child a.detail_popover,
 .row:has(form[action*="admin/income"]) table tbody td:first-child a.detail_popover {
-    color: rgb(96, 60, 216) !important;
-    font-weight: 600 !important;
+    color: rgb(0 0 0) !important;
+    font-weight: 500 !important;
     text-decoration: none !important;
 }
 
@@ -30520,8 +30520,8 @@ table[data-export-title*="expense" i] tbody td:nth-child(1),
 table.expense-list tbody td:first-child a.detail_popover,
 table[data-export-title*="expense" i] tbody td:first-child a.detail_popover,
 .row:has(form[action*="admin/expense"]) table tbody td:first-child a.detail_popover {
-    color: rgb(96, 60, 216) !important;
-    font-weight: 600 !important;
+    color: rgb(0 0 0) !important;
+    font-weight: 500 !important;
     text-decoration: none !important;
 }
 
@@ -33492,8 +33492,8 @@ button.dt-button:hover span,
 /* Switch-inline Label text (Left Side) */
 .form-group.switch-inline>label:first-child {
     font-size: 13.5px !important;
-    font-weight: 600 !important;
-    color: #334155 !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
     margin: 0 !important;
     padding: 0 !important;
     float: none !important;
@@ -33595,8 +33595,8 @@ button.dt-button:hover span,
 .box:has(#editform) .form-group:not(.switch-inline) label,
 .box:has(input#is_name) .form-group:not(.switch-inline) label {
     font-size: 13px !important;
-    font-weight: 600 !important;
-    color: #334155 !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
     margin-bottom: 6px !important;
     display: inline-block !important;
 }
@@ -33827,8 +33827,8 @@ button.dt-button:hover span,
 
 /* Certificate Name Link */
 #hroom table.example tbody td.mailbox-name a.view_data {
-    color: #603cd8 !important;
-    font-weight: 600 !important;
+    color: #000000 !important;
+    font-weight: 500 !important;
     text-decoration: none !important;
     transition: color 0.15s ease !important;
 }
@@ -35275,8 +35275,8 @@ table:has(tbody td > table) tbody>tr>td:first-child {
 .row:has(form[action*="admin/grade"]) table.table tbody>tr>td:first-child a,
 .content:has(form[action*="admin/grade"]) table.table tbody>tr>td:first-child a,
 table:has(thead th > table) tbody>tr>td:first-child a {
-    color: #0f172a !important;
-    font-weight: 600 !important;
+    color: #000000 !important;
+    font-weight: 500 !important;
     text-decoration: none !important;
     transition: color 0.15s ease !important;
 }
@@ -38386,7 +38386,7 @@ form.stdtransfer .box-footer {
 /* Table Header Row */
 .promote_form table.table-striped tbody>tr:first-child>th,
 .promote_form table.table-striped thead>tr>th {
-    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%) !important;
+    background: transparent !important;
     color: #ffffff !important;
     font-size: 12px !important;
     font-weight: 700 !important;
@@ -38749,16 +38749,16 @@ body.dark #pramoteStudentModal .modal-footer {
 #subject_list,
 .row:has(form[action*="subjectgroup"]) .box,
 .row:has(#headerTable) .box {
-    border-radius: 16px !important;
+    /* border-radius: 16px !important;
     border: 1px solid #e2e8f0 !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important; */
     overflow: hidden !important;
     background: #ffffff !important;
     margin-bottom: 24px !important;
     position: relative !important;
 }
 
-#subject_list::before,
+/* #subject_list::before,
 .row:has(form[action*="subjectgroup"]) .box::before,
 .row:has(#headerTable) .box::before {
     content: '' !important;
@@ -38769,7 +38769,7 @@ body.dark #pramoteStudentModal .modal-footer {
     height: 3px !important;
     background: linear-gradient(90deg, #7c3aed, #a855f7) !important;
     z-index: 10 !important;
-}
+} */
 
 /* Box Headers */
 #subject_list .box-header,
@@ -42893,9 +42893,9 @@ body:not(.dark) .content-wrapper form#getTimetable .form-group label.dhide {
 }
 
 body:not(.dark) .content-wrapper form#getTimetable button#load {
-    height: 42px !important;
-    min-height: 42px !important;
-    padding: 0 22px !important;
+    height: 39px !important;
+    min-height: 39px !important;
+    padding: 0 30px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -43628,7 +43628,7 @@ body:not(.dark) .content-wrapper .box:has(form[action*="staff/edit"]) .tshadow.b
     border-bottom: none !important;
     border-radius: 14px !important;
     background: #ffffff !important;
-    box-shadow:unset !important;
+    box-shadow: unset !important;
     overflow: hidden !important;
 }
 
@@ -44924,7 +44924,7 @@ body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) fo
     color: #241d3b !important;
 }
 
-body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .panel-body.panelheight > .row {
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .panel-body.panelheight>.row {
     margin-top: -24px !important;
     margin-bottom: 12px !important;
 }
@@ -45035,15 +45035,15 @@ body:not(.dark) .content-wrapper .row:has(form[action*="disable_reason"]) .box-t
     display: none !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(form[action*="disable_reason"]) .box-title > i::before {
+body:not(.dark) .content-wrapper .row:has(form[action*="disable_reason"]) .box-title>i::before {
     display: inline-block !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(form[action*="disable_reason"]) .box-title > i.fa-ban::before {
+body:not(.dark) .content-wrapper .row:has(form[action*="disable_reason"]) .box-title>i.fa-ban::before {
     content: "\f05e" !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(form[action*="disable_reason"]) .box-title > i.fa-list::before {
+body:not(.dark) .content-wrapper .row:has(form[action*="disable_reason"]) .box-title>i.fa-list::before {
     content: "\f03a" !important;
 }
 
@@ -45125,7 +45125,7 @@ body:not(.dark) .modal-content .form-group:has(.bootstrap-timepicker) {
     padding-top: 8px !important;
 }
 
-body:not(.dark) .modal-content .form-group:has(.bootstrap-timepicker) > label {
+body:not(.dark) .modal-content .form-group:has(.bootstrap-timepicker)>label {
     position: absolute !important;
     top: 0 !important;
     left: 16px !important;
@@ -45184,7 +45184,7 @@ body:not(.dark) .modal-content .bootstrap-timepicker .input-group .input-group-a
     transition: border-color 0.2s ease !important;
 }
 
-body:not(.dark) .modal-content .bootstrap-timepicker .input-group input.form-control.timepicker:focus + .input-group-addon {
+body:not(.dark) .modal-content .bootstrap-timepicker .input-group input.form-control.timepicker:focus+.input-group-addon {
     border-color: #603cd8 !important;
 }
 
@@ -45235,14 +45235,14 @@ body:not(.dark) .content-wrapper form[action*="generalcall"] .form-group:has(inp
     margin-top: 4px !important;
 }
 
-body:not(.dark) .content-wrapper form[action*="generalcall"] .form-group:has(input[name="call_type"]) > label:first-child {
+body:not(.dark) .content-wrapper form[action*="generalcall"] .form-group:has(input[name="call_type"])>label:first-child {
     margin: 0 !important;
     vertical-align: middle !important;
     font-weight: 600 !important;
     color: #241d3b !important;
 }
 
-body:not(.dark) .content-wrapper form[action*="generalcall"] .form-group:has(input[name="call_type"]) > small.req {
+body:not(.dark) .content-wrapper form[action*="generalcall"] .form-group:has(input[name="call_type"])>small.req {
     margin-right: 14px !important;
     vertical-align: middle !important;
 }
@@ -45284,18 +45284,18 @@ body:not(.dark) .content-wrapper table.example:is([data-export-title*="Postal Di
 }
 
 /* Setup Front Office (visitorspurpose, complainttype, source, reference): Horizontal Tab Bar & Clean Table */
-body:not(.dark) .content-wrapper .row:has(ul.tablists) > .col-md-2 {
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-2 {
     width: 100% !important;
     float: none !important;
     margin-bottom: 18px !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(ul.tablists) > .col-md-2 > .box.border0::before {
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-2>.box.border0::before {
     display: none !important;
     content: none !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(ul.tablists) > .col-md-2 > .box.border0 {
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-2>.box.border0 {
     display: block !important;
     width: 100% !important;
     background: #ffffff !important;
@@ -45353,11 +45353,11 @@ body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists li a.active {
 }
 
 @media (min-width: 992px) {
-    body:not(.dark) .content-wrapper .row:has(ul.tablists) > .col-md-4 {
+    body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-4 {
         width: 34% !important;
     }
 
-    body:not(.dark) .content-wrapper .row:has(ul.tablists) > .col-md-6 {
+    body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-6 {
         width: 66% !important;
     }
 }
@@ -45593,16 +45593,16 @@ body:not(.dark) .content-wrapper #calendar .fc-button:hover {
     border-color: rgba(96, 60, 216, 0.3) !important;
 }
 
-body:not(.dark) .content-wrapper #calendar .fc-button-group > .fc-button:first-child {
+body:not(.dark) .content-wrapper #calendar .fc-button-group>.fc-button:first-child {
     border-radius: 10px 0 0 10px !important;
 }
 
-body:not(.dark) .content-wrapper #calendar .fc-button-group > .fc-button:last-child {
+body:not(.dark) .content-wrapper #calendar .fc-button-group>.fc-button:last-child {
     border-radius: 0 10px 10px 0 !important;
 }
 
-body:not(.dark) .content-wrapper #calendar .fc-toolbar > .fc-left > .fc-today-button,
-body:not(.dark) .content-wrapper #calendar .fc-toolbar > .fc-right > .fc-button:not(.fc-button-group .fc-button) {
+body:not(.dark) .content-wrapper #calendar .fc-toolbar>.fc-left>.fc-today-button,
+body:not(.dark) .content-wrapper #calendar .fc-toolbar>.fc-right>.fc-button:not(.fc-button-group .fc-button) {
     border-radius: 10px !important;
     margin-left: 8px !important;
 }
@@ -45727,7 +45727,7 @@ body:not(.dark) .content-wrapper #calendar .fc-event {
 }
 
 /* To Do List Card on Calendar Page */
-body:not(.dark) .content-wrapper .row:has(#calendar) > .col-md-3 .box-tools .btn {
+body:not(.dark) .content-wrapper .row:has(#calendar)>.col-md-3 .box-tools .btn {
     width: 32px !important;
     height: 32px !important;
     padding: 0 !important;
@@ -45737,14 +45737,14 @@ body:not(.dark) .content-wrapper .row:has(#calendar) > .col-md-3 .box-tools .btn
     justify-content: center !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(#calendar) > .col-md-3 .media {
+body:not(.dark) .content-wrapper .row:has(#calendar)>.col-md-3 .media {
     padding: 10px 16px !important;
     margin: 0 !important;
     border-bottom: 1px solid rgba(96, 60, 216, 0.08) !important;
 }
 
 /* Header Pending Task Dropdown (.menuboxshadow) */
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow {
     width: 320px !important;
     min-width: 320px !important;
     padding: 0 !important;
@@ -45756,7 +45756,7 @@ body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-
     overflow: hidden !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow > li.todoview.ssnoti {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow>li.todoview.ssnoti {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -45769,7 +45769,7 @@ body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-
     color: #241d3b !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow > li.todoview.ssnoti > a {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow>li.todoview.ssnoti>a {
     float: none !important;
     height: auto !important;
     min-height: 0 !important;
@@ -45786,12 +45786,12 @@ body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-
     transition: all 0.2s ease !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow > li.todoview.ssnoti > a:hover {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow>li.todoview.ssnoti>a:hover {
     opacity: 0.92 !important;
     transform: translateY(-1px) !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow ul.todolist {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist {
     max-height: 240px !important;
     overflow-y: auto !important;
     padding: 6px 0 !important;
@@ -45799,12 +45799,12 @@ body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-
     list-style: none !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow ul.todolist:empty {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist:empty {
     padding: 22px 16px !important;
     text-align: center !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow ul.todolist:empty::before {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist:empty::before {
     content: "All caught up! No pending tasks." !important;
     display: block !important;
     font-size: 12.5px !important;
@@ -45812,25 +45812,25 @@ body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-
     color: #7c7596 !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow ul.todolist > li {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist>li {
     padding: 10px 16px !important;
     border-bottom: 1px solid rgba(96, 60, 216, 0.07) !important;
     transition: background 0.15s ease !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow ul.todolist > li:hover {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist>li:hover {
     background: #faf9ff !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow ul.todolist > li:last-child {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist>li:last-child {
     border-bottom: none !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow ul.todolist .checkbox {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist .checkbox {
     margin: 0 !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow ul.todolist .checkbox label {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist .checkbox label {
     display: inline-flex !important;
     align-items: center !important;
     gap: 8px !important;
@@ -45842,7 +45842,7 @@ body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-
     cursor: pointer !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-menu.menuboxshadow ul.todolist .checkbox input[type="checkbox"] {
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist .checkbox input[type="checkbox"] {
     position: static !important;
     margin: 0 !important;
     width: 15px !important;
@@ -45851,7 +45851,7 @@ body:not(.dark) .main-header .navbar .headertopmenu > li.dropdown > ul.dropdown-
 }
 
 /* Header More Options Dropdown (.sm-drop-down) */
-body:not(.dark) .main-header .navbar .headertopmenu > li.ellipsis-px-3 > ul.dropdown-menu.sm-drop-down {
+body:not(.dark) .main-header .navbar .headertopmenu>li.ellipsis-px-3>ul.dropdown-menu.sm-drop-down {
     width: 175px !important;
     min-width: 175px !important;
     padding: 6px !important;
@@ -45862,7 +45862,7 @@ body:not(.dark) .main-header .navbar .headertopmenu > li.ellipsis-px-3 > ul.drop
     box-shadow: 0 12px 32px rgba(64, 9, 126, 0.12) !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.ellipsis-px-3 > ul.dropdown-menu.sm-drop-down > li > a {
+body:not(.dark) .main-header .navbar .headertopmenu>li.ellipsis-px-3>ul.dropdown-menu.sm-drop-down>li>a {
     display: flex !important;
     align-items: center !important;
     gap: 10px !important;
@@ -45874,7 +45874,7 @@ body:not(.dark) .main-header .navbar .headertopmenu > li.ellipsis-px-3 > ul.drop
     transition: all 0.15s ease !important;
 }
 
-body:not(.dark) .main-header .navbar .headertopmenu > li.ellipsis-px-3 > ul.dropdown-menu.sm-drop-down > li > a:hover {
+body:not(.dark) .main-header .navbar .headertopmenu>li.ellipsis-px-3>ul.dropdown-menu.sm-drop-down>li>a:hover {
     background: #f5f3ff !important;
     color: #603cd8 !important;
 }
@@ -45917,20 +45917,20 @@ body:not(.dark) .content-wrapper .box:has(form[action*="studentfee/search"]) tab
 }
 
 /* Student Fees Detail Page (studentfee/addfee) */
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) > .box-header {
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header {
     display: block !important;
     width: 100% !important;
 }
 
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) > .box-header::before,
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) > .box-header::after,
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) > .box-header > .row::before,
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) > .box-header > .row::after {
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header::before,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header::after,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header>.row::before,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header>.row::after {
     display: none !important;
     content: none !important;
 }
 
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) > .box-header > .row {
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header>.row {
     width: 100% !important;
     margin: 0 !important;
     display: flex !important;
@@ -45938,14 +45938,14 @@ body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) > .box-header > 
     justify-content: space-between !important;
 }
 
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) > .box-header > .row > .col-md-4,
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) > .box-header > .row > .col-md-8 {
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header>.row>.col-md-4,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header>.row>.col-md-8 {
     width: auto !important;
     padding: 0 !important;
     float: none !important;
 }
 
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) > .box-header .box-title {
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header .box-title {
     white-space: nowrap !important;
 }
 
@@ -45960,13 +45960,13 @@ body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-bo
     margin-bottom: 14px !important;
 }
 
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border > .col-md-2 {
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border>.col-md-2 {
     width: auto !important;
     padding: 0 !important;
     flex-shrink: 0 !important;
 }
 
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border > .col-md-2 img.sfborder-img-shadow {
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border>.col-md-2 img.sfborder-img-shadow {
     width: 96px !important;
     height: 96px !important;
     object-fit: cover !important;
@@ -45974,13 +45974,13 @@ body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-bo
     margin: 0 !important;
 }
 
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border > .col-md-10 {
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border>.col-md-10 {
     flex: 1 1 auto !important;
     width: auto !important;
     padding: 0 !important;
 }
 
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border > .col-md-10 > .row {
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border>.col-md-10>.row {
     margin: 0 !important;
 }
 
@@ -45999,7 +45999,7 @@ body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-bo
     padding-left: 20px !important;
 }
 
-body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .table-responsive > h5.bolds {
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .table-responsive>h5.bolds {
     display: inline-flex !important;
     align-items: center !important;
     padding: 5px 14px !important;
@@ -46045,7 +46045,7 @@ body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:has(input[ty
     margin-bottom: 16px !important;
 }
 
-body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:has(input[type="radio"]) > label:first-child {
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:has(input[type="radio"])>label:first-child {
     position: static !important;
     display: block !important;
     background: transparent !important;
@@ -46093,7 +46093,7 @@ body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:has(input[ty
     accent-color: #603cd8 !important;
 }
 
-body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:not(:has(input[type="radio"])):has(input.form-control, textarea.form-control) > label {
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:not(:has(input[type="radio"])):has(input.form-control, textarea.form-control)>label {
     display: inline-flex !important;
     align-items: center !important;
     gap: 3px !important;
@@ -46103,7 +46103,7 @@ body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:not(:has(inp
     border-radius: 4px !important;
 }
 
-body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group > label > small.req {
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group>label>small.req {
     position: static !important;
     display: inline-block !important;
     vertical-align: middle !important;
@@ -46119,7 +46119,7 @@ body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container)
     padding-top: 8px !important;
 }
 
-body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container) > label {
+body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container)>label {
     position: absolute !important;
     top: 0 !important;
     left: 16px !important;
@@ -46136,11 +46136,11 @@ body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container)
     white-space: nowrap !important;
 }
 
-body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container) > small.req {
+body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container)>small.req {
     display: none !important;
 }
 
-body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container) > label:has(+ small.req)::after {
+body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container)>label:has(+ small.req)::after {
     content: " *" !important;
     color: #e11d48 !important;
     font-weight: 700 !important;
@@ -46284,8 +46284,8 @@ body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-titl
     list-style: none !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 > li,
-body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 > li {
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1>li,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1>li {
     display: block !important;
     min-width: 100% !important;
     width: 100% !important;
@@ -46293,8 +46293,8 @@ body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-titl
     border-bottom: 1px solid rgba(96, 60, 216, 0.06) !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 > li:last-child,
-body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 > li:last-child {
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1>li:last-child,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1>li:last-child {
     border-bottom: none !important;
 }
 
@@ -46323,10 +46323,10 @@ body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-titl
     width: 100% !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row > div,
-body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row > div,
-body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row > div,
-body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row > div {
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row>div,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row>div,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row>div,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row>div {
     width: auto !important;
     float: none !important;
     padding: 0 !important;
@@ -46334,17 +46334,17 @@ body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-titl
     text-align: left !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row > div > div,
-body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row > div > div,
-body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row > div > div,
-body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row > div > div {
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row>div>div,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row>div>div,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row>div>div,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row>div>div {
     padding: 0 !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row > div:last-child,
-body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row > div:last-child,
-body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row > div:last-child,
-body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row > div:last-child {
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row>div:last-child,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row>div:last-child,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row>div:last-child,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row>div:last-child {
     text-align: left !important;
     white-space: nowrap !important;
 }
@@ -46404,29 +46404,3 @@ body:not(.dark) .content-wrapper table.example[data-export-title*="Fees Type" i]
     white-space: nowrap !important;
     vertical-align: middle !important;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

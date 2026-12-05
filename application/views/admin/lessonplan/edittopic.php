@@ -101,6 +101,11 @@ if ($class_id == $class["id"]) {
                             </div>
                         </div>
                         <div class="table-responsive mailbox-messages overflow-visible-lg" id="transfee">
+                            <style>
+                                table.topic-list tbody tr:last-child td {
+                                    border-bottom: none !important;
+                                }
+                            </style>
                             <table class="table table-striped table-bordered table-hover topic-list" id="headerTable" data-export-title="<?php echo $this->lang->line('topic_list'); ?>" >
                                 <thead>
                                     <tr>

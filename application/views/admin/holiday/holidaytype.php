@@ -16,7 +16,7 @@
     <section class="content">
         <div class="row">
 				<?php if ($this->rbac->hasPrivilege('holiday_type', $can_add_edit)) { ?>
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title"><?php echo $title; ?></h3>
@@ -44,7 +44,7 @@
                     </div>
                 </div>
 				<?php } ?>
-                <div class="col-md-<?php if ($this->rbac->hasPrivilege('holiday_type', $can_add_edit) ) { echo 8; }else{ echo 12; } ?>">
+                <div class="col-md-<?php if ($this->rbac->hasPrivilege('holiday_type', $can_add_edit) ) { echo 6; }else{ echo 12; } ?>">
                 <div class="box box-primary" id="tachelist">
                     <div class="box-header ptbnull">
                         <h3 class="box-title titlefix"><?php echo $this->lang->line('holiday_type'); ?></h3>
@@ -54,6 +54,14 @@
                         </div>
                         <div class="table-responsive mailbox-messages">
                             <div class="download_label"><?php echo $this->lang->line('holiday_type'); ?></div>
+                            <style>
+                                table.example tbody tr td:last-child,
+                                table.example tbody tr:nth-of-type(odd) td:last-child,
+                                table.example tbody tr:nth-of-type(even) td:last-child {
+                                    background: transparent !important;
+                                    background-color: transparent !important;
+                                }
+                            </style>
                             <table class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('holiday_type');?>">
                                 <thead>
                                     <tr>
@@ -67,7 +75,7 @@
                                     foreach($holiday_type as $key=>$value){  ?>
                                     <tr>
                                         <td class="mailbox-name"> <?php if($value['is_default']!=1){ echo $value['type']; } else { echo $this->lang->line(strtolower($value['type'])); } ?></td>
-                                        <td class="mailbox-date pull-right no-print white-space-nowrap">
+                                        <td class="mailbox-date text-right no-print white-space-nowrap" style="background: transparent !important;">
                                         <?php if($value['is_default']!=1){ ?>
 											
 											<?php if ($this->rbac->hasPrivilege('holiday_type', 'can_edit')) { ?>
