@@ -1,3 +1,25 @@
+<style>
+    .content table.example.dataTable {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    .content table.example.dataTable thead th,
+    .content table.example.dataTable tbody td,
+    .content table.example.dataTable colgroup col {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+    .content table.example.dataTable tbody td {
+        vertical-align: middle !important;
+        white-space: normal !important;
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+    .content table.example.dataTable thead th:last-child,
+    .content table.example.dataTable tbody td:last-child {
+        text-align: center !important;
+    }
+</style>
 <div class="content-wrapper" style="min-height: 946px;">
     <!-- Content Header (Page header) -->
     <section class="content-header">
@@ -92,7 +114,7 @@ if ($this->rbac->hasPrivilege('supplier', 'can_add')) {
                                         <th><?php echo $this->lang->line('item_supplier'); ?></th>
                                         <th><?php echo $this->lang->line('contact_person'); ?></th>
                                         <th><?php echo $this->lang->line('address'); ?></th>
-                                        <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
+                                        <th class="text-center noExport"><?php echo $this->lang->line('action'); ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>

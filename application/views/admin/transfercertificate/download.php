@@ -2,6 +2,36 @@
 $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
 ?>
+<style>
+    .box-tools .btn-group {
+        display: inline-flex;
+        align-items: stretch;
+    }
+    .box-tools .btn-group .btnMDb2 {
+        border-radius: 6px 0 0 6px !important;
+        display: inline-flex;
+        align-items: center;
+    }
+    .box-tools .btn-group .dropdown-toggle {
+        border-radius: 0 6px 6px 0 !important;
+        border-left: 1px solid rgba(255, 255, 255, 0.3) !important;
+        padding: 0 10px !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: auto !important;
+    }
+    .content table.example.dataTable {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    .content table.example.dataTable thead th,
+    .content table.example.dataTable tbody td,
+    .content table.example.dataTable colgroup col {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+</style>
 <div class="content-wrapper">
  <section class="content-header">
   <h1><i class="fa fa-newspaper-o"></i></h1>

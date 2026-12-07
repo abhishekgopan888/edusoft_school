@@ -2,6 +2,18 @@
 $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
 ?>
+<style>
+    .content table.example.dataTable {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    .content table.example.dataTable thead th,
+    .content table.example.dataTable tbody td,
+    .content table.example.dataTable colgroup col {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+</style>
 <div class="content-wrapper">
  <section class="content-header">
   <h1><i class="fa fa-newspaper-o"></i></h1>

@@ -25,16 +25,16 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         </div>
                     </div>
                     <div class="box-body">
+                        <div class="row" style="margin-bottom: 15px;">
+                            <div class="col-md-12">
+                                <div class="form-group clearfix">
+                                    <a class="btn btn-primary btn-sm pull-right checkbox-toggle delete_email_sms_log" ><?php echo $this->lang->line('delete_email_sms_log'); ?>  </a>
+                                </div>	
+                            </div>	
+                        </div>
+
                         <div class="table-responsive mailbox-messages">
                             <div class="download_label"><?php echo $this->lang->line('email_sms_log'); ?></div>
-							
-							<div class="row">
-								<div class="col-md-12">
-									<div class="form-group">
-										<a class="btn btn-primary btn-sm pull-right checkbox-toggle delete_email_sms_log" ><?php echo $this->lang->line('delete_email_sms_log'); ?>  </a>
-									</div>	
-								</div>	
-							</div>
 						
                             <table class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('email_sms_log'); ?>">
                                 <thead>

@@ -1,6 +1,22 @@
 <?php
 $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 ?>
+<style type="text/css">
+    .content table.example.dataTable {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    .content table.example.dataTable thead th,
+    .content table.example.dataTable tbody td,
+    .content table.example.dataTable colgroup col {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+    .content table.example.dataTable thead th:last-child,
+    .content table.example.dataTable tbody td:last-child {
+        text-align: center !important;
+    }
+</style>
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
@@ -129,7 +145,7 @@ if ($this->rbac->hasPrivilege('hostel_rooms', 'can_add') || $this->rbac->hasPriv
                                         <th><?php echo $this->lang->line('room_type'); ?></th>
                                         <th class=""><?php echo $this->lang->line('number_of_bed'); ?></th>
                                         <th class="text-right"><?php echo $this->lang->line('cost_per_bed'); ?></th>
-                                        <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
+                                        <th class="text-center noExport"><?php echo $this->lang->line('action'); ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>

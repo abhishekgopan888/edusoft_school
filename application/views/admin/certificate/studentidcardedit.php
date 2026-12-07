@@ -1,6 +1,40 @@
 <?php
 $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
-?>     <!-- Content Wrapper. Contains page content -->
+?>
+<style>
+    .content table.example.dataTable {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    .content table.example.dataTable thead th,
+    .content table.example.dataTable tbody td,
+    .content table.example.dataTable colgroup col {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+    .content table.example.dataTable tbody td {
+        white-space: normal !important;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        vertical-align: middle !important;
+    }
+    .content table.example.dataTable thead th:last-child,
+    .content table.example.dataTable tbody td:last-child {
+        text-align: center !important;
+    }
+    .content table.example.dataTable tbody td:first-child a.view_data {
+        width: auto !important;
+        height: auto !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        display: inline !important;
+        white-space: normal !important;
+        text-align: left !important;
+        box-shadow: none !important;
+    }
+</style>
+<!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
@@ -243,7 +277,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <th><?php echo $this->lang->line('id_card_title'); ?></th>
                                             <th><?php echo $this->lang->line('background_image'); ?></th>
                                             <th class="text text-center"><?php echo $this->lang->line('design_type'); ?></th>
-                                            <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
+                                            <th class="text-center noExport"><?php echo $this->lang->line('action'); ?></th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -258,7 +292,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <tr>
                                                     <td class="mailbox-name">                                           
                                                         
-                                                        <a data-id="<?php echo $idcard->id ?>" class="btn btn-default btn-xs view_data"  data-toggle="tooltip" ><?php echo $idcard->title; ?></a>                                                 
+                                                        <a data-id="<?php echo $idcard->id ?>" class="view_data" style="cursor: pointer;" data-toggle="tooltip" ><?php echo $idcard->title; ?></a>                                                 
                                                     </td>
                                                     <td class="mailbox-name">
                                                         <?php if ($idcard->background != '' && !is_null($idcard->background)) { ?>

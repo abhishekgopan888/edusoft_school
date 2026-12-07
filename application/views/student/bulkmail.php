@@ -1,3 +1,21 @@
+<style>
+    .content table.example.dataTable {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    .content table.example.dataTable thead th:first-child,
+    .content table.example.dataTable tbody td:first-child,
+    .content table.example.dataTable colgroup col:first-child {
+        width: 35px !important;
+        min-width: 35px !important;
+    }
+    .content table.example.dataTable thead th:not(:first-child),
+    .content table.example.dataTable tbody td:not(:first-child),
+    .content table.example.dataTable colgroup col:not(:first-child) {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+</style>
 <div class="content-wrapper">
     <!-- Main content -->
     <section class="content">
@@ -97,7 +115,7 @@ if (isset($resultlist)) {
                                                 <thead>
                                                     <tr>
                                                         <th>#</th>
-                                                        <th class="dt-body-left dt-head-left"><?php echo $this->lang->line('admission_no'); ?></th>
+                                                        <th class="dt-body-left dt-head-left admission-col"><?php echo $this->lang->line('admission_no'); ?></th>
                                                         <th><?php echo $this->lang->line('student_name'); ?></th>
                                                         <th><?php echo $this->lang->line('class'); ?></th>
                                                         <th><?php echo $this->lang->line('date_of_birth'); ?></th>
@@ -130,7 +148,7 @@ if (empty($resultlist)) {
                                                                 <td>
                                                                     <input type="checkbox" name="student[]" value="<?php echo $student['id']; ?>">
                                                                 </td>
-                                                                <td class="dt-body-left dt-head-left"><?php echo $student['admission_no']; ?></td>
+                                                                <td class="dt-body-left dt-head-left admission-col"><?php echo $student['admission_no']; ?></td>
                                                                 <td>
                                                                     <a href="<?php echo base_url(); ?>student/view/<?php echo $student['id']; ?>"><?php echo $this->customlib->getFullName($student['firstname'], $student['middlename'], $student['lastname'], $sch_setting->middlename, $sch_setting->lastname); ?>
                                                                     </a>

@@ -1,4 +1,18 @@
 <style type="text/css">
+    .content table.example.dataTable {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    .content table.example.dataTable thead th,
+    .content table.example.dataTable tbody td,
+    .content table.example.dataTable colgroup col {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+    .content table.example.dataTable thead th:last-child,
+    .content table.example.dataTable tbody td:last-child {
+        text-align: center !important;
+    }
     @media print
     {
         .no-print, .no-print *
@@ -77,8 +91,8 @@ if ($this->rbac->hasPrivilege('store', 'can_add')) {
                                         <tr>
                                             <th><?php echo $this->lang->line('item_store_name'); ?></th>                
                                             <th><?php echo $this->lang->line('item_store_code'); ?></th>
-                                            <th width="40%"><?php echo $this->lang->line('description'); ?></th>
-                                            <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
+                                            <th><?php echo $this->lang->line('description'); ?></th>
+                                            <th class="text-center noExport"><?php echo $this->lang->line('action'); ?></th>
                                         </tr>
                                     </thead>
                                     <tbody>
