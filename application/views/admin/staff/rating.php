@@ -10,17 +10,13 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="box box-info" id="attendencelist">
-                    <div class="box-header with-border" >
+                    <div class="box-header with-border">
                         <div class="row">
-                            <div class="col-md-4 col-sm-4">
-                                <h3 class="box-title"><i class="fa fa-users"></i><?php echo $this->lang->line('teachers_rating_list'); ?></h3>
+                            <div class="col-md-12 col-sm-12">
+                                <h3 class="box-title" style="white-space: nowrap;"><?php echo $this->lang->line('teachers_rating_list'); ?></h3>
                             </div>
-                            <div class="col-md-8 col-sm-8">
-                                <div class="lateday">
-
-                                </div>
-                            </div>
-                        </div></div>
+                        </div>
+                    </div>
                     <div class="box-body table-responsive">
                         <div class="mailbox-controls">
                             <div class="pull-right">

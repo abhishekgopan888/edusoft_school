@@ -1,4 +1,43 @@
 <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>backend\dist\css\zoom_addon.css">
+<style>
+    #meeting_date,
+    #meeting_classteacher_date {
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+    }
+    #meeting_date .form-control,
+    #meeting_classteacher_date .form-control {
+        height: 48px !important;
+        border-radius: 6px 0 0 6px !important;
+        background-color: #fff;
+        flex: 1 1 auto;
+    }
+    body:not(.dark) .content-wrapper #meeting_date .input-group-addon,
+    body:not(.dark) .modal-content #meeting_date .input-group-addon,
+    body:not(.dark) .content-wrapper #meeting_classteacher_date .input-group-addon,
+    body:not(.dark) .modal-content #meeting_classteacher_date .input-group-addon {
+        width: 44px !important;
+        min-width: 44px !important;
+        height: 48px !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 0 6px 6px 0 !important;
+        cursor: pointer;
+    }
+    #meeting_date .input-group-addon .glyphicon,
+    #meeting_classteacher_date .input-group-addon .glyphicon {
+        position: static;
+        top: 0;
+        line-height: 1;
+        margin: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
 <div class="content-wrapper">
 
     <section class="content-header">
@@ -332,8 +371,8 @@
                                     *</small></label>
                             <div class='input-group' id='meeting_date'>
                                 <input type='text' class="form-control" name="date" readonly="readonly" />
-                                <span class="input-group-addon">
-                                    <span class="glyphicon glyphicon-calendar"></span>
+                                <span class="input-group-addon" style="display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; min-width: 44px !important; height: 48px !important; padding: 0 !important;">
+                                    <span class="glyphicon glyphicon-calendar" style="position: static !important; top: 0 !important; line-height: 1 !important;"></span>
                                 </span>
                             </div>
                             <span class="text text-danger" id="title_error"></span>

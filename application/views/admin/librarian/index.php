@@ -6,6 +6,20 @@
             display: none !important;
         }
     }
+    .content table#members.dataTable {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    .content table#members.dataTable thead th,
+    .content table#members.dataTable tbody td,
+    .content table#members.dataTable colgroup col {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+    .content table#members.dataTable thead th:last-child,
+    .content table#members.dataTable tbody td:last-child {
+        text-align: center !important;
+    }
 </style>
 <div class="content-wrapper" style="min-height: 946px;">
     <section class="content-header">
@@ -36,7 +50,7 @@
                                         <th><?php echo $this->lang->line('name'); ?></th>
                                         <th><?php echo $this->lang->line('member_type'); ?></th>
                                         <th><?php echo $this->lang->line('phone'); ?></th>
-                                        <th class="text-right noExport"><?php echo $this->lang->line('action'); ?>
+                                        <th class="text-center noExport"><?php echo $this->lang->line('action'); ?>
                                         </th>
                                     </tr>
                                 </thead>

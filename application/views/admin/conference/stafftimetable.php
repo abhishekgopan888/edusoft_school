@@ -204,10 +204,10 @@ foreach ($conference_value->classes as $confernce_class_key => $confernce_class_
                         <div class="form-group col-sm-6 col-md-6 col-lg-6">
                             <label for="date"><?php echo $this->lang->line('class_date_time'); ?><small class="req">
                                     *</small></label>
-                            <div class='input-group' id='meeting_date'>
-                                <input type='text' class="form-control" name="date" readonly="readonly" />
-                                <span class="input-group-addon">
-                                    <span class="glyphicon glyphicon-calendar"></span>
+                            <div class='input-group' id='meeting_date' style="display: flex; align-items: stretch; width: 100%;">
+                                <input type='text' class="form-control" name="date" readonly="readonly" style="height: 48px !important; border-radius: 6px 0 0 6px !important; flex: 1 1 auto;" />
+                                <span class="input-group-addon" style="display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; min-width: 44px !important; height: 48px !important; padding: 0 !important; border-radius: 0 6px 6px 0 !important; cursor: pointer;">
+                                    <span class="glyphicon glyphicon-calendar" style="position: static !important; top: 0 !important; line-height: 1 !important;"></span>
                                 </span>
                             </div>
                             <span class="text text-danger" id="title_error"></span>

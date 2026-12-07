@@ -1,4 +1,72 @@
 <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>backend/dist/css/zoom_addon.css">
+<style>
+    #meeting_date {
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+    }
+    #meeting_date .form-control {
+        height: 38px !important;
+        border-radius: 6px 0 0 6px !important;
+        background-color: #fff;
+        flex: 1 1 auto;
+    }
+    #meeting_date .input-group-addon {
+        width: auto !important;
+        min-width: 40px;
+        height: 48px !important;
+        padding: 0 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0 6px 6px 0 !important;
+        cursor: pointer;
+    }
+    .staffmain {
+        max-height: 320px;
+        overflow-y: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 6px;
+        background-color: #fff;
+    }
+    .staffmain .liststaff {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .staffmain .liststaff .list-group-item {
+        border: none;
+        border-bottom: 1px solid #f1f5f9;
+        padding: 6px 10px;
+        margin-bottom: 0;
+        border-radius: 4px;
+    }
+    .staffmain .liststaff .list-group-item:last-child {
+        border-bottom: none;
+    }
+    .staffmain .liststaff .list-group-item:hover {
+        background-color: #f8fafc;
+    }
+    .staffmain .liststaff .checkbox {
+        margin: 0;
+    }
+    .staffmain .liststaff .checkbox label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-left: 0;
+        margin: 0;
+        font-weight: 400;
+        cursor: pointer;
+        width: 100%;
+    }
+    .staffmain .liststaff .checkbox input[type="checkbox"] {
+        position: static;
+        margin: 0;
+        flex-shrink: 0;
+    }
+</style>
 <div class="content-wrapper">
     <section class="content-header">
         <h1>

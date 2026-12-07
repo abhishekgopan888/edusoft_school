@@ -2,6 +2,26 @@
 $admin_session   = $this->session->userdata('admin');
 $currency_symbol = $admin_session['currency_symbol'];
 ?>
+<style>
+    .content table.example.dataTable {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    .content table.example.dataTable thead th,
+    .content table.example.dataTable tbody td,
+    .content table.example.dataTable colgroup col {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+    .content table.example.dataTable thead th:last-child,
+    .content table.example.dataTable tbody td:last-child {
+        text-align: center !important;
+    }
+    .content table.example.dataTable tbody td:last-child .material-switch {
+        display: inline-block;
+        float: none !important;
+    }
+</style>
 <div class="content-wrapper">
  <section class="content">
   <div class="row">

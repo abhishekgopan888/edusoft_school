@@ -15,6 +15,38 @@
                         <?php }?>
                     </div><!-- /.box-header -->
                     <div class="box-body">
+                        <style>
+                            #searchform .input-group {
+                                display: flex;
+                                align-items: stretch;
+                            }
+                            #searchform .post_search_text {
+                                height: 38px !important;
+                                border-radius: 6px 0 0 6px !important;
+                                float: none !important;
+                            }
+                            #searchform .input-group-btn {
+                                width: auto;
+                                display: flex;
+                            }
+                            #searchform .post_search_submit {
+                                height: 48px !important;
+                                padding: 0 14px !important;
+                                border-radius: 0 6px 6px 0 !important;
+                                display: inline-flex;
+                                align-items: center;
+                                justify-content: center;
+                            }
+                            #list, #grid {
+                                width: 36px;
+                                height: 36px;
+                                padding: 0;
+                                display: inline-flex;
+                                align-items: center;
+                                justify-content: center;
+                                margin-left: 10px;
+                            }
+                        </style>
                         <div class="row pb20">
                             <div class="col-lg-6 col-md-6 col-sm-8 col-xs-8">
                                 <form method="POST" action="#" id="searchform">
