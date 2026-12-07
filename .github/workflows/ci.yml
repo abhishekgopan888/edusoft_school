@@ -98,8 +98,8 @@ jobs:
     needs: php-ci
     timeout-minutes: 180
 
-    # Deploy only after successful CI on main branch (supports push and manual trigger)
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    # Deploy after successful CI on push or manual workflow_dispatch
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
 
     steps:
       - name: Checkout Code
