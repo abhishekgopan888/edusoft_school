@@ -39,12 +39,11 @@ $feesinbackdate = $this->customlib->getfeesinbackdate();
 <script type="text/javascript">
     var imageUrl = "<?php echo !IsNullOrEmptyString($print_header_image) ? base_url("uploads/print_headerfooter/general_purpose/".$print_header_image): "";?>";
     $('body').tooltip({
-        selector: '[data-toggle]',
-        trigger: 'click hover',
-        placement: 'top',
+        selector: '[data-toggle="tooltip"]',
+        trigger: 'hover',
         delay: {
             show: 50,
-            hide: 400
+            hide: 200
         }
     })
 </script>

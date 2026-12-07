@@ -9,14 +9,35 @@
         <style type="text/css">
             *{padding: 0; margin:0;}
             .body{padding: 0; margin:0; font-family: arial; color: #000; font-size: 14px; line-height: normal;}
+            .marksheet-container {
+                width: 100%; margin: 0 auto; padding: 16px 20px; position: relative; background: #fff; border-radius: 10px; box-sizing: border-box;
+            }
+            .marksheet-container table {
+                width: 100% !important;
+                table-layout: auto !important;
+            }
+            .marksheet-container table:not(.denifittable):not(.tableone),
+            .marksheet-container table:not(.denifittable):not(.tableone) tr,
+            .marksheet-container table:not(.denifittable):not(.tableone) th,
+            .marksheet-container table:not(.denifittable):not(.tableone) td {
+                background: transparent !important;
+                border: none !important;
+                color: #000 !important;
+                padding: 4px 8px !important;
+            }
+            .marksheet-container td[style*="text-align: center"] {
+                text-align: center !important;
+                width: 100% !important;
+                display: table-cell !important;
+            }
             .tableone{}
-            .tableone td{border:1px solid #000; padding: 5px 0}
-            .denifittable th{border-top: 1px solid #999;}
-            .denifittable th,
-            .denifittable td {border-bottom: 1px solid #999;
-                              border-collapse: collapse;border-left: 1px solid #999;}
-            .denifittable tr th {padding: 10px 10px; font-weight: bold;}
-            .denifittable tr td {padding: 10px 10px; font-weight: bold;}
+            .tableone th,
+            .tableone td{border:1px solid #e5e7eb !important; padding: 6px 10px; background: #fff !important; color: #000 !important;}
+            table.denifittable {width: 100%; border: 1px solid #e5e7eb; border-collapse: collapse;}
+            .denifittable th{border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; border-left: 1px solid #e5e7eb;}
+            .denifittable td {border-bottom: 1px solid #e5e7eb; border-collapse: collapse; border-left: 1px solid #e5e7eb;}
+            .denifittable tr th {padding: 10px 10px; font-weight: 600;}
+            .denifittable tr td {padding: 10px 10px; font-weight: 500;}
             .tcmybg {
                 background:top center;
                 background-size: 100% 100%;
@@ -38,7 +59,7 @@ if ($marksheet->background_img != "") {
 }
 ?>
 
-        <div style="width: 100%; margin: 0 auto; padding: 10px 5px 5px;position: relative;">
+        <div class="marksheet-container">
             <?php if($marksheet->header_image){ ?>
         <img src="<?php echo $this->media_storage->getImageURL('uploads/marksheet/' . $marksheet->header_image); ?>" width="100%" height="300px;">
         <?php } ?>
@@ -79,15 +100,15 @@ if ($marksheet->title != "") {
                     <td valign="top">
                         <table cellpadding="0" cellspacing="0" width="100%">
                             <tr>
-                                <td width="100" valign="top" align="center" style="padding-left: 0px;">
-                                    <?php
+                                <?php
 if ($marksheet->left_logo != "") {
     ?>
-                                        <img src="<?php echo $this->media_storage->getImageURL('uploads/marksheet/' . $marksheet->left_logo); ?>" width="100" height="100">
-                                        <?php
+                                <td width="100" valign="top" align="center" style="padding-left: 0px;">
+                                    <img src="<?php echo $this->media_storage->getImageURL('uploads/marksheet/' . $marksheet->left_logo); ?>" width="100" height="100">
+                                </td>
+                                <?php
 }
 ?>
-                                </td>
                                 <td valign="top">
                                     <table cellpadding="0" cellspacing="0" width="100%">
                                         <?php
@@ -114,15 +135,15 @@ if ($marksheet->exam_session) {
 ?>
                                     </table>
                                 </td>
-                                <td width="100" valign="top" align="right" style="padding-right: 0px;">
-                                    <?php
+                                <?php
 if ($marksheet->right_logo != "") {
     ?>
-                                        <img src="<?php echo $this->media_storage->getImageURL('uploads/marksheet/' . $marksheet->right_logo); ?>" width="100" height="100">
-                                        <?php
+                                <td width="100" valign="top" align="right" style="padding-right: 0px;">
+                                    <img src="<?php echo $this->media_storage->getImageURL('uploads/marksheet/' . $marksheet->right_logo); ?>" width="100" height="100">
+                                </td>
+                                <?php
 }
 ?>
-                                </td>
                             </tr>
                         </table>
                     </td>
@@ -192,12 +213,13 @@ if ($marksheet->is_photo) {
                 <tr><td valign="top" height="5"></td></tr>
                 <tr>
                     <td valign="top">
-                        <table cellpadding="0" cellspacing="0" width="100%" class="">
+                        <table cellpadding="0" cellspacing="0" width="100%" class="student-info-table">
                             <?php
 if ($marksheet->is_name) {
     ?>
                                 <tr>
-                                    <td valign="top" style="text-transform: uppercase; padding-bottom: 15px;"><?php echo $this->lang->line('name_prefix'); ?><span style="padding-left: 30px; font-weight: bold;">Reeta singh</span></td>
+                                    <td valign="top" style="width: 220px; text-transform: uppercase; padding-bottom: 10px;"><?php echo $this->lang->line('name_prefix'); ?></td>
+                                    <td valign="top" style="text-transform: uppercase; font-weight: bold; padding-bottom: 10px;">Reeta singh</td>
                                 </tr>
                                 <?php
 }
@@ -206,7 +228,8 @@ if ($marksheet->is_name) {
 if ($marksheet->is_father_name) {
     ?>
                                 <tr>
-                                    <td valign="top" style="text-transform: uppercase; padding-bottom: 15px;"> <?php echo $this->lang->line('marksheet_father_name') ?><span style="padding-left: 30px; font-weight: bold;">Mangu singh</span></td>
+                                    <td valign="top" style="width: 220px; text-transform: uppercase; padding-bottom: 10px;"><?php echo $this->lang->line('marksheet_father_name') ?></td>
+                                    <td valign="top" style="text-transform: uppercase; font-weight: bold; padding-bottom: 10px;">Mangu singh</td>
                                 </tr>
                                 <?php
 }
@@ -215,7 +238,8 @@ if ($marksheet->is_father_name) {
 if ($marksheet->is_mother_name) {
     ?>
                                 <tr>
-                                    <td valign="top" style="text-transform: uppercase; padding-bottom: 15px;"> <?php echo $this->lang->line('exam_mother_name'); ?><span style="padding-left: 30px; font-weight: bold;">sombati singh</span></td>
+                                    <td valign="top" style="width: 220px; text-transform: uppercase; padding-bottom: 10px;"><?php echo $this->lang->line('exam_mother_name'); ?></td>
+                                    <td valign="top" style="text-transform: uppercase; font-weight: bold; padding-bottom: 10px;">sombati singh</td>
                                 </tr>
                                 <?php
 }
@@ -224,7 +248,8 @@ if ($marksheet->is_mother_name) {
 if ($marksheet->is_dob) {
     ?>
                                 <tr>
-                                    <td valign="top" style="text-transform: uppercase; padding-bottom: 15px;"> <?php echo $this->lang->line('date_of_birth'); ?><span style="padding-left: 30px; font-weight: bold;">12-01-2022</span></td>
+                                    <td valign="top" style="width: 220px; text-transform: uppercase; padding-bottom: 10px;"><?php echo $this->lang->line('date_of_birth'); ?></td>
+                                    <td valign="top" style="text-transform: uppercase; font-weight: bold; padding-bottom: 10px;">12-01-2022</td>
                                 </tr>
                                 <?php
 }
@@ -233,7 +258,8 @@ if ($marksheet->is_dob) {
 if ($marksheet->is_class || $marksheet->is_section) {
     ?>
                                 <tr>
-                                    <td valign="top" style="text-transform: uppercase; padding-bottom: 15px;"> <?php echo $this->lang->line('class'); ?><span style="padding-left: 30px; font-weight: bold;">
+                                    <td valign="top" style="width: 220px; text-transform: uppercase; padding-bottom: 10px;"><?php echo $this->lang->line('class'); ?></td>
+                                    <td valign="top" style="text-transform: uppercase; font-weight: bold; padding-bottom: 10px;">
                                             <?php
 if ($marksheet->is_class && $marksheet->is_section) {
         ?>
@@ -249,7 +275,7 @@ if ($marksheet->is_class && $marksheet->is_section) {
                                                 <?php
 }
     ?>
-                                        </span></td>
+                                        </td>
                                 </tr>
                                 <?php
 }
@@ -258,7 +284,8 @@ if ($marksheet->is_class && $marksheet->is_section) {
 if ($marksheet->school_name != "") {
     ?>
                                 <tr>
-                                    <td valign="top" style="text-transform: uppercase; padding-bottom: 15px;"> <?php echo $this->lang->line('school_name'); ?><span style="padding-left: 30px; font-weight: bold;"><?php echo $marksheet->school_name; ?></span></td>
+                                    <td valign="top" style="width: 220px; text-transform: uppercase; padding-bottom: 10px;"><?php echo $this->lang->line('school_name'); ?></td>
+                                    <td valign="top" style="text-transform: uppercase; font-weight: bold; padding-bottom: 10px;"><?php echo $marksheet->school_name; ?></td>
                                 </tr>
                                 <?php
 }
@@ -267,7 +294,8 @@ if ($marksheet->school_name != "") {
 if ($marksheet->exam_center != "") {
     ?>
                                 <tr>
-                                    <td valign="top" style="text-transform: uppercase; padding-bottom: 15px;"><?php echo $this->lang->line('exam_center'); ?><span style="text-transform: uppercase; padding-top: 15px; font-weight: bold; padding-bottom: 20px; padding-left: 30px;"><?php echo $marksheet->exam_center; ?></span></td>
+                                    <td valign="top" style="width: 220px; text-transform: uppercase; padding-bottom: 10px;"><?php echo $this->lang->line('exam_center'); ?></td>
+                                    <td valign="top" style="text-transform: uppercase; font-weight: bold; padding-bottom: 10px;"><?php echo $marksheet->exam_center; ?></td>
                                 </tr>
                                 <?php
 }
@@ -276,7 +304,7 @@ if ($marksheet->exam_center != "") {
 if ($marksheet->content != "") {
     ?>
                                 <tr>
-                                    <td valign="top" style="text-transform: uppercase; padding-bottom: 15px; line-height: normal;"> <?php echo $marksheet->content; ?></td>
+                                    <td colspan="2" valign="top" style="text-transform: uppercase; padding-bottom: 10px; line-height: normal;"> <?php echo $marksheet->content; ?></td>
                                 </tr>
                                 <?php
 }

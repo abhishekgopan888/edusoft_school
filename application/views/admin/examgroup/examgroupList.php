@@ -81,11 +81,37 @@
                         <div class="mailbox-messages table-responsive">
                             <div class="download_label"> <?php echo $this->lang->line('exam_group_list'); ?></div>
                             
+                            <style>
+                                table.example {
+                                    table-layout: fixed !important;
+                                    width: 100% !important;
+                                }
+                                table.example colgroup col:nth-child(1),
+                                table.example th:nth-child(1),
+                                table.example td:nth-child(1) {
+                                    width: 30% !important;
+                                }
+                                table.example colgroup col:nth-child(2),
+                                table.example th:nth-child(2),
+                                table.example td:nth-child(2) {
+                                    width: 120px !important;
+                                }
+                                table.example colgroup col:nth-child(3),
+                                table.example th:nth-child(3),
+                                table.example td:nth-child(3) {
+                                    width: auto !important;
+                                }
+                                table.example colgroup col:nth-child(4),
+                                table.example th:nth-child(4),
+                                table.example td:nth-child(4) {
+                                    width: 140px !important;
+                                }
+                            </style>
                             <table class="table table-hover table-striped table-bordered example"   data-export-title="<?php echo $this->lang->line('exam_group_list');?>">
                                 <thead>
                                     <tr>
                                         <th><?php echo $this->lang->line('name'); ?></th>
-                                        <th><?php echo $this->lang->line('no_of_exams'); ?></th>
+                                        <th style="width: 100px !important; max-width: 100px !important; white-space: nowrap;"><?php echo $this->lang->line('no_of_exams'); ?></th>
                                         <th><?php echo $this->lang->line('exam_type'); ?></th>
                                         <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
                                     </tr>

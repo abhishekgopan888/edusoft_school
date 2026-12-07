@@ -1286,3 +1286,14 @@ var table_selected;
      
     });
     }
+
+$(document).on('init.dt', function (e, settings) {
+    var $table = $(settings.nTable);
+    var $wrapper = $table.closest('.dataTables_wrapper');
+    if ($wrapper.length) {
+        $wrapper.parent('.table-responsive').removeClass('table-responsive');
+    }
+    if (!$table.parent().hasClass('table-responsive') && !$table.parent().hasClass('dataTables_scrollBody')) {
+        $table.wrap('<div class="table-responsive" style="border: 0; margin-bottom: 0;"></div>');
+    }
+});

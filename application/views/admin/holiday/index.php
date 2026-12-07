@@ -46,8 +46,7 @@
        </div>
       </div>	  
 	  <div class="col-md-2 col-lg-2 col-sm-3">
-       <div class="form-group pl10">
-           <label class="displayblock opacity d-sm-none">&nbsp;</label>
+       <div class="form-group pl10" style="padding-top: 10px;">
         <button type="submit" id="search_filter" name="search" value="search_filter" class="btn btn-primary smallbtn28 btn-sm float-sm-right"><i class="fa fa-search"></i> <?php echo $this->lang->line('search'); ?></button>        
        </div>
       </div>	  
@@ -65,6 +64,42 @@
      <div class="box-body table-responsive">
       <div class="download_label"><?php echo $this->lang->line('calendar_list'); ?></div>
       <div>
+       <style>
+        table.example {
+         table-layout: fixed !important;
+         width: 100% !important;
+        }
+        table.example colgroup col:nth-child(1),
+        table.example th:nth-child(1),
+        table.example td:nth-child(1) {
+         width: 180px !important;
+        }
+        table.example colgroup col:nth-child(2),
+        table.example th:nth-child(2),
+        table.example td:nth-child(2) {
+         width: 120px !important;
+        }
+        table.example colgroup col:nth-child(3),
+        table.example th:nth-child(3),
+        table.example td:nth-child(3) {
+         width: auto !important;
+        }
+        table.example colgroup col:nth-child(4),
+        table.example th:nth-child(4),
+        table.example td:nth-child(4) {
+         width: 150px !important;
+        }
+        table.example colgroup col:nth-child(5),
+        table.example th:nth-child(5),
+        table.example td:nth-child(5) {
+         width: 95px !important;
+        }
+        table.example colgroup col:nth-child(6),
+        table.example th:nth-child(6),
+        table.example td:nth-child(6) {
+         width: 95px !important;
+        }
+       </style>
        <table class="table table-hover table-striped table-bordered example" data-export-title="<?php echo $this->lang->line('calendar_list');?>">
         <thead>
          <tr >
@@ -166,7 +201,7 @@
         <div class="col-md-4 col-lg-4 col-sm-6 relative" id="date_one">
          <div class="form-group ">
           <label id="date_text"><?php echo $this->lang->line('from_date'); ?> </label><small class="req"> *</small>
-          <div class="relative"><input id="from_date" name="from_date" placeholder="" type="text" class="form-control date" value="" /></div>
+          <input id="from_date" name="from_date" placeholder="" type="text" class="form-control date" value="" />
          </div>
         </div>
         <div class="col-md-4 col-lg-4 col-sm-6" id="date_two">

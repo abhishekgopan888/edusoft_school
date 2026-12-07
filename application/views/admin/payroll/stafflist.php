@@ -116,8 +116,53 @@ if (isset($resultlist)) {
                             </div>
                         </div>
                         <div class="box-body table-responsive">
+                            <style>
+                                .payroll-staff-table {
+                                    table-layout: fixed !important;
+                                    width: 100% !important;
+                                }
+                                .payroll-staff-table colgroup col:nth-child(1),
+                                .payroll-staff-table th:nth-child(1),
+                                .payroll-staff-table td:nth-child(1) {
+                                    width: 90px !important;
+                                }
+                                .payroll-staff-table colgroup col:nth-child(2),
+                                .payroll-staff-table th:nth-child(2),
+                                .payroll-staff-table td:nth-child(2) {
+                                    width: 160px !important;
+                                    max-width: 160px !important;
+                                }
+                                .content table.example.payroll-staff-table thead th:last-child,
+                                .content table.example.payroll-staff-table tbody td:last-child {
+                                    width: 170px !important;
+                                    min-width: 150px !important;
+                                    text-align: center !important;
+                                    float: none !important;
+                                }
+                                .payroll-staff-table td:last-child a.btn {
+                                    width: auto !important;
+                                    height: auto !important;
+                                    padding: 6px 14px !important;
+                                    border-radius: 6px !important;
+                                    font-size: 12px !important;
+                                    font-weight: 600 !important;
+                                    line-height: 1.4 !important;
+                                    white-space: nowrap !important;
+                                    display: inline-flex !important;
+                                    align-items: center !important;
+                                    gap: 6px !important;
+                                    background: linear-gradient(135deg, #7c3aed, #6d28d9) !important;
+                                    color: #ffffff !important;
+                                    border: none !important;
+                                    box-shadow: 0 2px 4px rgba(109, 40, 217, 0.25) !important;
+                                }
+                                .payroll-staff-table td:last-child a.btn:hover {
+                                    background: linear-gradient(135deg, #6d28d9, #5b21b6) !important;
+                                    color: #ffffff !important;
+                                }
+                            </style>
                             <div class="download_label"><?php echo $this->lang->line('staff_list'); ?></div>
-                            <table class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('staff_list');?>">
+                            <table class="table table-striped table-bordered table-hover example payroll-staff-table" data-export-title="<?php echo $this->lang->line('staff_list');?>">
                                 <thead>
                                     <tr>
                                         <th  class="dt-body-left dt-head-left"><?php echo $this->lang->line('staff_id'); ?></th>
@@ -131,7 +176,7 @@ if (isset($resultlist)) {
                                             <th><?php echo $this->lang->line('phone'); ?></th>
     <?php }?>
                                         <th><?php echo $this->lang->line('status'); ?></th>
-                                        <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
+                                        <th class="text-center noExport"><?php echo $this->lang->line('action'); ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -164,7 +209,7 @@ $count = 1;
                                             <td><small <?php echo $label; ?>><?php if($year > 0){ echo $wstatus; } ?></small></td>
                                                 <?php if ($status == "paid") {
             ?>
-                                                <td class="pull-right no-print white-space-nowrap">
+                                                <td class="text-center no-print white-space-nowrap">
             <?php
 if ($this->rbac->hasPrivilege('staff_payroll', 'can_delete')) {
                 ?>
@@ -177,7 +222,7 @@ if ($this->rbac->hasPrivilege('staff_payroll', 'can_delete')) {
                                                 <?php }?></td>
                                                 <?php if ($status == "generated") {
             ?>
-                                                <td class="pull-right no-print white-space-nowrap">
+                                                <td class="text-center no-print white-space-nowrap">
                                                     <?php if ($this->rbac->hasPrivilege('staff_payroll', 'can_edit')) {?>
                                                     <a href="<?php echo site_url('admin/payroll/edit/' . $staff["payslip_id"]) ?>" class="btn btn-primary btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit') ?>"><i class="fa fa-pencil"> </i></a>
                                                     <?php }?>
@@ -198,7 +243,7 @@ if ($this->rbac->hasPrivilege('staff_payroll', 'can_delete')) {
         ?></td>
                                                 <?php if ($staff["payslip_id"] == 0) {
             ?>
-                                                <td class="pull-right no-print white-space-nowrap">
+                                                <td class="text-center no-print white-space-nowrap">
                                                     <?php
 if ($this->rbac->hasPrivilege('staff_payroll', 'can_add')) {
                 ?>

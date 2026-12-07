@@ -647,18 +647,21 @@ $currency_symbol = $admin_session['currency_symbol'];
                                                 <tr>
                                                     <td><?php echo $this->lang->line('guardian_phone'); ?></td>
                                                     <td><?php echo $student['guardian_phone']; ?></td>
+                                                    <td></td>
                                                 </tr>
                                             <?php }
                                             if ($sch_setting->guardian_occupation) { ?>
                                                 <tr>
                                                     <td><?php echo $this->lang->line('guardian_occupation'); ?></td>
                                                     <td><?php echo $student['guardian_occupation']; ?></td>
+                                                    <td></td>
                                                 </tr>
                                             <?php }
                                             if ($sch_setting->guardian_address) { ?>
                                                 <tr>
                                                     <td><?php echo $this->lang->line('guardian_address'); ?></td>
                                                     <td><?php echo $student['guardian_address']; ?></td>
+                                                    <td></td>
                                                 </tr>
                                             <?php } ?>
                                             </tbody>

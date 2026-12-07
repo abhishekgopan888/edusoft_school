@@ -142,11 +142,24 @@
                                 <input type="hidden" name="post_exam_group_id" id="post_exam_group_id" value="<?php echo $exam_group_id; ?>">
                                 <div class="tab-pane active table-responsive no-padding" id="tab_1">
                                 <?php if (!empty($studentList)) { ?>
+                                    <style>
+                                        .download_pdf, .email_pdf {
+                                            background-color: #f3e8ff !important;
+                                            color: #7c3aed !important;
+                                            border: 1px solid #e9d5ff !important;
+                                            border-radius: 6px !important;
+                                            padding: 4px 8px !important;
+                                        }
+                                        .download_pdf:hover, .email_pdf:hover {
+                                            background-color: #e9d5ff !important;
+                                            color: #6d28d9 !important;
+                                        }
+                                    </style>
                                     <table class="table table-striped table-bordered table-hover" cellspacing="0" width="100%">
                                         <thead>
                                             <tr>
-                                                <th><input type="checkbox" id="select_all" /></th>
-                                                <th><?php echo $this->lang->line('admission_no'); ?></th>
+                                                <th style="width: 40px;"><input type="checkbox" id="select_all" /></th>
+                                                <th style="width: 110px; white-space: nowrap;"><?php echo $this->lang->line('admission_no'); ?></th>
                                                 <th><?php echo $this->lang->line('student_name'); ?></th>
                                                 <th><?php echo $this->lang->line('father_name'); ?></th>
                                                 <th><?php echo $this->lang->line('date_of_birth'); ?></th>
@@ -181,8 +194,8 @@
                                                         <td><?php echo $student_value->mobileno; ?></td>
                                                         <td class="text-right white-space-nowrap">
 
-                        <button  type="button" class="btn btn-primary btn-xs download_pdf" data-action="download" data-toggle="tooltip"  data-original-title="<?php echo $this->lang->line('download'); ?>"  data-exam_group_class_batch_exam_student_id="<?php echo $student_value->exam_group_class_batch_exam_student_id; ?>" data-admission_no="<?php echo $student_value->admission_no;?>" data-student_name="<?php echo $student_name; ?>" data-student_id="<?php echo $student_value->student_id?>" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i>" ><i class="fa fa-download"></i></button>
-                       <button  type="button"  class="btn btn-primary btn-xs email_pdf" data-action="email" data-exam_group_class_batch_exam_student_id="<?php echo $student_value->exam_group_class_batch_exam_student_id; ?>" id="load1" data-toggle="tooltip"  data-original-title="<?php echo $this->lang->line('sent_to_email'); ?>" data-student_id="<?php echo $student_value->student_id?>" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i>" ><i class="fa fa-envelope"></i></button>
+                        <button  type="button" class="btn btn-default btn-xs download_pdf" data-action="download" data-toggle="tooltip"  data-original-title="<?php echo $this->lang->line('download'); ?>"  data-exam_group_class_batch_exam_student_id="<?php echo $student_value->exam_group_class_batch_exam_student_id; ?>" data-admission_no="<?php echo $student_value->admission_no;?>" data-student_name="<?php echo $student_name; ?>" data-student_id="<?php echo $student_value->student_id?>" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i>" ><i class="fa fa-download"></i></button>
+                       <button  type="button"  class="btn btn-default btn-xs email_pdf" data-action="email" data-exam_group_class_batch_exam_student_id="<?php echo $student_value->exam_group_class_batch_exam_student_id; ?>" id="load1" data-toggle="tooltip"  data-original-title="<?php echo $this->lang->line('sent_to_email'); ?>" data-student_id="<?php echo $student_value->student_id?>" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i>" ><i class="fa fa-envelope"></i></button>
                                                         </td>
                                                     </tr>
                                                     <?php

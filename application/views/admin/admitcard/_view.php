@@ -8,14 +8,20 @@
         <meta name="theme-color" content="" />
         <style type="text/css">
             *{padding: 0; margin:0;}
-            .tableone{}
-            .tableone td{padding:5px 10px}
-            table.denifittable  {border: 1px solid #999;border-collapse: collapse;}
-            .denifittable th {padding: 10px 10px; font-weight: normal;  border-collapse: collapse;border-right: 1px solid #999; border-bottom: 1px solid #999;}
-            .denifittable td {padding: 10px 10px; font-weight: bold;border-collapse: collapse;border-left: 1px solid #999;}
-
             .mark-container{
-                width: 1000px;position: relative;z-index: 2; margin: 0 auto; padding: 20px 30px;}
+                width: 100%; max-width: 100%; position: relative; z-index: 2; margin: 0 auto; padding: 16px 20px; background: #fff; border-radius: 10px; box-sizing: border-box;
+            }
+            .mark-container table:not(.denifittable),
+            .mark-container table:not(.denifittable) tr,
+            .mark-container table:not(.denifittable) td {
+                background: transparent !important;
+                border: none !important;
+            }
+            .tableone{}
+            .tableone td{padding:6px 10px; font-size: 13px;}
+            table.denifittable {width: 100%; border: 1px solid #e5e7eb; border-collapse: collapse; margin-top: 10px;}
+            .denifittable th {padding: 10px 12px; font-weight: 600; border-right: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; text-align: center;}
+            .denifittable td {padding: 10px 12px; font-weight: 500; border-left: 1px solid #e5e7eb; border-bottom: 1px solid #f1f5f9; text-align: center;}
 
             .tcmybg {
                 background:top center;

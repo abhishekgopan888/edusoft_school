@@ -124,7 +124,7 @@ if ($this->rbac->hasPrivilege('income', 'can_add') || $this->rbac->hasPrivilege(
                         </div><!-- /.box-tools -->
                     </div><!-- /.box-header -->
                     <div class="box-body">
-                        <div class="table-responsive mailbox-messages overflow-visible-lg">
+                        <div class="mailbox-messages overflow-visible-lg">
                            <table class="table table-striped table-bordered table-hover income-list" data-export-title="<?php echo $this->lang->line('income_list'); ?>">
                                 <thead>
                                     <tr>
@@ -171,6 +171,7 @@ if ($this->rbac->hasPrivilege('income', 'can_add') || $this->rbac->hasPrivilege(
             },
         ]
         );
+        $('.income-list').wrap('<div class="table-responsive" style="border: 0; margin-bottom: 0;"></div>');
 
     });
 } ( jQuery ) )

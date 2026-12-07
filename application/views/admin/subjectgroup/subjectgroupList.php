@@ -119,6 +119,47 @@ if ($this->rbac->hasPrivilege('subject_group', 'can_add')) {
                     <div class="box-body">
                         <div class="table-responsive mailbox-messages"> 
                             <div class="download_label"><?php echo $this->lang->line('subject_group_list'); ?></div>
+                            <style>
+                                table.example {
+                                    table-layout: fixed !important;
+                                    width: 100% !important;
+                                }
+                                table.example colgroup col:nth-child(1),
+                                table.example th:nth-child(1),
+                                table.example td:nth-child(1) {
+                                    width: 110px !important;
+                                }
+                                table.example colgroup col:nth-child(2),
+                                table.example th:nth-child(2),
+                                table.example td:nth-child(2) {
+                                    width: 130px !important;
+                                }
+                                table.example colgroup col:nth-child(3),
+                                table.example th:nth-child(3),
+                                table.example td:nth-child(3) {
+                                    width: auto !important;
+                                }
+                                table.example colgroup col:nth-child(4),
+                                table.example th:nth-child(4),
+                                table.example td:nth-child(4) {
+                                    width: 90px !important;
+                                }
+                                table.example colgroup col:nth-child(5),
+                                table.example th:nth-child(5),
+                                table.example td:nth-child(5) {
+                                    width: 95px !important;
+                                }
+                                table.example colgroup col:nth-child(6),
+                                table.example th:nth-child(6),
+                                table.example td:nth-child(6) {
+                                    width: 110px !important;
+                                }
+                                table.example colgroup col:nth-child(7),
+                                table.example th:nth-child(7),
+                                table.example td:nth-child(7) {
+                                    width: 95px !important;
+                                }
+                            </style>
                             <table class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('subject_group_list');?>">
                                 <thead>
                                     <tr>

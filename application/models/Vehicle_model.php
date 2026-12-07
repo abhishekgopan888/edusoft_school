@@ -152,6 +152,9 @@ class Vehicle_model extends MY_Model
 
     public function getBranches()
     {
+        if (!$this->db->table_exists('branches')) {
+            return array();
+        }
         $query = $this->db->get('branches');
         return $query->result_array();
     }

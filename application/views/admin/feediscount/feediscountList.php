@@ -40,48 +40,53 @@
                                     <span class="text-danger"><?php echo form_error('code'); ?></span>
                                 </div>
 
-                                <div class="form-group row">
-                                    <div class="col-sm-12">
-                                        <label for="input-type"><?php echo $this->lang->line('discount_type'); ?></label>
-                                        <div id="input-type" class="row">
-                                            <div class="col-sm-6 col-xs-6">
-                                                <label class="radio-inline">
-                                                    <input name="account_type" class="finetype" id="input-type-student" value="percentage" type="radio" <?php echo set_radio('account_type', 'percentage', set_value('percentage')); ?> /><?php echo $this->lang->line('percentage'); ?>
-                                                </label>
-                                            </div>
-                                            <div class="col-sm-6 col-xs-6">
-                                                <label class="radio-inline">
-                                                    <input name="account_type" class="finetype" id="input-type-tutor" value="fix" type="radio" <?php echo set_radio('account_type', 'fix', true); ?> />
-                                                    <?php echo $this->lang->line('fix_amount'); ?>
-                                                </label>
-                                            </div>
-
+                                <div class="form-group">
+                                    <label for="input-type"><?php echo $this->lang->line('discount_type'); ?></label>
+                                    <div id="input-type" class="row">
+                                        <div class="col-sm-6 col-xs-6">
+                                            <label class="radio-inline">
+                                                <input name="account_type" class="finetype" id="input-type-student" value="percentage" type="radio" <?php echo set_radio('account_type', 'percentage', set_value('percentage')); ?> /><?php echo $this->lang->line('percentage'); ?>
+                                            </label>
+                                        </div>
+                                        <div class="col-sm-6 col-xs-6">
+                                            <label class="radio-inline">
+                                                <input name="account_type" class="finetype" id="input-type-tutor" value="fix" type="radio" <?php echo set_radio('account_type', 'fix', true); ?> />
+                                                <?php echo $this->lang->line('fix_amount'); ?>
+                                            </label>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="form-group row">
+                                <div class="row">
                                     <div class="col-sm-6 col-xs-6">
-                                        <label for="exampleInputEmail1"><?php echo $this->lang->line('percentage') ?> (%)</label><small class="req"> *</small>
-                                        <input id="percentage" name="percentage" type="text" class="form-control" value="<?php echo set_value('percentage'); ?>" />
-                                        <span class="text-danger"><?php echo form_error('percentage'); ?></span>
+                                        <div class="form-group">
+                                            <label for="percentage"><?php echo $this->lang->line('percentage') ?> (%)</label><small class="req"> *</small>
+                                            <input id="percentage" name="percentage" type="text" class="form-control" value="<?php echo set_value('percentage'); ?>" />
+                                            <span class="text-danger"><?php echo form_error('percentage'); ?></span>
+                                        </div>
                                     </div>
                                     <div class="col-sm-6 col-xs-6">
-                                        <label for="exampleInputEmail1"><?php echo $this->lang->line('amount') . ' (' . $currency_symbol . ')'; ?></label><small class="req"> *</small>
-                                        <input id="amount" name="amount" type="text" class="form-control" value="<?php echo set_value('amount'); ?>" />
-                                        <span class="text-danger"><?php echo form_error('amount'); ?></span>
+                                        <div class="form-group">
+                                            <label for="amount"><?php echo $this->lang->line('amount') . ' (' . $currency_symbol . ')'; ?></label><small class="req"> *</small>
+                                            <input id="amount" name="amount" type="text" class="form-control" value="<?php echo set_value('amount'); ?>" />
+                                            <span class="text-danger"><?php echo form_error('amount'); ?></span>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="form-group row">
+                                <div class="row">
                                     <div class="col-sm-6 col-md-12 col-lg-6">
-                                        <label for="exampleInputEmail1"><?php echo $this->lang->line('number_of_use_count'); ?></label><small class="req"> *</small>
-                                        <input id="discount_limit" name="discount_limit" type="number" min="0" step="1" class="form-control" value="<?php echo set_value('discount_limit'); ?>" />
-                                        <span class="text-danger"><?php echo form_error('discount_limit'); ?></span>
+                                        <div class="form-group">
+                                            <label for="discount_limit"><?php echo $this->lang->line('number_of_use_count'); ?></label><small class="req"> *</small>
+                                            <input id="discount_limit" name="discount_limit" type="number" min="0" step="1" class="form-control" value="<?php echo set_value('discount_limit'); ?>" />
+                                            <span class="text-danger"><?php echo form_error('discount_limit'); ?></span>
+                                        </div>
                                     </div>
                                     <div class="col-sm-6 col-md-12 col-lg-6 pt-sm-1 pt-md-1">
-                                        <label for="exampleInputEmail1"><?php echo $this->lang->line('expiry_date'); ?></label>
-                                        <input id="expire_date" name="expire_date" type="text" class="form-control date" value="<?php echo set_value('expire_date'); ?>" />
-                                        <span class="text-danger"><?php echo form_error('expire_date'); ?></span>
+                                        <div class="form-group">
+                                            <label for="expire_date"><?php echo $this->lang->line('expiry_date'); ?></label>
+                                            <input id="expire_date" name="expire_date" type="text" class="form-control date" value="<?php echo set_value('expire_date'); ?>" />
+                                            <span class="text-danger"><?php echo form_error('expire_date'); ?></span>
+                                        </div>
                                     </div>
                                 </div>
 

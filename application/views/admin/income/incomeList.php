@@ -126,7 +126,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         </div><!-- /.box-tools -->
                     </div><!-- /.box-header -->
                     <div class="box-body">
-                        <div class="table-responsive mailbox-messages">
+                        <div class="mailbox-messages">
                             <table class="table table-striped table-bordered table-hover income-list" data-export-title="<?php echo $this->lang->line('income_list'); ?>">
                                 <thead>
                                     <tr>
@@ -169,6 +169,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     }
                 ]
             );
+            $('.income-list').wrap('<div class="table-responsive" style="border: 0; margin-bottom: 0;"></div>');
         });
     }(jQuery))
 </script>

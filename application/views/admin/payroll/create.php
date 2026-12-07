@@ -1,7 +1,163 @@
 <?php
 $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 ?>
-<div class="content-wrapper" style="min-height: 393px;">
+<div class="content-wrapper payroll-create-page" style="min-height: 393px;">
+    <style>
+        .payroll-create-page .sfborder {
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 10px !important;
+            background: #ffffff !important;
+            padding: 12px !important;
+            overflow: hidden !important;
+        }
+        .payroll-create-page .sfborder table {
+            border-collapse: collapse !important;
+            empty-cells: show !important;
+        }
+        .payroll-create-page .sfborder table th,
+        .payroll-create-page .sfborder table td {
+            border-bottom: 1px solid #e2e8f0 !important;
+            border-top: none !important;
+            text-align: center;
+        }
+        .payroll-create-page .sfborder table tr:last-child th,
+        .payroll-create-page .sfborder table tr:last-child td {
+            border-bottom: none !important;
+        }
+        .payroll-create-page .padd-en-rtl33 {
+            flex: 1 !important;
+            padding: 0 0 0 8px !important;
+            overflow-x: auto !important;
+        }
+        .payroll-create-page .sfborder.relative.overvisible {
+            display: flex !important;
+            align-items: stretch !important;
+        }
+        .payroll-create-page .letest {
+            position: static !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            background: #ffffff !important;
+            width: 32px !important;
+            min-width: 32px !important;
+            border-right: 1px solid #e2e8f0 !important;
+            padding: 8px 0 !important;
+        }
+        .payroll-create-page .rotatetest {
+            position: static !important;
+            writing-mode: vertical-rl !important;
+            transform: rotate(180deg) !important;
+            white-space: nowrap !important;
+            font-weight: 600 !important;
+            letter-spacing: 1px !important;
+            background: #ffffff !important;
+        }
+        .payroll-create-page .content .padd-en-rtl33 table.table:not(#exam_table) thead th,
+        .payroll-create-page .content .padd-en-rtl33 table.table:not(#exam_table) thead th:nth-child(2),
+        .payroll-create-page .content .padd-en-rtl33 table.table:not(#exam_table) tbody td,
+        .payroll-create-page .content .padd-en-rtl33 table.table:not(#exam_table) tbody td:nth-child(2) {
+            padding: 8px 10px !important;
+            text-align: center !important;
+            min-width: auto !important;
+        }
+        .payroll-create-page .content .padd-en-rtl33 table.table thead th:first-child,
+        .payroll-create-page .content .padd-en-rtl33 table.table tbody td:first-child {
+            text-align: left !important;
+        }
+        .payroll-create-page .row {
+            align-items: flex-start !important;
+        }
+        .payroll-create-page .row.display-flex {
+            display: flex !important;
+            gap: 15px !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .payroll-create-page .row.display-flex > .col-md-4 {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 10px !important;
+            padding: 15px !important;
+            flex: 1 !important;
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+        }
+        .payroll-create-page .row.display-flex .sameheight {
+            border: none !important;
+            margin-top: 12px !important;
+            height: auto !important;
+            width: 100% !important;
+            flex-basis: 100% !important;
+        }
+        .payroll-create-page .feebox,
+        .payroll-create-page .bozero {
+            border-radius: 10px !important;
+            overflow: hidden !important;
+        }
+        .payroll-create-page .box-header {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding: 14px 18px !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            margin-bottom: 10px !important;
+        }
+        .payroll-create-page .box-header .row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+        .payroll-create-page .row.display-flex {
+            display: flex !important;
+            gap: 15px !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .payroll-create-page .row.display-flex > .col-md-4 {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 10px !important;
+            padding: 15px !important;
+            flex: 1 !important;
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+        }
+        .payroll-create-page .row.display-flex .sameheight {
+            border: none !important;
+            margin-top: 12px !important;
+            height: auto !important;
+            width: 100% !important;
+            flex-basis: 100% !important;
+        }
+        .payroll-create-page .feebox,
+        .payroll-create-page .bozero {
+            border-radius: 10px !important;
+        }
+        .payroll-create-page .plusign,
+        .payroll-create-page .btn-primary.btn-xs {
+            border-radius: 6px !important;
+            padding: 5px 12px !important;
+            font-weight: 600 !important;
+        }
+        .payroll-create-page .form-horizontal .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .payroll-create-page .form-horizontal .control-label {
+            text-align: left !important;
+            padding-top: 0 !important;
+            font-weight: 500;
+            color: #334155;
+        }
+    </style>
     <section class="content-header">
         <h1><i class="fa fa-sitemap"></i> <?php //echo $this->lang->line('human_resource'); ?></h1>
     </section>

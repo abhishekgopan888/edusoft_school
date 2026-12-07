@@ -237,14 +237,24 @@ if ($this->config->item('SSLK') == "") {
                                     <?php if ($this->rbac->hasPrivilege('quick_session_change', 'can_view')) { ?>
                                         <li class="header-session-item" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('current_session') . ': ' . $this->setting_model->getCurrentSessionName(); ?>">
                                             <a href="#" data-toggle="modal" data-target="#sessionModal">
-                                                <i class="fa fa-calendar-check-o"></i>
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <rect x="3" y="4" width="18" height="17" rx="4" fill="#EDE9FE" stroke="#603CD8" stroke-width="1.8"/>
+                                                    <path d="M3 9.5H21" stroke="#603CD8" stroke-width="1.8"/>
+                                                    <path d="M8 2.5V5.5M16 2.5V5.5" stroke="#603CD8" stroke-width="1.8" stroke-linecap="round"/>
+                                                    <path d="M9 14.5L11.2 16.7L15.5 12.5" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
                                             </a>
                                         </li>
                                     <?php } ?>
 
                                     <li class="dropdown mega-dropdown header-quicklinks-item" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('quick_links'); ?>">
                                         <a class="dropdown-toggle drop5" data-toggle="dropdown" href="#" aria-expanded="false">
-                                            <i class="fa fa-th-large"></i>
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <rect x="3" y="3" width="8" height="8" rx="2.5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+                                                <rect x="13" y="3" width="8" height="8" rx="2.5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+                                                <rect x="3" y="13" width="8" height="8" rx="2.5" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.8"/>
+                                                <rect x="13" y="13" width="8" height="8" rx="2.5" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+                                            </svg>
                                         </a>
                                         <div class="dropdown-menu verticalmenu side-navbar-vertical header-quicklinks-menu">
                                             <div class="side-navbar-width mCustomScrollbar-1">
@@ -320,7 +330,17 @@ if ($this->config->item('SSLK') == "") {
 									if ($this->rbac->hasPrivilege('multi_branch_switch_branch', 'can_view')) {								
                                         if (($this->module_lib->hasModule('multi_branch') && $this->module_lib->hasActive('multi_branch')) || $this->db->multi_branch) { ?>
                                     
-                                            <li class="cal15" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('switch_branch'); ?>"><a href="#" data-toggle="modal" data-target="#multiBranchSwitchModal"><i class="fa fa-exchange" aria-hidden="true"></i></a></li>
+                                            <li class="cal15" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('switch_branch'); ?>">
+                                                <a href="#" data-toggle="modal" data-target="#multiBranchSwitchModal">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <circle cx="6" cy="6" r="3" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8"/>
+                                                        <circle cx="18" cy="18" r="3" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8"/>
+                                                        <circle cx="18" cy="6" r="3" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.8"/>
+                                                        <path d="M6 9V15C6 16.6569 7.34315 18 9 18H15" stroke="#0891B2" stroke-width="1.8" stroke-linecap="round"/>
+                                                        <path d="M9 6H15" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round"/>
+                                                    </svg>
+                                                </a>
+                                            </li>
                                     
                                     <?php } 
                                     }?>
@@ -330,8 +350,17 @@ if ($this->config->item('SSLK') == "") {
 if ($this->module_lib->hasActive('calendar_to_do_list')) {
     if ($this->rbac->hasPrivilege('calendar_to_do_list', 'can_view')) {
         ?>
-                                            <li class="cal15 d-sm-none"><a data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('calendar') ?>" href="<?php echo base_url() ?>admin/calendar/events" ><i class="fa fa-calendar"></i></a>
-
+                                            <li class="cal15 d-sm-none" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('calendar') ?>">
+                                                <a href="<?php echo base_url() ?>admin/calendar/events">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <rect x="3" y="4" width="18" height="17" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+                                                        <path d="M3 9.5H21" stroke="#059669" stroke-width="1.8"/>
+                                                        <path d="M8 2.5V5.5M16 2.5V5.5" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+                                                        <circle cx="8.5" cy="14" r="1.2" fill="#059669"/>
+                                                        <circle cx="12" cy="14" r="1.2" fill="#059669"/>
+                                                        <circle cx="15.5" cy="14" r="1.2" fill="#059669"/>
+                                                    </svg>
+                                                </a>
                                             </li>
                                             <?php
 }
@@ -342,8 +371,11 @@ if ($this->module_lib->hasActive('calendar_to_do_list')) {
     if ($this->rbac->hasPrivilege('calendar_to_do_list', 'can_view')) {
         ?>
                                             <li class="dropdown" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('task') ?>">
-                                                <a href="#"  class="dropdown-toggle todoicon" data-toggle="dropdown">
-                                                    <i class="fa fa-check-square-o"></i>
+                                                <a href="#" class="dropdown-toggle todoicon" data-toggle="dropdown">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <rect x="3" y="3" width="18" height="18" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+                                                        <path d="M8 12.2L10.8 15L16.5 9.2" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                    </svg>
                                                     <?php
 $userdata = $this->customlib->getUserData();
         $count    = $this->customlib->countincompleteTask($userdata["id"],$userdata["role_id"]);
@@ -360,25 +392,54 @@ $userdata = $this->customlib->getUserData();
                                                         <ul class="todolist">
                                                             <?php
 $tasklist = $this->customlib->getincompleteTask($userdata["id"],$userdata["role_id"]);
+        if (empty($tasklist)) {
+            ?>
+                                                                <li class="todolist-empty" style="text-align:center; padding: 20px 16px; color: #7c7596; font-size: 12.5px;">
+                                                                    <i class="fa fa-check-circle-o" style="display:block; font-size: 24px; color: #a78bfa; margin-bottom: 6px;"></i>
+                                                                    All caught up! No pending tasks.
+                                                                </li>
+                                                            <?php
+        } else {
         foreach ($tasklist as $key => $value) {
             ?>
                                                                 <li><div class="checkbox">
                                                                         <label><input type="checkbox" id="newcheck<?php echo $value["id"] ?>" onclick="markc('<?php echo $value["id"] ?>')" name="eventcheck"  value="<?php echo $value["id"]; ?>"><?php echo $value["event_title"] ?></label>
                                                                     </div></li>
-                                                            <?php }?>
+                                                            <?php } } ?>
                                                         </ul>
                                                     </li>
                                                 </ul>
                                             </li>
                                         <li class="dropdown d-lg-none d-sm-block ellipsis-px-3">
-                                        <a class="dropdown-toggle" data-toggle="dropdown" href="#"><i class="fa fa-ellipsis-v"></i>
+                                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="12" cy="5.5" r="2" fill="#EDE9FE" stroke="#603CD8" stroke-width="1.6"/>
+                                                <circle cx="12" cy="12" r="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+                                                <circle cx="12" cy="18.5" r="2" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.6"/>
+                                            </svg>
                                         </a>
                                         <ul class="dropdown-menu min-w-full sm-drop-down">
-                                          <li><a href="<?php echo base_url() ?>admin/calendar/events"><i class="fa fa-calendar"></i></a></li>
+                                          <li>
+                                              <a href="<?php echo base_url() ?>admin/calendar/events">
+                                                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                      <rect x="3" y="4" width="18" height="17" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+                                                      <path d="M3 9.5H21" stroke="#059669" stroke-width="1.8"/>
+                                                      <path d="M8 2.5V5.5M16 2.5V5.5" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+                                                  </svg>
+                                                  <span><?php echo $this->lang->line('calendar'); ?></span>
+                                              </a>
+                                          </li>
                                           <?php 
                                           if ($this->module_lib->hasActive('chat')) {
                                             if ($this->rbac->hasPrivilege('chat', 'can_view')) { ?>
-                                          <li><a href="<?php echo base_url() ?>admin/chat"><i class="fa fa-comment-o"></i></a></li>
+                                          <li>
+                                              <a href="<?php echo base_url() ?>admin/chat">
+                                                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                      <path d="M4 6.5C4 4.84315 5.34315 3.5 7 3.5H17C18.6569 3.5 20 4.84315 20 6.5V14.5C20 16.1569 18.6569 17.5 17 17.5H9L4.8 20.5C4.4 20.8 4 20.5 4 20V6.5Z" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.8" stroke-linejoin="round"/>
+                                                  </svg>
+                                                  <span><?php echo $this->lang->line('chat'); ?></span>
+                                              </a>
+                                          </li>
                                       <?php } } ?>
                                          
 
@@ -429,12 +490,19 @@ $tasklist = $this->customlib->getincompleteTask($userdata["id"],$userdata["role_
 if ($this->module_lib->hasActive('chat')) {
     if ($this->rbac->hasPrivilege('chat', 'can_view')) {
         ?>
-    <li class="cal15 d-sm-none">
+    <li class="cal15 d-sm-none" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('chat') ?>">
 
-        <a data-placement="bottom" data-toggle="tooltip" title="" href="<?php echo base_url() ?>admin/chat" data-original-title="<?php echo $this->lang->line('chat') ?>" class="todoicon"><i class="fa fa-comment-o"> <span class="total_chat_msg text-white badge bg-red topbadges"><?php
+        <a href="<?php echo base_url() ?>admin/chat" class="todoicon header-chat-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6.5C4 4.84315 5.34315 3.5 7 3.5H17C18.6569 3.5 20 4.84315 20 6.5V14.5C20 16.1569 18.6569 17.5 17 17.5H9L4.8 20.5C4.4 20.8 4 20.5 4 20V6.5Z" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="9" cy="10.5" r="1.2" fill="#DB2777"/>
+                <circle cx="12" cy="10.5" r="1.2" fill="#DB2777"/>
+                <circle cx="15" cy="10.5" r="1.2" fill="#DB2777"/>
+            </svg>
+            <span class="total_chat_msg text-white badge bg-red topbadges"><?php
         $msg_count=$this->customlib->get_chat_msg_count();
         echo  count($msg_count);
-    ?></span></i></a>
+    ?></span></a>
 
    
     </li>
