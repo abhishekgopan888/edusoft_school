@@ -1020,3 +1020,58 @@ if (isset($_POST['date_from']) && $_POST['date_from'] != '' && isset($_POST['dat
     }
 //===============update chat notification================//
 </script>
+
+<style>
+    .global-back-bar {
+        padding: 12px 15px 0 15px;
+    }
+    .btn-global-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 15px;
+        border-radius: 10px;
+        border: 1px solid #e2d9f3;
+        background: #ffffff;
+        color: #7c3aed;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(109, 40, 217, 0.08);
+        transition: all 0.2s ease;
+    }
+    .btn-global-back:hover {
+        background: linear-gradient(135deg, #9c27b0, #6d28d9);
+        border-color: transparent;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
+        transform: translateY(-1px);
+    }
+    .btn-global-back:focus {
+        outline: none;
+    }
+</style>
+<script>
+    (function () {
+        var path = window.location.pathname.replace(/\/+$/, '');
+        var isDashboard = /\/admin\/admin\/dashboard$/i.test(path) || /\/admin\/dashboard$/i.test(path);
+        if (isDashboard) {
+            return;
+        }
+        var wrapper = document.querySelector('.content-wrapper');
+        if (!wrapper || wrapper.querySelector('.btn-global-back')) {
+            return;
+        }
+        var bar = document.createElement('div');
+        bar.className = 'global-back-bar';
+        bar.innerHTML = '<button type="button" class="btn-global-back" title="<?php echo $this->lang->line('back') ? htmlspecialchars($this->lang->line('back')) : 'Back'; ?>"><i class="fa fa-arrow-left"></i> <span><?php echo $this->lang->line('back') ? htmlspecialchars($this->lang->line('back')) : 'Back'; ?></span></button>';
+        bar.querySelector('.btn-global-back').addEventListener('click', function () {
+            if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.host) !== -1 && document.referrer !== window.location.href) {
+                window.history.back();
+            } else {
+                window.location.href = '<?php echo base_url('admin/admin/dashboard'); ?>';
+            }
+        });
+        wrapper.insertBefore(bar, wrapper.firstChild);
+    })();
+</script>

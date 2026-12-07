@@ -321,10 +321,16 @@ class Bus extends Base
 
         $response_data = [
             'recorded_count'           => $recorded_count,
-            'bus_id'                   => $last_bus_id,
+            'bus_id'                   => (string)$last_bus_id,
+            'route_id'                 => !empty($trip_info['route_id']) ? (string)$trip_info['route_id'] : '',
             'trip_id'                  => (string)$trip_info['trip_id'],
             'route_name'               => (string)$trip_info['route_name'],
             'trip_type'                => (string)$trip_info['trip_type'],
+            'latitude'                 => $last_item_info ? (float)$last_item_info['latitude'] : null,
+            'longitude'                => $last_item_info ? (float)$last_item_info['longitude'] : null,
+            'speed'                    => $last_item_info ? (float)$last_item_info['speed'] : 0.0,
+            'heading'                  => $last_item_info ? (float)$last_item_info['heading'] : 0,
+            'recorded_at'              => ($last_item_info && !empty($last_item_info['timestamp'])) ? $last_item_info['timestamp'] : gmdate('Y-m-d\TH:i:s\Z'),
             'is_moving'                => (bool)$is_moving,
             'latest_location'          => $last_item_info,
             'routing_progress'         => $trip_info['routing_progress'],
