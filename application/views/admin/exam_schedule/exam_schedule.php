@@ -53,6 +53,47 @@ if (set_value('exam_group_id') == $ex_group_value->id) {
                         </div>
                         <div class="table-responsive mailbox-messages">
                             <div class="download_label"><?php echo $this->lang->line('exam_schedule'); ?></div>
+                            <style>
+                                #subjects_table {
+                                    table-layout: fixed !important;
+                                    width: 100% !important;
+                                }
+                                #subjects_table colgroup col:nth-child(1),
+                                #subjects_table th:nth-child(1),
+                                #subjects_table td:nth-child(1) {
+                                    width: auto !important;
+                                }
+                                #subjects_table colgroup col:nth-child(2),
+                                #subjects_table th:nth-child(2),
+                                #subjects_table td:nth-child(2) {
+                                    width: 130px !important;
+                                }
+                                #subjects_table colgroup col:nth-child(3),
+                                #subjects_table th:nth-child(3),
+                                #subjects_table td:nth-child(3) {
+                                    width: 120px !important;
+                                }
+                                #subjects_table colgroup col:nth-child(4),
+                                #subjects_table th:nth-child(4),
+                                #subjects_table td:nth-child(4) {
+                                    width: 100px !important;
+                                }
+                                #subjects_table colgroup col:nth-child(5),
+                                #subjects_table th:nth-child(5),
+                                #subjects_table td:nth-child(5) {
+                                    width: 100px !important;
+                                }
+                                #subjects_table colgroup col:nth-child(6),
+                                #subjects_table th:nth-child(6),
+                                #subjects_table td:nth-child(6) {
+                                    width: 130px !important;
+                                }
+                                #subjects_table colgroup col:nth-child(7),
+                                #subjects_table th:nth-child(7),
+                                #subjects_table td:nth-child(7) {
+                                    width: 130px !important;
+                                }
+                            </style>
                             <table class="table table-hover table-striped table-bordered example" id="subjects_table"  data-export-title="<?php echo $this->lang->line('exam_schedule');?>">
                                 <thead>
                                     <tr>

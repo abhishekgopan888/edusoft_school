@@ -13,6 +13,8 @@ class Source extends Admin_Controller
         $this->load->library('form_validation');
 
         $this->load->model("source_model");
+        $this->session->set_userdata('top_menu', 'front_office');
+        $this->session->set_userdata('sub_menu', 'admin/visitorspurpose');
     }
 
     public function index()

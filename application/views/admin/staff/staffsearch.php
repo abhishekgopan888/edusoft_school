@@ -100,11 +100,19 @@ if (isset($resultlist)) {
                         <div class="tab-content">
                             <div class="download_label"><?php echo $title; ?></div>
                             <div class="tab-pane table-responsive no-padding" id="tab_2">
+                                <style>
+                                    #tab_2 table colgroup col:nth-child(2),
+                                    #tab_2 table th:nth-child(2),
+                                    #tab_2 table td:nth-child(2) {
+                                        width: 160px !important;
+                                        max-width: 160px !important;
+                                    }
+                                </style>
                                 <table class="table table-striped table-bordered table-hover example"  data-export-title="<?php echo $this->lang->line('staff_list'); ?>" cellspacing="0" width="100%">
                                     <thead>
                                         <tr>
                                             <th class="dt-body-left dt-head-left"><?php echo $this->lang->line('staff_id'); ?></th>
-                                            <th><?php echo $this->lang->line('name'); ?></th>
+                                            <th style="width: 15% !important; max-width: 180px !important;"><?php echo $this->lang->line('name'); ?></th>
                                             <th><?php echo $this->lang->line('role'); ?></th>
                                             <th><?php echo $this->lang->line('department'); ?></th>
                                             <th><?php echo $this->lang->line('designation'); ?></th>

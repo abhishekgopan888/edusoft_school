@@ -211,7 +211,6 @@
                                                     <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
                                                         <?php echo $this->lang->line('days') . "-" . $this->lang->line('fine_amount'); ?>
                                                     </div>
-                                                    <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 white-space-nowrap">&nbsp;</div>
                                                 </div>
                                             </th>
                                             <th class="noExport"><?php echo $this->lang->line('action'); ?></th>
@@ -265,15 +264,6 @@
                                                                         }
                                                                         ?>
                                                                     </div>
-                                                                    <!-- show data on table new code section -->
-                                                                    <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 white-space-nowrap ">
-                                                                        <?php if ($this->rbac->hasPrivilege('fees_master', 'can_edit')) {   ?>
-                                                                            <a href="<?php echo base_url(); ?>admin/feemaster/edit/<?php echo $feetype_value->id ?>" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>&nbsp;
-                                                                        <?php }
-                                                                        if ($this->rbac->hasPrivilege('fees_master', 'can_delete')) {  ?>
-                                                                            <a href="<?php echo base_url(); ?>admin/feemaster/delete/<?php echo $feetype_value->id ?>" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');"><i class="fa fa-remove"></i></a>
-                                                                        <?php } ?>
-                                                                    </div>
                                                                 </div>
                                                             </li>
                                                         <?php
@@ -282,17 +272,28 @@
                                                     </ul>
                                                 </td>
                                                 <td class="mailbox-date pull-right">
-                                                    <?php if ($this->rbac->hasPrivilege('fees_group_assign', 'can_view')) { ?>
-                                                        <a data-placement="top" href="<?php echo base_url(); ?>admin/feemaster/assign/<?php echo $feegroup->id ?>"
-                                                            class="btn btn-primary btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('assign_view_student'); ?>">
-                                                            <i class="fa fa-tag"></i>
-                                                        </a>
-                                                    <?php } ?>
-                                                    <?php if ($this->rbac->hasPrivilege('fees_master', 'can_delete')) { ?>
-                                                        <a data-placement="top" href="<?php echo base_url(); ?>admin/feemaster/deletegrp/<?php echo $feegroup->id ?>" class="btn btn-primary btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
-                                                            <i class="fa fa-remove"></i>
-                                                        </a>
-                                                    <?php } ?>
+                                                    <div class="feemaster-actions-wrap">
+                                                        <div class="feemaster-fee-actions">
+                                                            <?php foreach ($feegroup->feetypes as $feetype_key => $feetype_value) { ?>
+                                                                <div class="feemaster-fee-action-row">
+                                                                    <?php if ($this->rbac->hasPrivilege('fees_master', 'can_edit')) { ?>
+                                                                        <a href="<?php echo base_url(); ?>admin/feemaster/edit/<?php echo $feetype_value->id ?>" class="btn btn-primary btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>
+                                                                    <?php }
+                                                                    if ($this->rbac->hasPrivilege('fees_master', 'can_delete')) { ?>
+                                                                        <a href="<?php echo base_url(); ?>admin/feemaster/delete/<?php echo $feetype_value->id ?>" class="btn btn-primary btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');"><i class="fa fa-remove"></i></a>
+                                                                    <?php } ?>
+                                                                </div>
+                                                            <?php } ?>
+                                                        </div>
+                                                        <div class="feemaster-group-actions">
+                                                            <?php if ($this->rbac->hasPrivilege('fees_group_assign', 'can_view')) { ?>
+                                                                <a data-placement="top" href="<?php echo base_url(); ?>admin/feemaster/assign/<?php echo $feegroup->id ?>"
+                                                                    class="btn btn-primary btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('assign_view_student'); ?>">
+                                                                    <i class="fa fa-tag"></i>
+                                                                </a>
+                                                            <?php } ?>
+                                                        </div>
+                                                    </div>
                                                 </td>
                                             </tr>
                                         <?php

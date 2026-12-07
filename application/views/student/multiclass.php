@@ -62,7 +62,7 @@ if (!empty($students)) {
     ?>
                       
                         <div class="box-header with-border">
-                            <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
+                            <h3 class="box-title"><i class="fa fa-users"></i> <?php echo $this->lang->line('student_list'); ?></h3>
                         </div>
                         <div class="box-body">
                             <div class="row">
@@ -116,8 +116,8 @@ foreach ($classlist as $class) {
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-sm-4 col-lg-4 col-md-4">
-                                                                        <label for="email"><?php echo $this->lang->line('section'); ?></label>
                                                                         <div class="form-group">
+                                                                            <label for="email"><?php echo $this->lang->line('section'); ?></label>
                                                                             <select name="section_id_<?php echo $count; ?>" class="form-control section_id" >
                                                                                 <option value=""><?php echo $this->lang->line('select'); ?></option>
                                                                                 <?php
@@ -127,9 +127,9 @@ echo getSectionByClasses($classes, $student_session_value->class_id, $student_se
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-sm-3 col-lg-3 col-md-4">
-                                                                        <div class="form-group"><label for="email" style="opacity: 0;"><?php echo $this->lang->line('action') ?></label>
+                                                                        <div class="form-group">
                                                                               <?php if ($this->rbac->hasPrivilege('multi_class_student', 'can_delete')) {?>
-                                                                            <button class="btn btn-sm btn-danger rmv_row" type="button"><?php echo $this->lang->line('remove') ?></button>
+                                                                            <button class="btn btn-sm btn-danger rmv_row" type="button" title="<?php echo $this->lang->line('remove') ?>"><i class="fa fa-trash"></i></button>
                                                                         <?php }?>
                                                                         </div>
                                                                     </div>
@@ -336,12 +336,12 @@ function getSectionByClasses($classes, $class_selected, $section_selected)
                 ).append(
                 $('<div>').addClass('col-sm-4 col-lg-4 col-md-4').append($('<div>').addClass('form-group').append($('<label>').html('<?php echo $this->lang->line("section"); ?>')).append(new_section_dropdown))
                 ).append(
-                $('<div>').addClass('col-sm-3 col-lg-3 col-md-4').append($('<div>').addClass('form-group').append($('<label>',{ css: {'opacity': 0}}).html('Action')).append(
+                $('<div>').addClass('col-sm-3 col-lg-3 col-md-4').append($('<div>').addClass('form-group').append(
 
                     <?php
 if ($this->rbac->hasPrivilege('multi_class_student', 'can_delete')) {?>
 
-                    $('<button>').html('<?php echo $this->lang->line("remove"); ?>').addClass('btn btn-sm btn-danger rmv_row')
+                    $('<button>', { type: 'button', title: '<?php echo $this->lang->line("remove"); ?>' }).html('<i class="fa fa-trash"></i>').addClass('btn btn-sm btn-danger rmv_row')
                     <?php }
 ?>
                     )));

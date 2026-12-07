@@ -16033,7 +16033,7 @@ button.search.btn {
 .attachment-left-space {
     padding-left: 2.5rem;
     padding-bottom: 0.5rem;
-    color: var(--bs-success-color);
+    color: #000000e6;
 }
 
 .text-blue-light {
@@ -21478,21 +21478,27 @@ div.dt-container .dt-scroll-body::-webkit-scrollbar-thumb:hover {
    ========================================================================== */
 
 /* 1. First Column (# / Index / ID): Strictly Centered */
-.content table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:first-child,
-.content table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) tbody td:first-child,
-.box.box-info table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:nth-child(1),
-.box.box-info table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) tbody td:nth-child(1) {
+.content table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table):not(#calendar table) thead th:first-child,
+.content table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table):not(#calendar table) tbody td:first-child,
+.box.box-info table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table):not(#calendar table) thead th:nth-child(1),
+.box.box-info table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table):not(#calendar table) tbody td:nth-child(1) {
     text-align: center !important;
     width: 42px !important;
     min-width: 40px !important;
-    color: #64748b !important;
     font-weight: 700 !important;
     font-size: 12.5px !important;
 }
 
-.content table:not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:first-child,
-.box.box-info table:not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table) thead th:nth-child(1) {
-    color: #ffffff !important;
+.content table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table):not(#calendar table) tbody td:first-child,
+.box.box-info table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table):not(#calendar table) tbody td:nth-child(1) {
+    color: #64748b !important;
+}
+
+.content table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table):not(#calendar table) thead th:first-child,
+.box.box-info table:not(.table3):not(.nav-tabs-custom table):not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table):not(#calendar table) thead th:nth-child(1),
+.content table:not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table):not(#calendar table) thead th:first-child,
+.box.box-info table:not(.example):not(.example1):not([data-export-title*="fees" i]):not(:has(input[name*="isactive_"])):not(.income-list):not([data-export-title*="income" i]):not(.expense-list):not([data-export-title*="expense" i]):not(#exam_table):not(#calendar table) thead th:nth-child(1) {
+    color: white !important;
 }
 
 /* 2. Primary Title / Vehicle (Column 2): Left-Aligned & Natural Single Line */
@@ -26619,7 +26625,7 @@ table#sampledata tbody tr:hover td,
 .row:has(> .col-md-4:has(form#form1))>.col-md-4 .box-title i,
 .box:has(input[name="reason_id"]) .box-title i,
 .box:has(form[action*="disable_reason"]) .box-title i,
-.box:has(table[data-export-title*="disable" i]) .box-title i {
+.col-md-8:has(table[data-export-title*="disable" i]) .box-title i {
     display: none !important;
     width: 0 !important;
     height: 0 !important;
@@ -26950,9 +26956,8 @@ table#sampledata tbody tr:hover td,
 
 /* Suppress FontAwesome glyph on duplicate i in Disable Reason */
 .box:has(input[name="reason_id"]) .box-title i::before,
-.box:has(table[data-export-title*="disable" i]) .box-title i::before,
+.col-md-8:has(table[data-export-title*="disable" i]) .box-title i::before,
 .row:has(input[name="reason_id"]) .box-title i::before,
-.row:has(table[data-export-title*="disable" i]) .box-title i::before,
 .row:has(form[action*="disable_reason"]) .box-title i::before {
     content: '' !important;
     display: none !important;
@@ -27984,7 +27989,6 @@ table.example1 .liststyle1 li:last-child,
 table.example1 .liststyle1 li .row,
 .row:has(form[action*="feemaster"]) .liststyle1 li .row,
 .row:has(#fee_groups_id) .liststyle1 li .row {
-    display: flex !important;
     align-items: center !important;
     margin: 0 !important;
 }
@@ -29470,8 +29474,8 @@ table[data-export-title*="income" i] tbody td:nth-child(1),
 table.income-list tbody td:first-child a.detail_popover,
 table[data-export-title*="income" i] tbody td:first-child a.detail_popover,
 .row:has(form[action*="admin/income"]) table tbody td:first-child a.detail_popover {
-    color: rgb(96, 60, 216) !important;
-    font-weight: 600 !important;
+    color: rgb(0 0 0) !important;
+    font-weight: 500 !important;
     text-decoration: none !important;
 }
 
@@ -30516,8 +30520,8 @@ table[data-export-title*="expense" i] tbody td:nth-child(1),
 table.expense-list tbody td:first-child a.detail_popover,
 table[data-export-title*="expense" i] tbody td:first-child a.detail_popover,
 .row:has(form[action*="admin/expense"]) table tbody td:first-child a.detail_popover {
-    color: rgb(96, 60, 216) !important;
-    font-weight: 600 !important;
+    color: rgb(0 0 0) !important;
+    font-weight: 500 !important;
     text-decoration: none !important;
 }
 
@@ -33488,8 +33492,8 @@ button.dt-button:hover span,
 /* Switch-inline Label text (Left Side) */
 .form-group.switch-inline>label:first-child {
     font-size: 13.5px !important;
-    font-weight: 600 !important;
-    color: #334155 !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
     margin: 0 !important;
     padding: 0 !important;
     float: none !important;
@@ -33591,8 +33595,8 @@ button.dt-button:hover span,
 .box:has(#editform) .form-group:not(.switch-inline) label,
 .box:has(input#is_name) .form-group:not(.switch-inline) label {
     font-size: 13px !important;
-    font-weight: 600 !important;
-    color: #334155 !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
     margin-bottom: 6px !important;
     display: inline-block !important;
 }
@@ -33823,8 +33827,8 @@ button.dt-button:hover span,
 
 /* Certificate Name Link */
 #hroom table.example tbody td.mailbox-name a.view_data {
-    color: #603cd8 !important;
-    font-weight: 600 !important;
+    color: #000000 !important;
+    font-weight: 500 !important;
     text-decoration: none !important;
     transition: color 0.15s ease !important;
 }
@@ -34159,7 +34163,7 @@ table.example tbody tr,
 .content table tbody tr,
 .content-wrapper table tbody tr,
 .modal table tbody tr {
-    background-color: #ffffff !important;
+    background-color: #f5f3ff !important;
     transition: background-color 0.15s ease !important;
 }
 
@@ -35271,8 +35275,8 @@ table:has(tbody td > table) tbody>tr>td:first-child {
 .row:has(form[action*="admin/grade"]) table.table tbody>tr>td:first-child a,
 .content:has(form[action*="admin/grade"]) table.table tbody>tr>td:first-child a,
 table:has(thead th > table) tbody>tr>td:first-child a {
-    color: #0f172a !important;
-    font-weight: 600 !important;
+    color: #000000 !important;
+    font-weight: 500 !important;
     text-decoration: none !important;
     transition: color 0.15s ease !important;
 }
@@ -38382,7 +38386,7 @@ form.stdtransfer .box-footer {
 /* Table Header Row */
 .promote_form table.table-striped tbody>tr:first-child>th,
 .promote_form table.table-striped thead>tr>th {
-    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%) !important;
+    background: transparent !important;
     color: #ffffff !important;
     font-size: 12px !important;
     font-weight: 700 !important;
@@ -38745,16 +38749,16 @@ body.dark #pramoteStudentModal .modal-footer {
 #subject_list,
 .row:has(form[action*="subjectgroup"]) .box,
 .row:has(#headerTable) .box {
-    border-radius: 16px !important;
+    /* border-radius: 16px !important;
     border: 1px solid #e2e8f0 !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important; */
     overflow: hidden !important;
     background: #ffffff !important;
     margin-bottom: 24px !important;
     position: relative !important;
 }
 
-#subject_list::before,
+/* #subject_list::before,
 .row:has(form[action*="subjectgroup"]) .box::before,
 .row:has(#headerTable) .box::before {
     content: '' !important;
@@ -38765,7 +38769,7 @@ body.dark #pramoteStudentModal .modal-footer {
     height: 3px !important;
     background: linear-gradient(90deg, #7c3aed, #a855f7) !important;
     z-index: 10 !important;
-}
+} */
 
 /* Box Headers */
 #subject_list .box-header,
@@ -40034,7 +40038,7 @@ body:not(.dark) .main-header .navbar .headertopmenu>li:not(.user-menu):not(.head
     min-width: 36px !important;
     min-height: 36px !important;
     border-radius: 50% !important;
-    background: #f6f3fd !important;
+    background: white !important;
     border: 1px solid rgba(96, 60, 216, 0.14) !important;
     color: #4b4563 !important;
     box-shadow: none !important;
@@ -40816,7 +40820,7 @@ body:not(.dark) .content-wrapper .form-control,
 body:not(.dark) .modal-content .form-control {
     background-color: #ffffff !important;
     border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
-    border-radius: 22px !important;
+    border-radius: 9px !important;
     padding: 9px 16px !important;
     min-height: 48px;
     font-size: 13.5px !important;
@@ -40836,7 +40840,7 @@ body:not(.dark) .content-wrapper textarea.form-control,
 body:not(.dark) .modal-content textarea.form-control {
     height: auto !important;
     min-height: 92px;
-    border-radius: 16px !important;
+    border-radius: 9px !important;
     padding: 14px 16px 10px !important;
     line-height: 1.5 !important;
 }
@@ -40888,7 +40892,7 @@ body:not(.dark) .modal-content .input-group-addon {
     border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
     color: #603cd8 !important;
     font-weight: 600;
-    border-radius: 22px;
+    border-radius: 9px;
     padding: 6px 14px !important;
 }
 
@@ -40912,7 +40916,7 @@ body:not(.dark) .modal-content .select2-container--default .select2-selection--s
     height: 42px !important;
     background-color: #ffffff !important;
     border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
-    border-radius: 22px !important;
+    border-radius: 9px !important;
     display: flex !important;
     align-items: center !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
@@ -40963,7 +40967,7 @@ body:not(.dark) .modal-content .modal-footer {
 body:not(.dark) .content-wrapper .box-footer .btn,
 body:not(.dark) .modal-content .modal-footer .btn {
     border-radius: 20px !important;
-    padding: 7px 18px !important;
+    padding: 8px 25px !important;
     font-weight: 600 !important;
 }
 
@@ -41033,8 +41037,8 @@ body:not(.dark) :is(#follow_up, #myModaledit, #myModal, #visitordetails, #editvi
     padding: 0 6px !important;
     margin: 0 !important;
     font-size: 11.5px !important;
-    font-weight: 600 !important;
-    color: #603cd8 !important;
+    font-weight: 500 !important;
+    color: #000000e0 !important;
     line-height: 1.2 !important;
     border-radius: 4px !important;
     pointer-events: none !important;
@@ -41053,7 +41057,7 @@ body:not(.dark) :is(#follow_up, #myModaledit, #myModal, #visitordetails, #editvi
 body:not(.dark) :is(#follow_up, #myModaledit, #myModal, #visitordetails, #editvisitormodal, #calldetails, #complaintdetails, #receviedetails) .form-control {
     background-color: #ffffff !important;
     border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
-    border-radius: 22px !important;
+    border-radius: 9px !important;
     padding: 9px 16px !important;
     min-height: 42px !important;
     height: 42px !important;
@@ -41065,7 +41069,7 @@ body:not(.dark) :is(#follow_up, #myModaledit, #myModal, #visitordetails, #editvi
 body:not(.dark) :is(#follow_up, #myModaledit, #myModal, #visitordetails, #editvisitormodal, #calldetails, #complaintdetails, #receviedetails) textarea.form-control {
     height: auto !important;
     min-height: 92px !important;
-    border-radius: 16px !important;
+    border-radius: 9px !important;
     padding: 14px 16px 10px !important;
 }
 
@@ -41524,7 +41528,7 @@ body:not(.dark) .content-wrapper .bozero {
     /* border: 1px solid rgba(96, 60, 216, 0.13) !important; */
     /* border-radius: 16px !important; */
     /* box-shadow: 0 4px 16px rgba(64, 9, 126, 0.04) !important; */
-    overflow: hidden !important;
+    overflow: visible !important;
     margin-bottom: 10px !important;
 }
 
@@ -41714,7 +41718,7 @@ body:not(.dark) .content-wrapper .nav-tabs-custom {
 }
 
 body:not(.dark) .content-wrapper .nav-tabs-custom>.nav-tabs {
-    background: linear-gradient(180deg, rgb(127 66 213 / 8%) 0%, rgb(125 65 212 / 4%) 100%) !important;
+    background: white !important;
     border-bottom: 1.5px solid rgba(96, 60, 216, 0.12) !important;
     padding: 10px 16px !important;
     display: flex !important;
@@ -41859,6 +41863,20 @@ body:not(.dark) .content-wrapper #activity table.table3>tbody>tr>td:nth-child(2)
     font-weight: 600 !important;
     color: #1e1b4b !important;
     text-align: left !important;
+}
+
+body:not(.dark) .content-wrapper #activity table.table3:has(td[rowspan])>tbody>tr>td:nth-child(2) {
+    border-right: 1px solid rgba(96, 60, 216, 0.1) !important;
+}
+
+body:not(.dark) .content-wrapper #activity table.table3>tbody>tr>td[rowspan] {
+    width: 140px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper #activity table.table3>tbody>tr>td[rowspan] img.profile-user-img {
+    margin: 0 auto !important;
 }
 
 /* Fees Tab Table Alignment & Header Text Color (#fee) */
@@ -42400,4 +42418,3989 @@ body:not(.dark) #subjectmarkModal table#subjects_table tbody td:last-child {
 
 body:not(.dark) #subjectmarkModal table#subjects_table tbody tr:last-child td {
     border-bottom: none !important;
+}
+
+/* Student Attendance Table (.form_attendence): Horizontal Radio Options & Clean Table Inputs */
+body:not(.dark) .form_attendence .table-responsive {
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    overflow-x: auto !important;
+    background: #ffffff !important;
+}
+
+body:not(.dark) .form_attendence table.table thead th.noteinput {
+    text-align: left !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td:has(> .radio-inline) {
+    min-width: 360px !important;
+    white-space: nowrap !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td .radio-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 2px 10px 2px 0 !important;
+    padding-left: 20px !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td .radio-inline:last-child {
+    margin-right: 0 !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td .radio-inline label {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    padding-left: 4px !important;
+    margin-bottom: 0 !important;
+    cursor: pointer !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td input.form-control {
+    height: 36px !important;
+    min-height: 36px !important;
+    border-radius: 10px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
+    background-color: #ffffff !important;
+    color: #241d3b !important;
+    font-size: 13px !important;
+    padding: 6px 10px !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .form_attendence table.table tbody td input.form-control:focus {
+    border-color: #603cd8 !important;
+    box-shadow: 0 0 0 3px rgba(96, 60, 216, 0.12) !important;
+}
+
+/* Bootstrap Datetimepicker & Timepicker Dropdown Widget */
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu {
+    width: 210px !important;
+    min-width: 210px !important;
+    max-width: 230px !important;
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.16) !important;
+    background: #ffffff !important;
+    box-shadow: 0 10px 28px rgba(36, 29, 59, 0.14) !important;
+    z-index: 9999 !important;
+}
+
+body:not(.dark) .content-wrapper .bootstrap-datetimepicker-widget.dropdown-menu table,
+body:not(.dark) .box .bootstrap-datetimepicker-widget.dropdown-menu table,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table,
+body:not(.dark) .content-wrapper .bootstrap-timepicker-widget.dropdown-menu table,
+body:not(.dark) .box .bootstrap-timepicker-widget.dropdown-menu table,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    background: transparent !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table tbody tr,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table tbody tr:hover,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table tbody tr,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table tbody tr:hover {
+    background: transparent !important;
+    height: auto !important;
+}
+
+body:not(.dark) .content-wrapper .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) tbody tr td,
+body:not(.dark) .box .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) tbody tr td,
+body:not(.dark) .form_attendence table.table tbody td .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) tbody tr td,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) td,
+body:not(.dark) .content-wrapper .bootstrap-timepicker-widget.dropdown-menu table:not(#__never) tbody tr td,
+body:not(.dark) .box .bootstrap-timepicker-widget.dropdown-menu table:not(#__never) tbody tr td,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table:not(#__never) td {
+    padding: 3px 2px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    border: none !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    background: transparent !important;
+    color: #241d3b !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) tbody tr td.separator,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table:not(#__never) tbody tr td.separator {
+    min-width: 10px !important;
+    width: 10px !important;
+    padding: 0 !important;
+    color: #64748b !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td a,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table td a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    border-radius: 7px !important;
+    border: none !important;
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    transition: all 0.15s ease !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td a:hover,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table td a:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td a span,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td a i,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table td a i,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table td a span {
+    display: inline-block !important;
+    width: auto !important;
+    height: auto !important;
+    color: inherit !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td span.timepicker-hour,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td span.timepicker-minute {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 30px !important;
+    line-height: 30px !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+    background: #f8fafc !important;
+    border: 1px solid rgba(96, 60, 216, 0.18) !important;
+    border-radius: 8px !important;
+    margin: 0 auto !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu .timepicker-picker table td button[data-action="togglePeriod"] {
+    height: 30px !important;
+    min-width: 42px !important;
+    padding: 0 10px !important;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, #603cd8 0%, #8944e8 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 30px !important;
+    margin: 0 auto !important;
+    box-shadow: 0 2px 6px rgba(96, 60, 216, 0.25) !important;
+}
+
+body:not(.dark) .content-wrapper .bootstrap-timepicker-widget.dropdown-menu table tbody tr td input,
+body:not(.dark) .box .bootstrap-timepicker-widget.dropdown-menu table tbody tr td input,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table td input {
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 38px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 2px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    border-radius: 7px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.2) !important;
+    background: #ffffff !important;
+    color: #241d3b !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+/* Approve Leave (admin/approve_leave): Remove Left Purple Border & Add Section Divider Above Approve Leave List */
+body:not(.dark) .content-wrapper .content>.box.box-primary:has(form[action*="approve_leave"]) {
+    border: 1px solid rgba(96, 60, 216, 0.11) !important;
+    border-left: 1px solid rgba(96, 60, 216, 0.11) !important;
+    border-top: 1px solid rgba(96, 60, 216, 0.11) !important;
+    box-shadow: 0 4px 18px rgba(64, 9, 126, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper .content>.box.box-primary:has(form[action*="approve_leave"])::before {
+    display: none !important;
+    content: none !important;
+}
+
+body:not(.dark) .content-wrapper .content>.box.box-primary:has(form[action*="approve_leave"]) form[action*="approve_leave"] .box-body {
+    padding-bottom: 22px !important;
+}
+
+body:not(.dark) .content-wrapper .content>.box.box-primary:has(form[action*="approve_leave"])>.row>.col-md-12>.box-header.with-border {
+    border-top: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-bottom: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 0 !important;
+    padding: 16px 22px !important;
+}
+
+/* DataTables Column Visibility Dropdown (div.dt-button-collection) Across All Pages */
+body:not(.dark) div.dt-button-collection,
+body:not(.dark) div.dt-buttons div.dt-button-collection,
+body:not(.dark) div.dataTables_wrapper div.dt-button-collection {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    width: auto !important;
+    min-width: 210px !important;
+    max-width: 280px !important;
+    max-height: 320px !important;
+    overflow-y: auto !important;
+    padding: 8px !important;
+    border-radius: 14px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    background: #ffffff !important;
+    box-shadow: 0 12px 32px rgba(36, 29, 59, 0.16) !important;
+    z-index: 9999 !important;
+}
+
+body:not(.dark) div.dt-button-collection a.dt-button,
+body:not(.dark) div.dt-button-collection button.dt-button,
+body:not(.dark) div.dt-button-collection .dt-button,
+body:not(.dark) div.dt-buttons div.dt-button-collection .dt-button,
+body:not(.dark) div.dataTables_wrapper div.dt-button-collection .dt-button {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 34px !important;
+    max-height: none !important;
+    padding: 7px 12px !important;
+    margin: 0 !important;
+    border-radius: 9px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    text-align: left !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    background: #ffffff !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) div.dt-button-collection .dt-button.active,
+body:not(.dark) div.dt-buttons div.dt-button-collection .dt-button.active {
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    font-weight: 600 !important;
+    border-color: rgba(96, 60, 216, 0.16) !important;
+}
+
+body:not(.dark) div.dt-button-collection .dt-button:hover,
+body:not(.dark) div.dt-buttons div.dt-button-collection .dt-button:hover {
+    background: linear-gradient(135deg, #603cd8 0%, #8944e8 100%) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+}
+
+body:not(.dark) div.dt-button-collection .dt-button span {
+    color: inherit !important;
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body:not(.dark) div.dt-button-collection .dt-button::after,
+body:not(.dark) div.dt-button-collection .dt-button.active::after {
+    position: static !important;
+    margin-left: auto !important;
+    padding-left: 8px !important;
+    font-weight: 700 !important;
+    color: inherit !important;
+    transform: none !important;
+}
+
+/* Global Fix: Hide <br> inside floating-label .form-group so labels sit flush on the top border */
+body:not(.dark) .content-wrapper .form-group:has(> .form-control, > select, > .select2, > .input-group)>br,
+body:not(.dark) .modal-content .form-group:has(> .form-control, > select, > .select2, > .input-group)>br {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="admin/subject"]) .radio-inline+.form-group {
+    margin-top: 14px !important;
+}
+
+/* Class Timetable Report (admin/timetable/classreport): Fix MONDAY Header, Column Widths, Cards & Print Button */
+body:not(.dark) .content-wrapper .box button.print_timetable,
+body:not(.dark) .content-wrapper .box button.print_timetable#load {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 10px !important;
+    margin: 12px 22px 8px 0 !important;
+    font-size: 14px !important;
+    box-shadow: 0 3px 10px rgba(96, 60, 216, 0.25) !important;
+}
+
+body:not(.dark) .content-wrapper .box button.print_timetable i {
+    margin: 0 !important;
+    font-size: 14px !important;
+}
+
+body:not(.dark) .content-wrapper .box .table-responsive:has(table.table-stripped .attachment-block) {
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    overflow-x: auto !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper .box .box-body .table-responsive table.table-stripped:not(#__never):has(.attachment-block) thead th,
+body:not(.dark) .content-wrapper .box .box-body .table-responsive table.table-stripped:not(#__never):has(.attachment-block) thead th:first-child {
+    color: #ffffff !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    width: 14.28% !important;
+    min-width: 135px !important;
+    padding: 12px 10px !important;
+}
+
+body:not(.dark) .content-wrapper .box .box-body .table-responsive table.table-stripped:not(#__never):has(.attachment-block) tbody td,
+body:not(.dark) .content-wrapper .box .box-body .table-responsive table.table-stripped:not(#__never):has(.attachment-block) tbody td:first-child {
+    width: 14.28% !important;
+    min-width: 135px !important;
+    vertical-align: top !important;
+    text-align: center !important;
+    padding: 12px 8px !important;
+    color: #334155 !important;
+    font-weight: 400 !important;
+    border-right: 1px solid rgba(96, 60, 216, 0.07) !important;
+    border-bottom: none !important;
+}
+
+body:not(.dark) .content-wrapper .box .box-body .table-responsive table.table-stripped:not(#__never):has(.attachment-block) tbody td:last-child {
+    border-right: none !important;
+}
+
+body:not(.dark) .content-wrapper .box table.table-stripped .attachment-block.block-b-noraml,
+body:not(.dark) .content-wrapper .box table.table-stripped .attachment-block.attachment-block-normal {
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 10px !important;
+    padding: 10px 12px !important;
+    margin-bottom: 8px !important;
+    box-shadow: 0 2px 8px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper .box table.table-stripped .attachment-block.attachment-block-normal {
+    text-align: left !important;
+}
+
+/* Edit Assign Class Teacher (admin/teacher/update_class_teacher): Match Assign Class Teacher Checkbox Cards */
+body:not(.dark) .content-wrapper .row:has(form[action*="update_class_teacher"]) .box-body .form-group:has(.checkbox)>label {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+    pointer-events: auto !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin-bottom: 10px !important;
+    display: inline-block !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="update_class_teacher"]) .box-body .checkbox {
+    margin: 6px 0 !important;
+    padding: 9px 14px !important;
+    border-radius: 9px !important;
+    background: #f8fafc !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="update_class_teacher"]) .box-body .checkbox:hover {
+    background: #f5f3ff !important;
+    border-color: rgba(96, 60, 216, 0.3) !important;
+    transform: translateX(2px) !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="update_class_teacher"]) .box-body .checkbox label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    color: #1e293b !important;
+    cursor: pointer !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="update_class_teacher"]) .box-body .checkbox input[type="checkbox"] {
+    position: static !important;
+    margin: 0 !important;
+    width: 17px !important;
+    height: 17px !important;
+    accent-color: #603cd8 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+}
+
+/* Manage Lesson Plan (admin/syllabus) & Teacher Timetable (#getTimetable): Align Select & Search Button */
+body:not(.dark) .content-wrapper form#getTimetable {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-end !important;
+}
+
+body:not(.dark) .content-wrapper form#getTimetable .form-group {
+    padding-top: 8px !important;
+    margin-bottom: 18px !important;
+}
+
+body:not(.dark) .content-wrapper form#getTimetable .form-group label.dhide {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper form#getTimetable button#load {
+    height: 39px !important;
+    min-height: 39px !important;
+    padding: 0 30px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 22px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+/* Lesson Plan / Teacher Timetable Results (#weekdates_result) */
+body:not(.dark) .content-wrapper #weekdates_result .box-header.text-center {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: #faf9ff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    padding: 10px 16px !important;
+    margin-bottom: 14px !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .box-header .datearrow {
+    width: 34px !important;
+    height: 34px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
+    border-radius: 10px !important;
+    color: #603cd8 !important;
+    font-size: 16px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .box-header .datearrow:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+    border-color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .box-header h3.box-title.bmedium {
+    margin: 0 auto !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .table-responsive {
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    overflow-x: auto !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) thead th,
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) thead th:first-child {
+    color: #ffffff !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    width: 14.28% !important;
+    min-width: 160px !important;
+    padding: 12px 10px !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) thead th:last-child {
+    border-right: none !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) tbody td,
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) tbody td:first-child {
+    width: 14.28% !important;
+    min-width: 160px !important;
+    vertical-align: top !important;
+    padding: 12px 10px !important;
+    color: #334155 !important;
+    font-weight: 400 !important;
+    border-right: 1px solid rgba(96, 60, 216, 0.08) !important;
+    border-bottom: none !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped:not(#__never) tbody td:last-child {
+    border-right: none !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .attachment-block.attachment-block-normal {
+    background: #ffffff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-top: 3px solid #603cd8 !important;
+    border-radius: 12px !important;
+    padding: 12px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 3px 10px rgba(96, 60, 216, 0.06) !important;
+    text-align: left !important;
+    color: #241d3b !important;
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .attachment-block.attachment-block-normal i {
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result .attachment-block.block-b-noraml {
+    background: #fef2f2 !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 10px !important;
+    padding: 10px 12px !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    font-size: 12.5px !important;
+}
+
+body:not(.dark) .content-wrapper #weekdates_result table.table-stripped tbody td>.d-flex.mright5 {
+    right: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Fix Nested .form-group > .form-group > .input-group Floating Labels (e.g. Time From / Time To in Add Lesson Plan) */
+body:not(.dark) .content-wrapper .form-group:has(> .form-group > .input-group),
+body:not(.dark) .modal-content .form-group:has(> .form-group > .input-group) {
+    position: relative !important;
+    padding-top: 8px !important;
+}
+
+body:not(.dark) .content-wrapper .form-group:has(> .form-group > .input-group)>label,
+body:not(.dark) .modal-content .form-group:has(> .form-group > .input-group)>label {
+    position: absolute !important;
+    top: 0 !important;
+    left: 16px !important;
+    z-index: 4 !important;
+    background: #ffffff !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: #000000b8 !important;
+    line-height: 1.2 !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper .form-group:has(> .form-group > .input-group)>.form-group,
+body:not(.dark) .modal-content .form-group:has(> .form-group > .input-group)>.form-group {
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Common 9px Border Radius for All Form Inputs, Selects, Textareas & Select2 Across All Pages & Modals */
+body:not(.dark) .content-wrapper .form-control,
+body:not(.dark) .modal-content .form-control,
+body:not(.dark) .content-wrapper select.form-control,
+body:not(.dark) .modal-content select.form-control,
+body:not(.dark) .content-wrapper textarea.form-control,
+body:not(.dark) .modal-content textarea.form-control,
+body:not(.dark) .content-wrapper .select2-container--default .select2-selection--single,
+body:not(.dark) .modal-content .select2-container--default .select2-selection--single,
+body:not(.dark) .content-wrapper .box:has(#subjects_table) select#exam_group_id,
+body:not(.dark) #examModal select#marksheet,
+body:not(.dark) #allotStudentModal .form-group>input.form-control,
+body:not(.dark) #allotStudentModal .form-group>select.form-control {
+    border-radius: 9px !important;
+}
+
+body:not(.dark) .content-wrapper .input-group .form-control:first-child,
+body:not(.dark) .modal-content .input-group .form-control:first-child {
+    border-radius: 9px 0 0 9px !important;
+}
+
+body:not(.dark) .content-wrapper .input-group .form-control:last-child,
+body:not(.dark) .modal-content .input-group .form-control:last-child {
+    border-radius: 0 9px 9px 0 !important;
+}
+
+body:not(.dark) .content-wrapper .input-group-addon:first-child,
+body:not(.dark) .modal-content .input-group-addon:first-child {
+    border-radius: 9px 0 0 9px !important;
+}
+
+body:not(.dark) .content-wrapper .input-group-addon:last-child,
+body:not(.dark) .modal-content .input-group-addon:last-child {
+    border-radius: 0 9px 9px 0 !important;
+}
+
+/* Global Fix: Remove Purple Left-Side Border on All .box / .box-primary Cards */
+body:not(.dark) .content-wrapper .box:not(.topprograssstart):not(.flex-card):not(.info-box):not(.row-flex3):not(:has(> .ptt10 > .bordertop)):not(:has(> .bordertop)),
+body:not(.dark) .content-wrapper .box.box-primary:not(.topprograssstart):not(.flex-card):not(.info-box):not(.row-flex3):not(:has(> .ptt10 > .bordertop)):not(:has(> .bordertop)),
+body:not(.dark) .content-wrapper .box.box-info:not(.topprograssstart):not(.flex-card):not(.info-box):not(.row-flex3):not(:has(> .ptt10 > .bordertop)):not(:has(> .bordertop)),
+body:not(.dark) .content-wrapper .box>.ptt10>.bordertop,
+body:not(.dark) .content-wrapper .box>.bordertop {
+    border: 1px solid rgba(96, 60, 216, 0.11) !important;
+    border-left: 1px solid rgba(96, 60, 216, 0.11) !important;
+    border-top: 1px solid rgba(96, 60, 216, 0.11) !important;
+}
+
+/* Syllabus Status (admin/syllabus/status): Top Border Above Header, Export Buttons & Purple Table Header */
+body:not(.dark) .content-wrapper .box.box-primary:has(form[action*="admin/syllabus/status"]) form[action*="admin/syllabus/status"] .box-body {
+    padding-bottom: 22px !important;
+}
+
+body:not(.dark) .content-wrapper .box.box-primary:has(form[action*="admin/syllabus/status"])>form+.box-header,
+body:not(.dark) .content-wrapper .box:has(#headerTable)>form+.box-header {
+    border-top: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-bottom: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 0 !important;
+    padding: 16px 22px !important;
+}
+
+body:not(.dark) .content-wrapper #transfee p.pull-right {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+}
+
+body:not(.dark) .content-wrapper #transfee a#btnExport,
+body:not(.dark) .content-wrapper #transfee a#print {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    border: 1.5px solid rgba(226, 232, 240, 0.95) !important;
+    color: #64748b !important;
+    font-size: 14px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper #transfee a#btnExport:hover {
+    background: #10b981 !important;
+    border-color: #10b981 !important;
+    color: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper #transfee a#print:hover {
+    background: #603cd8 !important;
+    border-color: #603cd8 !important;
+    color: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper #transfee .table-responsive:has(#headerTable) {
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    overflow-x: auto !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable {
+    width: 100% !important;
+    margin-bottom: 0 !important;
+    border: none !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable tr:has(> th) {
+    background: linear-gradient(90deg, rgb(96, 60, 216) 0%, rgb(148, 69, 210) 50%, rgb(196, 78, 204) 100%) !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable tr:has(> th) th,
+body:not(.dark) .content-wrapper table#headerTable tr:has(> th) th:first-child {
+    background: transparent !important;
+    color: #ffffff !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.45px !important;
+    padding: 13px 14px !important;
+    border: none !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable tr:has(> th) th div {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable tr:not(:has(> th)) td {
+    padding: 14px !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(96, 60, 216, 0.1) !important;
+    vertical-align: top !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable tr:last-child td {
+    border-bottom: none !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable h4 {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+    margin: 0 0 10px 0 !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable ul.stausbtns li {
+    padding: 8px 0 !important;
+    border-top: 1px dashed rgba(96, 60, 216, 0.12) !important;
+}
+
+/* Syllabus Status Badges: Completed (#0e0e0e) -> Green, Incomplete (#b3b3b3) -> Amber */
+body:not(.dark) .content-wrapper table#headerTable span.label {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable span.label[style*="#0e0e0e"] {
+    background: #ecfdf5 !important;
+    color: #059669 !important;
+    border: 1px solid #a7f3d0 !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable span.label[style*="#b3b3b3"] {
+    background: #fff7ed !important;
+    color: #ea580c !important;
+    border: 1px solid #fed7aa !important;
+}
+
+body:not(.dark) .content-wrapper table#headerTable.topictable tr:has(> th) th:first-child,
+body:not(.dark) .content-wrapper table#headerTable.topictable tr:not(:has(> th)) td:first-child {
+    text-align: center !important;
+    width: 52px !important;
+    min-width: 52px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+/* Add/Edit Lesson & Topic (admin/lessonplan/lesson, editlesson, topic, edittopic) */
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .box-body>br {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has([onclick*="add_lesson"], [onclick*="add_topic"]) {
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin: 4px 0 14px 0 !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) lebel[onclick*="add_lesson"],
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) [onclick*="add_lesson"].btn,
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) [onclick*="add_topic"].btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 7px 14px !important;
+    border-radius: 9px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.22) !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) lebel[onclick*="add_lesson"]:hover,
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) [onclick*="add_lesson"].btn:hover,
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) [onclick*="add_topic"].btn:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+    border-color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has(> input.lessinput) {
+    position: relative !important;
+    padding-top: 8px !important;
+    margin-bottom: 16px !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has(> input.lessinput)>br,
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has(> input.lessinput)>small.req {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has(> input.lessinput)>label {
+    position: absolute !important;
+    top: 0 !important;
+    left: 16px !important;
+    z-index: 4 !important;
+    background: #ffffff !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: #000000b8 !important;
+    line-height: 1.2 !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group:has(> input.lessinput)>label:has(+ small.req)::after {
+    content: " *" !important;
+    color: #e11d48 !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group>input.lessinput {
+    width: 100% !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 9px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
+    background: #ffffff !important;
+    color: #241d3b !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    padding: 8px 46px 8px 16px !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group>input.lessinput:focus {
+    border-color: #603cd8 !important;
+    box-shadow: 0 0 0 3.5px rgba(96, 60, 216, 0.12) !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group>:is(span[onclick*="remove_lesson"], span[onclick*="remove_topic"]) {
+    position: absolute !important;
+    right: 6px !important;
+    top: calc(50% + 4px) !important;
+    transform: translateY(-50%) !important;
+    width: 30px !important;
+    height: 30px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #fef2f2 !important;
+    color: #ef4444 !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 8px !important;
+    font-size: 0 !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    z-index: 5 !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group>:is(span[onclick*="remove_lesson"], span[onclick*="remove_topic"]) i {
+    font-size: 13px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: inherit !important;
+}
+
+body:not(.dark) .content-wrapper :is(form#lesson_form, form#topic_form) .form-group>:is(span[onclick*="remove_lesson"], span[onclick*="remove_topic"]):hover {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    border-color: #ef4444 !important;
+}
+
+/* Copy Lesson (admin/lessonplan/copylesson): Divider Spacing, Flush Table, Aligned Topic Checkboxes & Select Subject Card */
+body:not(.dark) .content-wrapper .box.box-primary:has(form[action*="copylesson"]) form[action*="copylesson"] .box-body {
+    padding-bottom: 22px !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson h4.mb10 {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+    margin: 0 0 14px 0 !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson .table-responsive.mailbox-messages {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns li {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 6px !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns li label.checkbox-inline:empty {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns li>span {
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    min-width: 28px !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns li label.checkbox-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: #241d3b !important;
+    cursor: pointer !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson ul.stausbtns li label.checkbox-inline input[type="checkbox"] {
+    position: static !important;
+    margin: 0 !important;
+    width: 16px !important;
+    height: 16px !important;
+    accent-color: #603cd8 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson .col-md-4 {
+    background: #ffffff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 14px !important;
+    padding: 18px 18px 16px !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson table#headerTable tr:has(> th) th:first-child {
+    width: 64px !important;
+    min-width: 64px !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+body:not(.dark) .content-wrapper form#save_lesson table#headerTable tr:not(:has(> th)) td:first-child {
+    width: 64px !important;
+    min-width: 64px !important;
+    border-right: 1px solid rgba(96, 60, 216, 0.12) !important;
+}
+
+/* Staff Directory Module (admin/staff, staff/create, staff/edit, staff/profile) */
+body:not(.dark) .content-wrapper .box:has(.staffinfo-box)>.box-body {
+    padding-bottom: 10px !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.staffinfo-box) .nav-tabs-custom {
+    margin: 0 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-top: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 0 0 16px 16px !important;
+    background: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.staffinfo-box) .nav-tabs-custom>.tab-content {
+    padding: 20px 22px !important;
+    background: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 14px !important;
+    min-height: 116px !important;
+    background: #ffffff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 12px rgba(96, 60, 216, 0.05) !important;
+    margin-bottom: 18px !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box:hover {
+    border-color: #603cd8 !important;
+    box-shadow: 0 8px 22px rgba(96, 60, 216, 0.12) !important;
+    transform: translateY(-2px) !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box .staffleft-box {
+    float: none !important;
+    flex: 0 0 74px !important;
+    width: 74px !important;
+    height: 74px !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background: #f5f3ff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box .staffleft-box img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box .staffleft-content {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box h5 {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+    margin: 0 0 4px 0 !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box p {
+    font-size: 12px !important;
+    color: #64748b !important;
+    margin-bottom: 3px !important;
+    line-height: 1.4 !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box p.staffsub {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    padding-top: 5px !important;
+    margin-bottom: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box p span {
+    background: #f5f3ff !important;
+    border: 1px solid rgba(96, 60, 216, 0.16) !important;
+    color: #603cd8 !important;
+    border-radius: 999px !important;
+    padding: 2px 9px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box p span:empty {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box .overlay3 {
+    position: static !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: auto !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    transition: opacity 0.18s ease, visibility 0.18s ease !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box:hover .overlay3 {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box .stafficons {
+    padding-left: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box .stafficons a {
+    width: 32px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 9px !important;
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    border: 1px solid rgba(96, 60, 216, 0.18) !important;
+    font-size: 13px !important;
+    transition: all 0.15s ease !important;
+}
+
+body:not(.dark) .content-wrapper .staffinfo-box .stafficons a:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+    border-color: #603cd8 !important;
+}
+
+/* Add / Edit Staff (staffcreate / staffedit): Section Cards & Add More Details Accordion */
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/create"]) .tshadow.bozero,
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/edit"]) .tshadow.bozero {
+    border: unset !important;
+    border-bottom: none !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: unset !important;
+    overflow: hidden !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/create"]) .panel.box.box-success,
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/edit"]) .panel.box.box-success {
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-top: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/create"]) .panel.box.box-success a.boxplus,
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/edit"]) .panel.box.box-success a.boxplus {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    background: #f5f3ff !important;
+    color: #241d3b !important;
+    border: 1px solid rgba(96, 60, 216, 0.22) !important;
+    border-radius: 9px !important;
+    padding: 7px 16px 7px 8px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/create"]) .panel.box.box-success a.boxplus i,
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/edit"]) .panel.box.box-success a.boxplus i {
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    background: linear-gradient(135deg, #603cd8 0%, #8944e8 100%) !important;
+    color: #ffffff !important;
+    border-radius: 7px !important;
+    font-size: 12px !important;
+    margin: 0 !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/create"]) .panel.box.box-success a.boxplus i::before,
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/edit"]) .panel.box.box-success a.boxplus i::before {
+    display: block !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/create"]) .panel.box.box-success a.boxplus:hover,
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/edit"]) .panel.box.box-success a.boxplus:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/create"]) .panel.box.box-success a.boxplus:hover i,
+body:not(.dark) .content-wrapper .box:has(form[action*="staff/edit"]) .panel.box.box-success a.boxplus:hover i {
+    background: #ffffff !important;
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.staffinfo-box) #tab_2 table.example tbody td:nth-child(2) a,
+body:not(.dark) .content-wrapper #tab_2 table.example tbody td a[href*="admin/staff/profile"]:not(.btn) {
+    color: #000000 !important;
+    font-weight: 600 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.staffinfo-box) #tab_2 table.example tbody td:nth-child(2) a:hover,
+body:not(.dark) .content-wrapper #tab_2 table.example tbody td a[href*="admin/staff/profile"]:not(.btn):hover {
+    color: #603cd8 !important;
+}
+
+/* Staff Profile (admin/staff/profile): Right-Side Action Icons, Tab Panes, Stat Cards & Timeline */
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow>ul.nav.nav-tabs {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    padding: 10px 18px 0 18px !important;
+    border-bottom: 1.5px solid rgba(96, 60, 216, 0.12) !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow>ul.nav.nav-tabs>li.pull-right {
+    float: none !important;
+    margin: 0 0 8px 6px !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow>ul.nav.nav-tabs>li:not(.pull-right)+li.pull-right {
+    margin-left: auto !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow>ul.nav.nav-tabs>li.pull-right>a {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 9px !important;
+    background: #f5f3ff !important;
+    border: 1px solid rgba(96, 60, 216, 0.18) !important;
+    color: #603cd8 !important;
+    font-size: 14px !important;
+    transition: all 0.15s ease !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow>ul.nav.nav-tabs>li.pull-right>a.text-green {
+    background: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+    color: #059669 !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow>ul.nav.nav-tabs>li.pull-right>a.text-red {
+    background: #fef2f2 !important;
+    border-color: #fecaca !important;
+    color: #ef4444 !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow>ul.nav.nav-tabs>li.pull-right>a:hover {
+    background: #603cd8 !important;
+    border-color: #603cd8 !important;
+    color: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow>ul.nav.nav-tabs>li.pull-right>a.text-green:hover {
+    background: #059669 !important;
+    border-color: #059669 !important;
+    color: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow>ul.nav.nav-tabs>li.pull-right>a.text-red:hover {
+    background: #ef4444 !important;
+    border-color: #ef4444 !important;
+    color: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow>ul.nav.nav-tabs>li.pull-right>a:hover i {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow>.tab-content {
+    padding: 20px 22px !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow .tshadow.bozero {
+    border: 1.5px solid rgba(96, 60, 216, 0.12) !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.04) !important;
+    overflow: hidden !important;
+    margin-bottom: 20px !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow .tshadow.bozero>h3.pagetitleh2 {
+    background: #faf9ff !important;
+    border-bottom: 1.5px solid rgba(96, 60, 216, 0.12) !important;
+    color: #241d3b !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    padding: 12px 18px !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow .staffprofile {
+    background: #faf9ff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-bottom: none !important;
+    border-radius: 12px !important;
+    padding: 14px 16px !important;
+    margin-bottom: 16px !important;
+    box-shadow: 0 2px 8px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow .staffprofile h5 {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    margin: 0 0 6px 0 !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow .staffprofile h4 {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow .staffprofile .icon i {
+    color: #603cd8 !important;
+    opacity: 0.85 !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow ul.timeline.timeline-inverse>li>.timeline-item {
+    border: 1.5px solid rgba(96, 60, 216, 0.12) !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(96, 60, 216, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom.theme-shadow ul.timeline.timeline-inverse>li.time-label>span {
+    background: linear-gradient(135deg, #603cd8 0%, #8944e8 100%) !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+    padding: 5px 14px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+body:not(.dark) .content-wrapper #attendance div:has(> table#attendancetable),
+body:not(.dark) .content-wrapper #attendance .table-responsive:has(#attendancetable) {
+    width: 100% !important;
+    overflow-x: auto !important;
+    display: block !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(96, 60, 216, 0.35) #f5f3ff !important;
+}
+
+body:not(.dark) .content-wrapper #attendance .row:has(#ajaxattendance) {
+    margin: 12px 0 0 0 !important;
+}
+
+body:not(.dark) .content-wrapper #attendance .form-group:has(> .sessyearbox) {
+    position: relative !important;
+    padding-top: 8px !important;
+    margin-bottom: 14px !important;
+}
+
+body:not(.dark) .content-wrapper #attendance .form-group:has(> .sessyearbox)>label.sess18 {
+    position: absolute !important;
+    top: 0 !important;
+    left: 16px !important;
+    z-index: 4 !important;
+    background: #ffffff !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: #000000b8 !important;
+    line-height: 1.2 !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper #attendance .sessyearbox {
+    width: 100% !important;
+}
+
+body:not(.dark) .content-wrapper #attendance .sessyearbox select.form-control {
+    margin-top: 0 !important;
+    height: 42px !important;
+    border-radius: 9px !important;
+}
+
+body:not(.dark) .content-wrapper #attendance .halfday {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    padding-top: 10px !important;
+}
+
+body:not(.dark) .content-wrapper #attendance .halfday b {
+    background: transparent !important;
+    border: none !important;
+    color: #241d3b !important;
+    border-radius: 0 !important;
+    padding: 2px 4px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+body:not(.dark) .content-wrapper #attendance .halfday b span {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Add / Edit Leave Request Modal (#addleave) */
+body:not(.dark) #addleave .form-group:has(> #leavetypeddl > select) {
+    position: relative !important;
+    padding-top: 8px !important;
+}
+
+body:not(.dark) #addleave .form-group:has(> #leavetypeddl > select)>small.req {
+    display: none !important;
+}
+
+body:not(.dark) #addleave .form-group:has(> #leavetypeddl > select)>label {
+    position: absolute !important;
+    top: 0 !important;
+    left: 16px !important;
+    z-index: 4 !important;
+    background: #ffffff !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: #000000b8 !important;
+    line-height: 1.2 !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) #addleave .form-group[class*="col-"]:has(> #leavetypeddl > select)>label {
+    left: 31px !important;
+}
+
+body:not(.dark) #addleave .form-group:has(> #leavetypeddl > select)>label:has(+ small.req)::after {
+    content: " *" !important;
+    color: #e11d48 !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) #addleave .form-group .dropify-wrapper {
+    border: 1.5px dashed rgba(96, 60, 216, 0.25) !important;
+    border-radius: 9px !important;
+    background: #faf9ff !important;
+}
+
+body:not(.dark) #addleave .form-group .dropify-wrapper:hover {
+    border-color: #603cd8 !important;
+    background: #f5f3ff !important;
+}
+
+body:not(.dark) #addleave button#submitbtn.submit_addLeave {
+    background: linear-gradient(135deg, #603cd8 0%, #8944e8 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    border-radius: 9px !important;
+    padding: 9px 24px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(96, 60, 216, 0.28) !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) #addleave button#submitbtn.submit_addLeave:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 18px rgba(96, 60, 216, 0.38) !important;
+}
+
+/* Staff Attendance (admin/staffattendance/index) & Unclipped Timepicker Dropdowns */
+body:not(.dark) .content-wrapper .box:not(#__never):has(.bootstrap-datetimepicker-widget),
+body:not(.dark) .content-wrapper .box.box-primary:not(#__never):has(.bootstrap-datetimepicker-widget),
+body:not(.dark) .content-wrapper .box-body:not(#__never):has(.bootstrap-datetimepicker-widget),
+body:not(.dark) .content-wrapper .dataTables_wrapper:not(#__never):has(.bootstrap-datetimepicker-widget),
+body:not(.dark) .content-wrapper .table-responsive:not(#__never):has(.bootstrap-datetimepicker-widget),
+body:not(.dark) .content-wrapper .temp:not(#__never):has(.bootstrap-datetimepicker-widget),
+body:not(.dark) .content-wrapper form:not(#__never):has(.bootstrap-datetimepicker-widget),
+body:not(.dark) .content-wrapper table:not(#__never):has(.bootstrap-datetimepicker-widget),
+body:not(.dark) .content-wrapper table.example:not(#__never):has(.bootstrap-datetimepicker-widget),
+body:not(.dark) .content-wrapper tbody:not(#__never):has(.bootstrap-datetimepicker-widget),
+body:not(.dark) .content-wrapper tr:not(#__never):has(.bootstrap-datetimepicker-widget),
+body:not(.dark) .content-wrapper td:not(#__never):has(.bootstrap-datetimepicker-widget) {
+    overflow: visible !important;
+}
+
+/* Transport Fees Master (admin/transport/feemaster) */
+body:not(.dark) .content-wrapper .box-body.feemaster {
+    padding: 20px 22px !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster>.row:first-child {
+    margin: 0 0 16px 0 !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster .checkbox:has(#copy_other) {
+    display: inline-flex !important;
+    align-items: center !important;
+    background: #f5f3ff !important;
+    border: 1px solid rgba(96, 60, 216, 0.18) !important;
+    border-radius: 10px !important;
+    padding: 8px 14px !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster .checkbox:has(#copy_other) label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #241d3b !important;
+    cursor: pointer !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster .checkbox:has(#copy_other) input[type="checkbox"] {
+    position: static !important;
+    margin: 0 !important;
+    width: 16px !important;
+    height: 16px !important;
+    accent-color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster .row.block_row {
+    background: #ffffff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.12) !important;
+    border-radius: 12px !important;
+    padding: 16px 14px !important;
+    margin: 0 0 14px 0 !important;
+    box-shadow: 0 2px 8px rgba(96, 60, 216, 0.03) !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster .row.block_row hr.hrexam {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster h4.transport_fee_line {
+    display: inline-block !important;
+    margin: 10px 0 0 0 !important;
+    padding: 7px 14px !important;
+    border-radius: 9px !important;
+    background: #f5f3ff !important;
+    border: 1px solid rgba(96, 60, 216, 0.16) !important;
+    color: #603cd8 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster .row.block_row .form-group.row {
+    margin-bottom: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster .row.block_row .form-group {
+    margin-bottom: 6px !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster label[for="input-type"] {
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    margin-bottom: 6px !important;
+    display: block !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster #input-type {
+    width: 100% !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster #input-type label.radio-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 8px 0 0 0 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #241d3b !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster #input-type label.radio-inline input[type="radio"] {
+    position: static !important;
+    margin: 0 !important;
+    accent-color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper .box-body.feemaster input.form-control {
+    height: 40px !important;
+    min-height: 40px !important;
+    border-radius: 9px !important;
+}
+
+/* Pickup Point List (admin/pickuppoint): 2-Column Alignment & Uniform Action Icons */
+body:not(.dark) .content-wrapper .box#route table.list:not(#__never) thead th:first-child,
+body:not(.dark) .content-wrapper .box#route table.list:not(#__never) tbody td:first-child {
+    text-align: left !important;
+    width: 50% !important;
+    min-width: 0 !important;
+    padding-left: 18px !important;
+}
+
+body:not(.dark) .content-wrapper .box#route table.list:not(#__never) thead th:first-child {
+    color: #ffffff !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+body:not(.dark) .content-wrapper .box#route table.list:not(#__never) tbody td:first-child {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+    border-right: 1px solid rgba(96, 60, 216, 0.12) !important;
+}
+
+body:not(.dark) .content-wrapper .box#route table.list:not(#__never) thead th:last-child,
+body:not(.dark) .content-wrapper .box#route table.list:not(#__never) tbody td:last-child {
+    text-align: center !important;
+    width: 50% !important;
+    min-width: 0 !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper .box#route table.list tbody td:last-child .btn,
+body:not(.dark) .content-wrapper .box#route table.list tbody td:last-child a.btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    margin: 0 3px !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+    vertical-align: middle !important;
+    transition: all 0.15s ease !important;
+}
+
+body:not(.dark) .content-wrapper .box#route table.list tbody td:last-child .btn:has(i.fa-map-marker),
+body:not(.dark) .content-wrapper .box#route table.list tbody td:last-child a.btn:has(i.fa-map-marker) {
+    background: #f5f3ff !important;
+    border: 1px solid rgba(96, 60, 216, 0.22) !important;
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper .box#route table.list tbody td:last-child .btn:has(i.fa-map-marker):hover,
+body:not(.dark) .content-wrapper .box#route table.list tbody td:last-child a.btn:has(i.fa-map-marker):hover {
+    background: #603cd8 !important;
+    border-color: #603cd8 !important;
+    color: #ffffff !important;
+}
+
+/* Add / Edit Pickup Point Modal (#add & #add_pickup_modal) */
+body:not(.dark) :is(#add.modal, #add_pickup_modal.modal) .input-group:has(#map_search_input, #route_map_search) {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+}
+
+body:not(.dark) :is(#add.modal, #add_pickup_modal.modal) .input-group:has(#map_search_input, #route_map_search) :is(input#map_search_input, input#route_map_search) {
+    flex: 1 1 auto !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 9px !important;
+}
+
+body:not(.dark) :is(#add.modal, #add_pickup_modal.modal) .input-group:has(#map_search_input, #route_map_search) .input-group-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: auto !important;
+}
+
+body:not(.dark) :is(#add.modal, #add_pickup_modal.modal) :is(button#btn_search_place, button#route_btn_search) {
+    height: 42px !important;
+    padding: 0 18px !important;
+    border-radius: 9px !important;
+    background: linear-gradient(135deg, #603cd8 0%, #8944e8 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    box-shadow: 0 3px 10px rgba(96, 60, 216, 0.25) !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) :is(#add.modal, #add_pickup_modal.modal) :is(button#btn_current_loc, button#route_btn_current_loc) {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    border-radius: 9px !important;
+    background: #f5f3ff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.22) !important;
+    color: #603cd8 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 15px !important;
+    margin: 0 !important;
+    transition: all 0.15s ease !important;
+}
+
+body:not(.dark) :is(#add.modal, #add_pickup_modal.modal) :is(button#btn_current_loc, button#route_btn_current_loc):hover {
+    background: #603cd8 !important;
+    border-color: #603cd8 !important;
+    color: #ffffff !important;
+}
+
+body:not(.dark) :is(#add.modal, #add_pickup_modal.modal) :is(#pickup_map_canvas, #route_map_canvas) {
+    border-radius: 12px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.16) !important;
+    box-shadow: 0 2px 10px rgba(96, 60, 216, 0.05) !important;
+    overflow: hidden !important;
+}
+
+body:not(.dark) :is(#add.modal, #add_pickup_modal.modal) .form-group:has(> input#name, > input#route_pickup_point_name) {
+    margin-top: 12px !important;
+    margin-bottom: 10px !important;
+}
+
+body:not(.dark) :is(#add.modal, #add_pickup_modal.modal) .modal-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    padding: 14px 22px !important;
+    border-top: 1px solid rgba(96, 60, 216, 0.1) !important;
+}
+
+body:not(.dark) :is(#add.modal, #add_pickup_modal.modal) .modal-footer button[data-dismiss="modal"] {
+    float: none !important;
+    height: 38px !important;
+    padding: 0 18px !important;
+    border-radius: 9px !important;
+    background: #f8fafc !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.16) !important;
+    color: #334155 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+body:not(.dark) :is(#add.modal, #add_pickup_modal.modal) .modal-footer :is(button#submit, button#route_modal_submit) {
+    height: 38px !important;
+    padding: 0 22px !important;
+    border-radius: 9px !important;
+    background: linear-gradient(135deg, #603cd8 0%, #8944e8 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(96, 60, 216, 0.28) !important;
+}
+
+/* Create / Edit Route (admin/route): Pick on Map, Add Between Stop & Route List Table Headers */
+body:not(.dark) .content-wrapper form[action*="admin/route"] .input-group:has(.btn-open-pickup-map) {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="admin/route"] .input-group:has(.btn-open-pickup-map) select.form-control {
+    flex: 1 1 auto !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 9px !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="admin/route"] .input-group:has(.btn-open-pickup-map) .input-group-btn {
+    display: inline-flex !important;
+    width: auto !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="admin/route"] button.btn-open-pickup-map {
+    height: 42px !important;
+    padding: 0 14px !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="admin/route"] button.btn-success.btn-open-pickup-map {
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.24) !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="admin/route"] button.btn-success.btn-open-pickup-map:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+    border-color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="admin/route"] button.btn-danger.btn-open-pickup-map {
+    background: #fdf2f8 !important;
+    color: #c44ecc !important;
+    border: 1.5px solid rgba(196, 78, 204, 0.28) !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="admin/route"] button.btn-danger.btn-open-pickup-map:hover {
+    background: #c44ecc !important;
+    color: #ffffff !important;
+    border-color: #c44ecc !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="admin/route"] .form-group:has(#between_stops_wrapper)>label {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #241d3b !important;
+    margin-bottom: 6px !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="admin/route"] .form-group:has(#between_stops_wrapper) button.btn:not(.btn-danger) {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 7px 14px !important;
+    border-radius: 9px !important;
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.22) !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    height: auto !important;
+    box-shadow: none !important;
+    margin-top: 4px !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="admin/route"] .form-group:has(#between_stops_wrapper) button.btn:not(.btn-danger):hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+    border-color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="admin/route"]) table thead th i {
+    color: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper #between_stops_wrapper .input-group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    margin-bottom: 10px !important;
+}
+
+body:not(.dark) .content-wrapper #between_stops_wrapper .input-group-addon {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 9px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .content-wrapper #between_stops_wrapper .input-group select.form-control {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    border-radius: 9px !important;
+}
+
+body:not(.dark) .content-wrapper #between_stops_wrapper .input-group-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: auto !important;
+}
+
+body:not(.dark) .content-wrapper #between_stops_wrapper .input-group-btn .btn {
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    transition: all 0.15s ease !important;
+}
+
+body:not(.dark) .content-wrapper #between_stops_wrapper .input-group-btn .btn.btn-danger {
+    width: 42px !important;
+    padding: 0 !important;
+    background: #fef2f2 !important;
+    color: #ef4444 !important;
+    border: 1.5px solid #fecaca !important;
+}
+
+body:not(.dark) .content-wrapper #between_stops_wrapper .input-group-btn .btn.btn-danger:hover {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    border-color: #ef4444 !important;
+}
+
+/* Vehicle Details Modal (#vehicledetails) */
+body:not(.dark) #vehicledetails .nav-tabs-custom>.nav-tabs {
+    border-bottom: 1.5px solid rgba(96, 60, 216, 0.12) !important;
+}
+
+body:not(.dark) #vehicledetails .form-group:has(.route-bus-icon)>label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+}
+
+body:not(.dark) #vehicledetails .route-bus-icon {
+    width: 82px !important;
+    height: 82px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 14px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.16) !important;
+    background: #faf9ff !important;
+    box-shadow: none !important;
+    color: #603cd8 !important;
+    font-size: 32px !important;
+}
+
+body:not(.dark) #vehicledetails .route-text {
+    font-size: 13px !important;
+    color: #241d3b !important;
+    line-height: 1.6 !important;
+}
+
+body:not(.dark) #vehicledetails .route-text b {
+    color: #64748b !important;
+    font-weight: 600 !important;
+}
+
+body:not(.dark) #vehicledetails span.label,
+body:not(.dark) .content-wrapper .box:has(table[data-export-title*="Vehicle" i]) span.label {
+    display: inline-flex !important;
+    align-items: center !important;
+    border-radius: 999px !important;
+    padding: 3px 10px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+
+body:not(.dark) #vehicledetails span.label.label-success,
+body:not(.dark) .content-wrapper .box:has(table[data-export-title*="Vehicle" i]) span.label.label-success {
+    background: #ecfdf5 !important;
+    color: #059669 !important;
+    border: 1px solid #a7f3d0 !important;
+}
+
+body:not(.dark) #vehicledetails span.label.label-danger,
+body:not(.dark) .content-wrapper .box:has(table[data-export-title*="Vehicle" i]) span.label.label-danger {
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+    border: 1px solid #fecaca !important;
+}
+
+body:not(.dark) #vehicledetails span.label.label-warning,
+body:not(.dark) .content-wrapper .box:has(table[data-export-title*="Vehicle" i]) span.label.label-warning {
+    background: #fff7ed !important;
+    color: #d97706 !important;
+    border: 1px solid #fde68a !important;
+}
+
+body:not(.dark) #vehicledetails span.label.label-info,
+body:not(.dark) .content-wrapper .box:has(table[data-export-title*="Vehicle" i]) span.label.label-info {
+    background: #eff6ff !important;
+    color: #2563eb !important;
+    border: 1px solid #bfdbfe !important;
+}
+
+body:not(.dark) #vehicledetails span.label.label-primary,
+body:not(.dark) .content-wrapper .box:has(table[data-export-title*="Vehicle" i]) span.label.label-primary {
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    border: 1px solid rgba(96, 60, 216, 0.2) !important;
+}
+
+body:not(.dark) #vehicledetails span.label.label-default,
+body:not(.dark) .content-wrapper .box:has(table[data-export-title*="Vehicle" i]) span.label.label-default {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+body:not(.dark) #vehicledetails h4.box-title {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+    margin: 0 0 12px 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+body:not(.dark) #vehicledetails h4.box-title span.pull-right {
+    margin-left: auto !important;
+}
+
+body:not(.dark) #vehicledetails .table-responsive {
+    margin-bottom: 0 !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 12px !important;
+}
+
+body:not(.dark) #vehicledetails #tab_vehicle_maintenance h4.box-title a.btn {
+    margin-left: auto !important;
+    padding: 6px 14px !important;
+    border-radius: 9px !important;
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    border: 1px solid rgba(96, 60, 216, 0.22) !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+body:not(.dark) #vehicledetails #tab_vehicle_maintenance h4.box-title a.btn:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+    border-color: #603cd8 !important;
+}
+
+/* Add / Edit Maintenance Modals (#addMaintenanceModal, #editMaintenanceModal) */
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) .modal-dialog {
+    max-width: 960px !important;
+    width: 95% !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) .modal-body {
+    overflow-x: hidden !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) .maint-panel {
+    background: #ffffff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 14px !important;
+    padding: 16px !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) .maint-section-title {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 6px 8px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+    margin-bottom: 14px !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) input[type="file"].form-control {
+    height: auto !important;
+    min-height: 42px !important;
+    padding: 8px 12px !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) .form-group:has(input[type="file"]) {
+    word-break: break-all !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) .maint-section-title .labour-same-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-left: auto !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) .maint-section-title .maint-total-badge {
+    border-radius: 999px !important;
+    padding: 3px 10px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) .form-group:has([id$="_parts_body"], [id$="_labour_body"])>label {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 0 8px 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #241d3b !important;
+    display: block !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) .parts-row,
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) .labour-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-bottom: 8px !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) :is(.parts-row, .labour-row) :is(input.part-name, input.service-desc) {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: 40px !important;
+    min-height: 40px !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) :is(.parts-row, .labour-row) :is(input.price-col, input.cost-col) {
+    flex: 0 0 105px !important;
+    width: 105px !important;
+    min-width: 90px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    text-align: right !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) button.remove-row-btn {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) button.add-row-btn {
+    border-radius: 9px !important;
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    border: 1.5px dashed rgba(96, 60, 216, 0.35) !important;
+    padding: 7px 14px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+}
+
+body:not(.dark) :is(#addMaintenanceModal, #editMaintenanceModal) button.add-row-btn:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+    border-style: solid !important;
+}
+
+/* Vehicle Route List (admin/vehroute): Right-Align Action Buttons Under ACTION Heading */
+body:not(.dark) .content-wrapper .row:has(form[action*="admin/vehroute"]) table.example thead th.text-right:last-child,
+body:not(.dark) .content-wrapper .row:has(form[action*="admin/vehroute"]) table.example tbody td.mailbox-date.pull-right,
+body:not(.dark) .content-wrapper .row:has(form[action*="admin/vehroute"]) table.example tbody td:last-child {
+    text-align: right !important;
+    white-space: nowrap !important;
+    float: none !important;
+    display: table-cell !important;
+}
+
+/* Route Pickup Point Add / Edit Modal (admin/pickuppoint/assign) */
+body:not(.dark) .modal:has(#pickuppoint_result) .modal-dialog {
+    max-width: 1040px !important;
+    width: 95% !important;
+}
+
+body:not(.dark) .modal:has(#pickuppoint_result) button[onclick*="add_pickuppoint"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 7px 16px !important;
+    border-radius: 9px !important;
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.22) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .modal:has(#pickuppoint_result) button[onclick*="add_pickuppoint"]:hover {
+    background: #603cd8 !important;
+    color: #ffffff !important;
+    border-color: #603cd8 !important;
+}
+
+body:not(.dark) .modal:has(#pickuppoint_result) .pickpoint-row {
+    background: #ffffff !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.12) !important;
+    border-radius: 12px !important;
+    padding: 14px 12px 2px 12px !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 2px 8px rgba(96, 60, 216, 0.03) !important;
+}
+
+body:not(.dark) .modal:has(#pickuppoint_result) .pickpoint-row select.form-control {
+    width: 100% !important;
+}
+
+body:not(.dark) .modal:has(#pickuppoint_result) .pickpoint-row .col-md-1 .form-group {
+    padding-top: 8px !important;
+    margin-bottom: 18px !important;
+}
+
+body:not(.dark) .modal:has(#pickuppoint_result) .pickpoint-row .col-md-1 .form-group>label {
+    display: none !important;
+}
+
+body:not(.dark) .modal:has(#pickuppoint_result) .pickpoint-row .col-md-1 .pt3 {
+    padding-top: 0 !important;
+    font-size: 0 !important;
+}
+
+body:not(.dark) .modal:has(#pickuppoint_result) .pickpoint-row .col-md-1 i.fa-remove.btn {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #fef2f2 !important;
+    color: #ef4444 !important;
+    border: 1.5px solid #fecaca !important;
+    font-size: 14px !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+}
+
+body:not(.dark) .modal:has(#pickuppoint_result) .pickpoint-row .col-md-1 i.fa-remove.btn:hover {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    border-color: #ef4444 !important;
+}
+
+/* Order From School Location Modal (#reorder): Single Continuous Header Gradient */
+body:not(.dark) #reorder table thead,
+body:not(.dark) #reorder table thead tr {
+    background: linear-gradient(90deg, rgb(96, 60, 216) 0%, rgb(148, 69, 210) 50%, rgb(196, 78, 204) 100%) !important;
+}
+
+body:not(.dark) #reorder table thead th {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+
+/* Student Transport Fees (admin/pickuppoint/student_fees) */
+body:not(.dark) .content-wrapper .box:has(form#form_fees) .ptt10>.bordertop {
+    border: 1px solid rgba(96, 60, 216, 0.11) !important;
+    border-left: 1px solid rgba(96, 60, 216, 0.11) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form#form_fees) .ptt10>.bordertop .table-responsive {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    display: block !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form#form_fees) table.example tbody td:nth-child(2) a {
+    color: #000000 !important;
+    font-weight: 600 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form#form_fees) table.example tbody td:nth-child(2) a:hover {
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form#form_fees) table.example thead th:last-child,
+body:not(.dark) .content-wrapper .box:has(form#form_fees) table.example tbody td:last-child {
+    text-align: right !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu {
+    z-index: 99999 !important;
+}
+
+body:not(.dark) .content-wrapper .box table.table:not(#__never) tbody tr:hover td:first-child,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) tbody tr td,
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu table:not(#__never) tbody tr:hover td:first-child {
+    box-shadow: none !important;
+}
+
+body:not(.dark) .content-wrapper form#save_attendance .mailbox-controls .form-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px 14px !important;
+    margin-bottom: 12px !important;
+}
+
+body:not(.dark) .content-wrapper form#save_attendance .mailbox-controls .form-group>label {
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #241d3b !important;
+    line-height: 1.4 !important;
+}
+
+body:not(.dark) .content-wrapper form#save_attendance .radio-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 2px 6px 2px 0 !important;
+    padding-left: 20px !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper form#save_attendance .radio-inline label {
+    margin: 0 !important;
+    padding-left: 4px !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    line-height: 1.4 !important;
+    cursor: pointer !important;
+}
+
+body:not(.dark) .content-wrapper form#save_attendance table.table tbody td input.form-control {
+    height: 36px !important;
+    min-height: 36px !important;
+    border-radius: 9px !important;
+    padding: 6px 10px !important;
+    font-size: 13px !important;
+}
+
+body:not(.dark) .content-wrapper form#save_attendance table.table tbody td input.in_time,
+body:not(.dark) .content-wrapper form#save_attendance table.table tbody td input.out_time {
+    min-width: 96px !important;
+}
+
+/* Address Details Checkbox Alignment (student/create & student/edit) */
+body:not(.dark) .content-wrapper .bozero .checkbox:has(#autofill_current_address),
+body:not(.dark) .content-wrapper .bozero .checkbox:has(#autofill_address) {
+    margin: 0 0 12px 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .bozero .checkbox:has(#autofill_current_address) label,
+body:not(.dark) .content-wrapper .bozero .checkbox:has(#autofill_address) label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #241d3b !important;
+    line-height: 1.4 !important;
+    cursor: pointer !important;
+}
+
+body:not(.dark) .content-wrapper .bozero .checkbox:has(#autofill_current_address) input[type="checkbox"],
+body:not(.dark) .content-wrapper .bozero .checkbox:has(#autofill_address) input[type="checkbox"] {
+    position: static !important;
+    margin: 0 !important;
+    width: 15px !important;
+    height: 15px !important;
+    flex-shrink: 0 !important;
+    accent-color: #603cd8 !important;
+}
+
+/* Multi Class Student Cards (student/multiclass) */
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .panel.panel-info {
+    border: 1px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: 0 3px 12px rgba(64, 9, 126, 0.04) !important;
+    overflow: hidden !important;
+    margin-bottom: 20px !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .panel-body.panelheight {
+    height: auto !important;
+    min-height: 130px !important;
+    padding: 16px 18px 8px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .panel-body.panelheight>.row {
+    margin-top: -24px !important;
+    margin-bottom: 12px !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .append_row {
+    padding-right: 0 !important;
+    margin-top: 8px !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .append_row .row {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    margin-bottom: 4px !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .append_row .form-group {
+    margin-bottom: 12px !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .append_row .rmv_row {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border: 1px solid rgba(239, 68, 68, 0.22) !important;
+    color: #dc2626 !important;
+    box-shadow: none !important;
+    height: 38px !important;
+    width: 38px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .append_row .rmv_row:hover {
+    background: rgba(239, 68, 68, 0.18) !important;
+    border-color: rgba(239, 68, 68, 0.38) !important;
+    color: #b91c1c !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .panel-footer.panel-fo {
+    background: #faf9ff !important;
+    border-top: 1px solid rgba(96, 60, 216, 0.11) !important;
+    padding: 12px 18px !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .panel-footer.panel-fo .btn {
+    border-radius: 20px !important;
+    padding: 6px 18px !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .panel-body.panelheight .addrow {
+    background: rgba(96, 60, 216, 0.1) !important;
+    border: 1px solid rgba(96, 60, 216, 0.2) !important;
+    color: #603cd8 !important;
+    box-shadow: none !important;
+    width: 34px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="student/multiclass"]) form.update .panel-body.panelheight .addrow:hover {
+    background: rgba(96, 60, 216, 0.18) !important;
+    border-color: rgba(96, 60, 216, 0.35) !important;
+    color: #4a28b8 !important;
+}
+
+/* Bulk Delete Table (student/bulkdelete): Compact Admission No Column & Black Student Name */
+body:not(.dark) .content-wrapper form#deletebulk table.example th:nth-child(1),
+body:not(.dark) .content-wrapper form#deletebulk table.example td:nth-child(1) {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    text-align: center !important;
+}
+
+body:not(.dark) .content-wrapper form#deletebulk table.example th:nth-child(2),
+body:not(.dark) .content-wrapper form#deletebulk table.example td:nth-child(2) {
+    width: 115px !important;
+    min-width: 100px !important;
+    max-width: 125px !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper form#deletebulk table.example tbody td a:not(.btn) {
+    color: #111827 !important;
+    font-weight: 600 !important;
+}
+
+body:not(.dark) .content-wrapper form#deletebulk table.example tbody td a:not(.btn):hover {
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper form#deletebulk table.example th:last-child,
+body:not(.dark) .content-wrapper form#deletebulk table.example td:last-child {
+    text-align: center !important;
+}
+
+/* Disable Reason (admin/disable_reason): Use Single Native <i> Squircle on Both Headings */
+body:not(.dark) .content-wrapper .row:has(form[action*="disable_reason"]) .box-title::before {
+    content: none !important;
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="disable_reason"]) .box-title>i::before {
+    display: inline-block !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="disable_reason"]) .box-title>i.fa-ban::before {
+    content: "\f05e" !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="disable_reason"]) .box-title>i.fa-list::before {
+    content: "\f03a" !important;
+}
+
+/* Admission Enquiry Table (admin/enquiry): Compact Centered Phone & Centered Action Column */
+body:not(.dark) .content-wrapper table#example[data-export-title*="Admission Enquiry" i] th:nth-child(2),
+body:not(.dark) .content-wrapper table#example[data-export-title*="Admission Enquiry" i] td:nth-child(2) {
+    width: 130px !important;
+    min-width: 115px !important;
+    max-width: 140px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper table#example[data-export-title*="Admission Enquiry" i] th:last-child,
+body:not(.dark) .content-wrapper table#example[data-export-title*="Admission Enquiry" i] td:last-child {
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+/* Admission Enquiry Add/Edit/Follow-up Popups: Wider Modal Dialog */
+body:not(.dark) .content-wrapper:has(table[data-export-title*="Admission Enquiry" i]) #myModal .modal-dialog.modal-lg,
+body:not(.dark) .content-wrapper:has(table[data-export-title*="Admission Enquiry" i]) #myModaledit .modal-dialog.modal-lg,
+body:not(.dark) .content-wrapper:has(table[data-export-title*="Admission Enquiry" i]) #follow_up .modal-dialog.modal-lg {
+    width: 960px !important;
+    max-width: 94vw !important;
+}
+
+/* Follow Up Admission Enquiry Popup (#follow_up) Refinements */
+body:not(.dark) #follow_up .modal-body .row-eq>div.col-lg-8 {
+    flex: 0 0 60% !important;
+    max-width: 60% !important;
+}
+
+body:not(.dark) #follow_up .modal-body .row-eq>div.col-lg-4,
+body:not(.dark) #follow_up .modal-body .row-eq>div.col-eq {
+    flex: 0 0 40% !important;
+    max-width: 40% !important;
+    max-height: 82vh !important;
+}
+
+body:not(.dark) #follow_up .taskside h4 {
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+}
+
+body:not(.dark) #follow_up .taskside h4 .box-tools label {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    width: auto !important;
+}
+
+body:not(.dark) #follow_up .taskside h4 select#status_data {
+    width: auto !important;
+    min-width: 95px !important;
+    height: 30px !important;
+    padding: 4px 14px !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+}
+
+body:not(.dark) #follow_up .taskside>.task-info:first-of-type h5 {
+    border-left: 1px solid rgba(226, 232, 240, 0.95) !important;
+}
+
+body:not(.dark) #follow_up .taskside .task-info-start-date h5 {
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+}
+
+body:not(.dark) #follow_up .taskside .task-info-start-date h5 span.text-dark {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+/* Modal Timepicker Input Group (Add/Edit Visitor In Time & Out Time) */
+body:not(.dark) .modal-content .form-group:has(.bootstrap-timepicker) {
+    position: relative !important;
+    padding-top: 8px !important;
+}
+
+body:not(.dark) .modal-content .form-group:has(.bootstrap-timepicker)>label {
+    position: absolute !important;
+    top: 0 !important;
+    left: 16px !important;
+    z-index: 4 !important;
+    background: #ffffff !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: #000000b8 !important;
+    line-height: 1.2 !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .modal-content .bootstrap-timepicker {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body:not(.dark) .modal-content .bootstrap-timepicker .form-group {
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+}
+
+body:not(.dark) .modal-content .bootstrap-timepicker .input-group {
+    display: flex !important;
+    align-items: stretch !important;
+    width: 100% !important;
+}
+
+body:not(.dark) .modal-content .bootstrap-timepicker .input-group input.form-control.timepicker {
+    flex: 1 1 auto !important;
+    width: 1% !important;
+    border-radius: 9px 0 0 9px !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-right: none !important;
+}
+
+body:not(.dark) .modal-content .bootstrap-timepicker .input-group .input-group-addon {
+    width: 38px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+    color: #603cd8 !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
+    border-left: none !important;
+    border-radius: 0 9px 9px 0 !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    cursor: pointer !important;
+    transition: border-color 0.2s ease !important;
+}
+
+body:not(.dark) .modal-content .bootstrap-timepicker .input-group input.form-control.timepicker:focus+.input-group-addon {
+    border-color: #603cd8 !important;
+}
+
+/* Fix Timepicker Dropdown Inputs Inside Modals (Prevent 9px 16px .form-control padding from clipping numbers) */
+body:not(.dark) .modal-content .bootstrap-timepicker-widget.dropdown-menu table tbody tr td,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table tbody tr td {
+    padding: 3px 4px !important;
+    width: auto !important;
+}
+
+body:not(.dark) :is(#follow_up, #myModaledit, #myModal, #visitordetails, #editvisitormodal, #calldetails, #complaintdetails, #receviedetails) .bootstrap-timepicker-widget.dropdown-menu table tbody tr td input,
+body:not(.dark) .modal-content .bootstrap-timepicker-widget.dropdown-menu table tbody tr td input,
+body:not(.dark) .bootstrap-timepicker-widget.dropdown-menu table tbody tr td input {
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 50px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 2px !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    border-radius: 7px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.2) !important;
+    background: #ffffff !important;
+    color: #241d3b !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 30px !important;
+    box-shadow: none !important;
+}
+
+/* Select2: Hide Duplicate Triangle Arrow & Left-Align Dropdown Options */
+body:not(.dark) .content-wrapper .select2-container--default .select2-selection--single .select2-selection__arrow,
+body:not(.dark) .modal-content .select2-container--default .select2-selection--single .select2-selection__arrow,
+body:not(.dark) .content-wrapper .select2-container--default .select2-selection--single .select2-selection__arrow b,
+body:not(.dark) .modal-content .select2-container--default .select2-selection--single .select2-selection__arrow b {
+    display: none !important;
+}
+
+body:not(.dark) .select2-container--default .select2-results__option {
+    text-align: left !important;
+}
+
+/* Phone Call Log (admin/generalcall & edit): Call Type Radio Alignment */
+body:not(.dark) .content-wrapper form[action*="generalcall"] .form-group:has(input[name="call_type"]) {
+    display: block !important;
+    margin-top: 4px !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="generalcall"] .form-group:has(input[name="call_type"])>label:first-child {
+    margin: 0 !important;
+    vertical-align: middle !important;
+    font-weight: 600 !important;
+    color: #241d3b !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="generalcall"] .form-group:has(input[name="call_type"])>small.req {
+    margin-right: 14px !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="generalcall"] .form-group:has(input[name="call_type"]) label.radio-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 16px 0 0 !important;
+    padding: 0 !important;
+    vertical-align: middle !important;
+    font-weight: 500 !important;
+    color: #241d3b !important;
+    cursor: pointer !important;
+}
+
+body:not(.dark) .content-wrapper form[action*="generalcall"] .form-group:has(input[name="call_type"]) label.radio-inline input[type="radio"] {
+    position: static !important;
+    margin: 0 !important;
+    width: 15px !important;
+    height: 15px !important;
+    flex-shrink: 0 !important;
+    accent-color: #603cd8 !important;
+}
+
+/* Postal Dispatch & Postal Receive Lists: Compact Reference No & Centered Action Column */
+body:not(.dark) .content-wrapper table.example:is([data-export-title*="Postal Dispatch" i], [data-export-title*="Postal Receive" i]) th:nth-child(2),
+body:not(.dark) .content-wrapper table.example:is([data-export-title*="Postal Dispatch" i], [data-export-title*="Postal Receive" i]) td:nth-child(2) {
+    width: 130px !important;
+    min-width: 115px !important;
+    max-width: 145px !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper table.example:is([data-export-title*="Postal Dispatch" i], [data-export-title*="Postal Receive" i]) th:last-child,
+body:not(.dark) .content-wrapper table.example:is([data-export-title*="Postal Dispatch" i], [data-export-title*="Postal Receive" i]) td:last-child {
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+/* Setup Front Office (visitorspurpose, complainttype, source, reference): Horizontal Tab Bar & Clean Table */
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-2 {
+    width: 100% !important;
+    float: none !important;
+    margin-bottom: 18px !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-2>.box.border0::before {
+    display: none !important;
+    content: none !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-2>.box.border0 {
+    display: block !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.12) !important;
+    border-left: 1px solid rgba(96, 60, 216, 0.12) !important;
+    border-radius: 14px !important;
+    padding: 0 14px !important;
+    margin-bottom: 0 !important;
+    box-shadow: 0 2px 10px rgba(64, 9, 126, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists li {
+    display: inline-flex !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists li a {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 13px 18px !important;
+    border-radius: 0 !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2.5px solid transparent !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists li a:hover {
+    background: rgba(96, 60, 216, 0.04) !important;
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists li a.active {
+    background: rgba(96, 60, 216, 0.06) !important;
+    color: #603cd8 !important;
+    border-bottom: 2.5px solid #603cd8 !important;
+    box-shadow: none !important;
+}
+
+@media (min-width: 992px) {
+    body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-4 {
+        width: 34% !important;
+    }
+
+    body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-6 {
+        width: 66% !important;
+    }
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists) table.example {
+    table-layout: fixed !important;
+    width: 100% !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists) table.example th:first-child,
+body:not(.dark) .content-wrapper .row:has(ul.tablists) table.example td:first-child {
+    width: 24% !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists) table.example th:nth-child(2),
+body:not(.dark) .content-wrapper .row:has(ul.tablists) table.example td:nth-child(2),
+body:not(.dark) .content-wrapper .row:has(ul.tablists) table.example td.mailbox-name {
+    width: auto !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists) table.example th:last-child,
+body:not(.dark) .content-wrapper .row:has(ul.tablists) table.example td:last-child,
+body:not(.dark) .content-wrapper .row:has(ul.tablists) table.example td.mailbox-date.pull-right {
+    float: none !important;
+    display: table-cell !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    width: 110px !important;
+    min-width: 110px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    vertical-align: middle !important;
+}
+
+/* Main Header: Uniform Squircle Action Icons & Pill Currency Switcher Button */
+body:not(.dark) .main-header .navbar .navbar-custom-menu {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+body:not(.dark) .main-header .navbar .currency-icon-list {
+    margin-right: 0 !important;
+}
+
+body:not(.dark) .main-header .navbar .currency-icon-list .bootstrap-select>.dropdown-toggle {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 10px 0 12px !important;
+    border-radius: 11px !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.16) !important;
+    box-shadow: 0 2px 6px rgba(64, 9, 126, 0.04) !important;
+    color: #3f3858 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    gap: 4px !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .main-header .navbar .currency-icon-list .bootstrap-select>.dropdown-toggle .filter-option {
+    padding-right: 0 !important;
+}
+
+body:not(.dark) .main-header .navbar .currency-icon-list .bootstrap-select>.dropdown-toggle .bs-caret {
+    display: none !important;
+}
+
+body:not(.dark) .main-header .navbar .currency-icon-list .bootstrap-select>.dropdown-toggle:hover,
+body:not(.dark) .main-header .navbar .currency-icon-list .bootstrap-select.open>.dropdown-toggle {
+    background: rgba(96, 60, 216, 0.06) !important;
+    border-color: rgba(96, 60, 216, 0.32) !important;
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li:not(.user-menu)>a,
+body:not(.dark) .main-header .navbar .headertopmenu>li:not(.user-menu):not(.header-session-item):not(.header-quicklinks-item)>a,
+body:not(.dark) .main-header .navbar .headertopmenu>li.header-session-item>a,
+body:not(.dark) .main-header .navbar .headertopmenu>li.header-quicklinks-item>a {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    border-radius: 11px !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.14) !important;
+    box-shadow: 0 2px 6px rgba(64, 9, 126, 0.04) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li:not(.user-menu)>a:hover,
+body:not(.dark) .main-header .navbar .headertopmenu>li:not(.user-menu):not(.header-session-item):not(.header-quicklinks-item)>a:hover,
+body:not(.dark) .main-header .navbar .headertopmenu>li:not(.user-menu):not(.header-session-item):not(.header-quicklinks-item).open>a,
+body:not(.dark) .main-header .navbar .headertopmenu>li:not(.user-menu).open>a,
+body:not(.dark) .main-header .navbar .headertopmenu>li.header-session-item>a:hover,
+body:not(.dark) .main-header .navbar .headertopmenu>li.header-quicklinks-item>a:hover,
+body:not(.dark) .main-header .navbar .headertopmenu>li.header-quicklinks-item.open>a {
+    background: #f8f6ff !important;
+    border-color: rgba(96, 60, 216, 0.3) !important;
+    box-shadow: 0 4px 12px rgba(96, 60, 216, 0.1) !important;
+    transform: translateY(-1px) !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li:not(.user-menu)>a svg {
+    display: block !important;
+    flex-shrink: 0 !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li:not(.user-menu)>a .total_chat_msg {
+    position: absolute !important;
+    top: -4px !important;
+    right: -4px !important;
+    font-size: 10px !important;
+    padding: 2px 5px !important;
+    line-height: 1 !important;
+}
+
+/* Current Session Modal (#sessionModal) */
+body:not(.dark) #sessionModal .modal-dialog {
+    width: 420px !important;
+    max-width: 92vw !important;
+}
+
+body:not(.dark) #sessionModal .modal-title {
+    white-space: nowrap !important;
+}
+
+body:not(.dark) #sessionModal .sessionmodal_body {
+    padding: 20px 22px !important;
+}
+
+body:not(.dark) #sessionModal .sessionmodal_body .form-group {
+    margin-bottom: 0 !important;
+}
+
+body:not(.dark) #sessionModal .modal-footer {
+    display: flex !important;
+    justify-content: flex-end !important;
+    padding: 14px 22px !important;
+}
+
+body:not(.dark) #sessionModal .modal-footer .col-md-12 {
+    width: auto !important;
+    padding: 0 !important;
+    float: none !important;
+}
+
+/* Calendar & To Do List Page (admin/calendar/events) */
+body:not(.dark) .content-wrapper #calendar {
+    font-family: inherit !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-toolbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    margin-bottom: 18px !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-toolbar::before,
+body:not(.dark) .content-wrapper #calendar .fc-toolbar::after {
+    display: none !important;
+    content: none !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-toolbar .fc-left {
+    order: 1 !important;
+    flex: 1 1 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-toolbar .fc-center {
+    order: 2 !important;
+    flex: 1 1 0 !important;
+    text-align: center !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-toolbar .fc-right {
+    order: 3 !important;
+    flex: 1 1 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-toolbar h2 {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+    margin: 0 !important;
+    letter-spacing: -0.2px !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-button {
+    height: 36px !important;
+    padding: 0 14px !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid rgba(96, 60, 216, 0.16) !important;
+    color: #4b4563 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    text-shadow: none !important;
+    box-shadow: 0 1px 4px rgba(64, 9, 126, 0.04) !important;
+    text-transform: capitalize !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-button:hover {
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+    border-color: rgba(96, 60, 216, 0.3) !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-button-group>.fc-button:first-child {
+    border-radius: 10px 0 0 10px !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-button-group>.fc-button:last-child {
+    border-radius: 0 10px 10px 0 !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-toolbar>.fc-left>.fc-today-button,
+body:not(.dark) .content-wrapper #calendar .fc-toolbar>.fc-right>.fc-button:not(.fc-button-group .fc-button) {
+    border-radius: 10px !important;
+    margin-left: 8px !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-button.fc-state-active,
+body:not(.dark) .content-wrapper #calendar .fc-today-button:not(.fc-state-disabled) {
+    background: rgba(96, 60, 216, 0.12) !important;
+    color: #603cd8 !important;
+    border-color: rgba(96, 60, 216, 0.32) !important;
+    box-shadow: none !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-button.fc-state-disabled {
+    opacity: 0.55 !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-view-container {
+    border: 1px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper #calendar table {
+    table-layout: fixed !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+
+/* Reset global purple table thead gradient & inner skeleton borders inside FullCalendar */
+body:not(.dark) .content-wrapper #calendar table thead,
+body:not(.dark) .content-wrapper #calendar table thead tr,
+body:not(.dark) .content-wrapper #calendar .fc-content-skeleton table,
+body:not(.dark) .content-wrapper #calendar .fc-content-skeleton table thead,
+body:not(.dark) .content-wrapper #calendar .fc-content-skeleton table tbody,
+body:not(.dark) .content-wrapper #calendar .fc-content-skeleton table tr,
+body:not(.dark) .content-wrapper #calendar .fc-content-skeleton table td,
+body:not(.dark) .content-wrapper #calendar .fc-content-skeleton table th,
+body:not(.dark) .content-wrapper #calendar .fc-helper-skeleton table td,
+body:not(.dark) .content-wrapper #calendar .fc-helper-skeleton table th {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-head-container {
+    border: none !important;
+    background: #f6f3fd !important;
+}
+
+body:not(.dark) .content-wrapper .box .box-body #calendar .fc-head-container table thead th.fc-day-header,
+body:not(.dark) .content-wrapper .box .box-body #calendar .fc-head-container table thead th.fc-day-header:first-child,
+body:not(.dark) .content-wrapper .box .box-body #calendar .fc-head-container table thead th.fc-day-header:last-child,
+body:not(.dark) .content-wrapper #calendar .fc-head-container table thead th.fc-day-header,
+body:not(.dark) .content-wrapper #calendar .fc-head-container table thead th.fc-day-header:first-child,
+body:not(.dark) .content-wrapper #calendar .fc-head-container table thead th.fc-day-header:last-child {
+    background: #f6f3fd !important;
+    background-image: none !important;
+    color: #603cd8 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.6px !important;
+    padding: 12px 6px !important;
+    text-align: center !important;
+    border: none !important;
+    border-bottom: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 0 !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-day-number {
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #3f3858 !important;
+    text-align: right !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-other-month .fc-day-number,
+body:not(.dark) .content-wrapper #calendar .fc-content-skeleton td.fc-past.fc-day-number,
+body:not(.dark) .content-wrapper #calendar .fc-content-skeleton td.fc-other-month.fc-day-number {
+    color: #9ca3af !important;
+    font-weight: 500 !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-bg table td.fc-day,
+body:not(.dark) .content-wrapper #calendar .fc-bg table tr:hover td.fc-day {
+    border: 1px solid rgba(96, 60, 216, 0.08) !important;
+    background: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-bg table td.fc-day.fc-past,
+body:not(.dark) .content-wrapper #calendar .fc-bg table tr:hover td.fc-day.fc-past {
+    background: #fafafa !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-bg table td.fc-today,
+body:not(.dark) .content-wrapper #calendar .fc-bg table tr:hover td.fc-today {
+    background: rgba(96, 60, 216, 0.06) !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-content-skeleton table tbody tr:hover td,
+body:not(.dark) .content-wrapper #calendar .fc-content-skeleton table tbody tr:hover th {
+    background: transparent !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-content-skeleton td.fc-today.fc-day-number {
+    color: #603cd8 !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .content-wrapper #calendar .fc-event {
+    border-radius: 6px !important;
+    padding: 3px 6px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    border: none !important;
+}
+
+/* To Do List Card on Calendar Page */
+body:not(.dark) .content-wrapper .row:has(#calendar)>.col-md-3 .box-tools .btn {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(#calendar)>.col-md-3 .media {
+    padding: 10px 16px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(96, 60, 216, 0.08) !important;
+}
+
+/* Header Pending Task Dropdown (.menuboxshadow) */
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow {
+    width: 320px !important;
+    min-width: 320px !important;
+    padding: 0 !important;
+    margin-top: 10px !important;
+    border: 1px solid rgba(96, 60, 216, 0.15) !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: 0 14px 36px rgba(64, 9, 126, 0.14) !important;
+    overflow: hidden !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow>li.todoview.ssnoti {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 14px 16px !important;
+    background: linear-gradient(180deg, #faf8ff 0%, #f5f2ff 100%) !important;
+    border-bottom: 1px solid rgba(96, 60, 216, 0.12) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    color: #241d3b !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow>li.todoview.ssnoti>a {
+    float: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    line-height: 1.2 !important;
+    padding: 6px 12px !important;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, #603cd8 0%, #8944e8 100%) !important;
+    color: #ffffff !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    box-shadow: 0 2px 8px rgba(96, 60, 216, 0.25) !important;
+    transition: all 0.2s ease !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow>li.todoview.ssnoti>a:hover {
+    opacity: 0.92 !important;
+    transform: translateY(-1px) !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist {
+    max-height: 240px !important;
+    overflow-y: auto !important;
+    padding: 6px 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist:empty {
+    padding: 22px 16px !important;
+    text-align: center !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist:empty::before {
+    content: "All caught up! No pending tasks." !important;
+    display: block !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: #7c7596 !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist>li {
+    padding: 10px 16px !important;
+    border-bottom: 1px solid rgba(96, 60, 216, 0.07) !important;
+    transition: background 0.15s ease !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist>li:hover {
+    background: #faf9ff !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist>li:last-child {
+    border-bottom: none !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist .checkbox {
+    margin: 0 !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist .checkbox label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: #3f3858 !important;
+    cursor: pointer !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.dropdown>ul.dropdown-menu.menuboxshadow ul.todolist .checkbox input[type="checkbox"] {
+    position: static !important;
+    margin: 0 !important;
+    width: 15px !important;
+    height: 15px !important;
+    accent-color: #603cd8 !important;
+}
+
+/* Header More Options Dropdown (.sm-drop-down) */
+body:not(.dark) .main-header .navbar .headertopmenu>li.ellipsis-px-3>ul.dropdown-menu.sm-drop-down {
+    width: 175px !important;
+    min-width: 175px !important;
+    padding: 6px !important;
+    margin-top: 10px !important;
+    border: 1px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: 0 12px 32px rgba(64, 9, 126, 0.12) !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.ellipsis-px-3>ul.dropdown-menu.sm-drop-down>li>a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 12px !important;
+    border-radius: 9px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #3f3858 !important;
+    transition: all 0.15s ease !important;
+}
+
+body:not(.dark) .main-header .navbar .headertopmenu>li.ellipsis-px-3>ul.dropdown-menu.sm-drop-down>li>a:hover {
+    background: #f5f3ff !important;
+    color: #603cd8 !important;
+}
+
+/* Collect Fees Student List (studentfee): Compact Section Column & Clean Action Button */
+body:not(.dark) .content-wrapper .box:has(form[action*="studentfee/search"]) table.student-list th:nth-child(2),
+body:not(.dark) .content-wrapper .box:has(form[action*="studentfee/search"]) table.student-list td:nth-child(2) {
+    width: 90px !important;
+    min-width: 80px !important;
+    max-width: 100px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="studentfee/search"]) table.student-list th:last-child,
+body:not(.dark) .content-wrapper .box:has(form[action*="studentfee/search"]) table.student-list td:last-child {
+    width: 130px !important;
+    min-width: 120px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(form[action*="studentfee/search"]) table.student-list td:last-child .btn,
+body:not(.dark) .content-wrapper .box:has(form[action*="studentfee/search"]) table.student-list td:last-child a.btn {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    padding: 6px 14px !important;
+    border-radius: 9px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    overflow: visible !important;
+}
+
+/* Student Fees Detail Page (studentfee/addfee) */
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header {
+    display: block !important;
+    width: 100% !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header::before,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header::after,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header>.row::before,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header>.row::after {
+    display: none !important;
+    content: none !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header>.row {
+    width: 100% !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header>.row>.col-md-4,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header>.row>.col-md-8 {
+    width: auto !important;
+    padding: 0 !important;
+    float: none !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border)>.box-header .box-title {
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border {
+    display: flex !important;
+    align-items: center !important;
+    gap: 20px !important;
+    padding: 14px 18px !important;
+    background: #faf9ff !important;
+    border: 1px solid rgba(96, 60, 216, 0.12) !important;
+    border-radius: 14px !important;
+    margin-bottom: 14px !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border>.col-md-2 {
+    width: auto !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border>.col-md-2 img.sfborder-img-shadow {
+    width: 96px !important;
+    height: 96px !important;
+    object-fit: cover !important;
+    border-radius: 12px !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border>.col-md-10 {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    padding: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border>.col-md-10>.row {
+    margin: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border table.table th,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border table.table td {
+    padding: 12px 16px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    height: auto !important;
+    vertical-align: middle !important;
+    text-align: left !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .sfborder-top-border table.table th:nth-child(3) {
+    border-left: 1px solid rgba(96, 60, 216, 0.1) !important;
+    padding-left: 20px !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) .table-responsive>h5.bolds {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 5px 14px !important;
+    border-radius: 20px !important;
+    background: rgba(96, 60, 216, 0.08) !important;
+    color: #603cd8 !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    margin: 0 0 12px 0 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) table.table-fixed-header thead th,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) table.table-fixed-header tbody td {
+    padding: 10px 7px !important;
+    font-size: 11.5px !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) table.table-fixed-header thead th {
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) table.table-fixed-header th:first-child,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) table.table-fixed-header td:first-child {
+    width: 34px !important;
+    min-width: 34px !important;
+    text-align: center !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) table.table-fixed-header th:last-child,
+body:not(.dark) .content-wrapper .box:has(.sfborder-top-border) table.table-fixed-header td:last-child {
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+/* Collect Fees Modals (#listCollectionModal & #myFeesModal) */
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .modal-body {
+    padding: 20px 24px !important;
+}
+
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:has(input[type="radio"]) {
+    padding-top: 0 !important;
+    margin-bottom: 16px !important;
+}
+
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:has(input[type="radio"])>label:first-child {
+    position: static !important;
+    display: block !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 0 8px 0 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #241d3b !important;
+}
+
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:has(input[type="radio"]) label.radio-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin: 4px 8px 4px 0 !important;
+    padding: 7px 13px !important;
+    border: 1px solid rgba(96, 60, 216, 0.16) !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: #3f3858 !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+}
+
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:has(input[type="radio"]) label.radio-inline:hover {
+    background: #faf8ff !important;
+    border-color: rgba(96, 60, 216, 0.35) !important;
+}
+
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:has(input[type="radio"]) label.radio-inline:has(input[type="radio"]:checked) {
+    background: #f5f3ff !important;
+    border-color: #603cd8 !important;
+    color: #603cd8 !important;
+    font-weight: 600 !important;
+}
+
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:has(input[type="radio"]) label.radio-inline input[type="radio"] {
+    position: static !important;
+    margin: 0 !important;
+    width: 15px !important;
+    height: 15px !important;
+    flex-shrink: 0 !important;
+    accent-color: #603cd8 !important;
+}
+
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group:not(:has(input[type="radio"])):has(input.form-control, textarea.form-control)>label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    color: #000000b8 !important;
+    background: #ffffff !important;
+    padding: 0 6px !important;
+    border-radius: 4px !important;
+}
+
+body:not(.dark) :is(#listCollectionModal, #myFeesModal) .form-group>label>small.req {
+    position: static !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    line-height: 1 !important;
+    font-size: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Search Due Fees (studentfee/feesearch): Notched Label & Height Match for Fees Group Custom Select */
+body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container) {
+    position: relative !important;
+    padding-top: 8px !important;
+}
+
+body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container)>label {
+    position: absolute !important;
+    top: 0 !important;
+    left: 16px !important;
+    z-index: 4 !important;
+    background: #ffffff !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: #000000b8 !important;
+    line-height: 1.2 !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container)>small.req {
+    display: none !important;
+}
+
+body:not(.dark) .content-wrapper .form-group:has(> #checkbox-dropdown-container)>label:has(+ small.req)::after {
+    content: " *" !important;
+    color: #e11d48 !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .content-wrapper .box:has(#checkbox-dropdown-container) {
+    overflow: visible !important;
+}
+
+body:not(.dark) .content-wrapper #checkbox-dropdown-container {
+    position: relative !important;
+}
+
+body:not(.dark) .content-wrapper #checkbox-dropdown-container .custom-select {
+    position: relative !important;
+    min-height: 42px !important;
+    height: 42px !important;
+    border: 1.5px solid rgba(96, 60, 216, 0.18) !important;
+    border-radius: 9px !important;
+    padding: 8px 36px 8px 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: #241d3b !important;
+    background-color: #ffffff !important;
+}
+
+body:not(.dark) .content-wrapper #checkbox-dropdown-container .custom-select:before {
+    top: 50% !important;
+    right: 14px !important;
+    transform: translateY(-50%) !important;
+    line-height: 1 !important;
+}
+
+body:not(.dark) .content-wrapper div#custom-select-option-box {
+    z-index: 999 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 6px !important;
+    margin-top: 4px !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.16) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 30px rgba(64, 9, 126, 0.12) !important;
+    max-height: 260px !important;
+    overflow-y: auto !important;
+}
+
+body:not(.dark) .content-wrapper div#custom-select-option-box .custom-select-option.checkbox {
+    margin: 2px 0 !important;
+    padding: 7px 10px !important;
+    border-radius: 8px !important;
+    transition: background 0.15s ease !important;
+}
+
+body:not(.dark) .content-wrapper div#custom-select-option-box .custom-select-option.checkbox:hover {
+    background: #f5f3ff !important;
+}
+
+body:not(.dark) .content-wrapper div#custom-select-option-box .custom-select-option.checkbox label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #241d3b !important;
+    cursor: pointer !important;
+}
+
+body:not(.dark) .content-wrapper div#custom-select-option-box .custom-select-option.checkbox:hover label {
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper div#custom-select-option-box .custom-select-option.checkbox input[type="checkbox"] {
+    position: static !important;
+    margin: 0 !important;
+    width: 15px !important;
+    height: 15px !important;
+    flex-shrink: 0 !important;
+    accent-color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper div#custom-select-option-box .custom-select-option.group_name {
+    padding: 8px 10px 4px !important;
+    margin: 4px 0 2px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    color: #603cd8 !important;
+    background: transparent !important;
+    border-top: 1px solid rgba(96, 60, 216, 0.08) !important;
+    cursor: default !important;
+}
+
+/* Fees Master List Table (admin/feemaster & edit): Aligned Inner Grid & Visible Action Column */
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1),
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:first-child,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) td:first-child,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:first-child,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] td:first-child {
+    width: 125px !important;
+    min-width: 120px !important;
+    white-space: normal !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2),
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) td:nth-child(2),
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2),
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] td:nth-child(2) {
+    display: table-cell !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .dt-column-title,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .dt-column-title {
+    display: block !important;
+    width: 100% !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 {
+    display: block !important;
+    min-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1>li,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1>li {
+    display: block !important;
+    min-width: 100% !important;
+    width: 100% !important;
+    padding: 5px 0 !important;
+    border-bottom: 1px solid rgba(96, 60, 216, 0.06) !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1>li:last-child,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1>li:last-child {
+    border-bottom: none !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row::before,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row::after,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row::before,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row::after,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row::before,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row::after,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row::before,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row::after {
+    display: none !important;
+    content: none !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 0.85fr) minmax(0, 0.85fr) minmax(0, 0.95fr) minmax(0, 0.65fr) minmax(0, 1.2fr) !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    min-width: 100% !important;
+    width: 100% !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row>div,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row>div,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row>div,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row>div {
+    width: auto !important;
+    float: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row>div>div,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row>div>div,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row>div>div,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row>div>div {
+    padding: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:nth-child(2) .row>div:last-child,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) ul.liststyle1 li .row>div:last-child,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:nth-child(2) .row>div:last-child,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] ul.liststyle1 li .row>div:last-child {
+    text-align: left !important;
+    white-space: nowrap !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) th:last-child,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) td:last-child,
+body:not(.dark) .content-wrapper .row:has(form[action*="feemaster"]) table:is(.ViewData, .example1) td.mailbox-date.pull-right,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] th:last-child,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] td:last-child,
+body:not(.dark) .content-wrapper table:is(.ViewData, .example1)[data-export-title*="Fees Master" i] td.mailbox-date.pull-right {
+    float: none !important;
+    display: table-cell !important;
+    width: 145px !important;
+    min-width: 145px !important;
+    padding-left: 12px !important;
+    padding-right: 14px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper .feemaster-actions-wrap {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+}
+
+body:not(.dark) .content-wrapper .feemaster-fee-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+
+body:not(.dark) .content-wrapper .feemaster-fee-action-row,
+body:not(.dark) .content-wrapper .feemaster-group-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+/* Fees Master Assign (admin/feemaster/assign): Remove Duplicate Tag Icon */
+body:not(.dark) .content-wrapper .box:has(form[action*="feemaster/assign"]) .box-title::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Fees Type List (admin/feetype & edit): Center-Aligned Action Column */
+body:not(.dark) .content-wrapper table.example[data-export-title*="Fees Type" i] th:last-child,
+body:not(.dark) .content-wrapper table.example[data-export-title*="Fees Type" i] td:last-child,
+body:not(.dark) .content-wrapper table.example[data-export-title*="Fees Type" i] td.mailbox-date.pull-right {
+    float: none !important;
+    display: table-cell !important;
+    width: 110px !important;
+    min-width: 110px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    vertical-align: middle !important;
 }

@@ -46,7 +46,7 @@ foreach ($subject_types as $subject_type_key => $subject_type_value) {
                                     <?php
 }
     ?>
-                                <div class="form-group"><br>
+                                <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('subject_code'); ?></label>
                                     <input id="category" name="code" placeholder="" type="text" class="form-control"  value="<?php echo set_value('code', $subject['code']); ?>" />
                                     <span class="text-danger"><?php echo form_error('code'); ?></span>

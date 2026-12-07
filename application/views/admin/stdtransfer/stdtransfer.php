@@ -111,7 +111,30 @@
                                <input type="hidden" class="section_promoted_post" name="section_promote_id" value="<?php echo $section_promoted_post; ?>" >
                                <input type="hidden" class="session_promoted_post" name="session_id" value="<?php echo $session_promoted_post; ?>" >                
                                 <div class="table-responsive">    
-                                    <table class="table table-striped">
+                                    <style>
+                                        .stdtransfer-table thead,
+                                        .stdtransfer-table thead tr {
+                                            background: linear-gradient(90deg, rgb(96, 60, 216) 0%, rgb(148, 69, 210) 50%, rgb(196, 78, 204) 100%) !important;
+                                            background-color: rgb(96, 60, 216) !important;
+                                        }
+                                        .stdtransfer-table thead th,
+                                        .stdtransfer-table thead td {
+                                            background: transparent !important;
+                                            background-color: transparent !important;
+                                            color: #ffffff !important;
+                                            font-size: 11.5px !important;
+                                            font-weight: 700 !important;
+                                            text-transform: uppercase !important;
+                                            letter-spacing: 0.55px !important;
+                                            padding: 13px 12px !important;
+                                            border: none !important;
+                                            white-space: nowrap !important;
+                                            vertical-align: middle !important;
+                                            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+                                            line-height: 1.35 !important;
+                                        }
+                                    </style>
+                                    <table class="table table-striped table-bordered table-hover stdtransfer-table">
                                         <tbody>
                                             <tr>
                                                 <th><input type="checkbox" name="checkAll"> </th>
