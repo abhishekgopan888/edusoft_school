@@ -51,7 +51,7 @@ $user_url      = $is_student_in ? site_url('user/user/dashboard') : site_url('si
             color: var(--theme-dark);
             background:
                 linear-gradient(180deg, rgba(123, 31, 162, 0.45) 0%, rgba(109, 40, 217, 0.35) 45%, rgba(246, 244, 251, 0.82) 100%),
-                url('<?php echo base_url('backend/usertemplate/assets/img/backgrounds/landing_student_bg.jpg'); ?>') center center / cover no-repeat fixed;
+                url('<?php echo base_url('backend/usertemplate/assets/img/backgrounds/landing_student_bg.jpg?v=2'); ?>') center center / cover no-repeat fixed;
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
         }
@@ -526,7 +526,7 @@ $user_url      = $is_student_in ? site_url('user/user/dashboard') : site_url('si
                 <div class="col-md-4 col-sm-12" style="display: flex;">
                     <div class="portal-card staff-card" style="width: 100%;">
                         <div class="portal-icon-box">
-                            <i class="fa fa-user-circle-o"></i>
+                            <i class="fa fa-briefcase"></i>
                         </div>
                         <span class="portal-role-tag">Administration &amp; Faculty</span>
                         <h2 class="portal-title" style="margin-bottom: 22px;">Staff</h2>
