@@ -452,10 +452,26 @@ class Routes extends Base
     {
         $this->_check_auth([], false);
 
-        $route_id        = $this->input->get('route_id') ?? $this->input->get('routeid') ?? $this->input->get('id');
-        $student_id      = $this->input->get('student_id') ?? $this->input->get('studentid');
-        $pickup_point_id = $this->input->get('pickup_point_id') ?? $this->input->get('pickuppointid');
-        $search          = $this->input->get('search') ?? $this->input->get('q');
+        $json_input = json_decode(file_get_contents('php://input'), true);
+        if (!is_array($json_input)) {
+            $json_input = [];
+        }
+
+        $route_id        = $this->input->get('route_id') ?? $this->input->get('routeid') ?? $this->input->get('id') ?? $this->input->post('route_id') ?? ($json_input['route_id'] ?? null);
+        $student_id      = $this->input->get('student_id') ?? $this->input->get('studentid') ?? $this->input->post('student_id') ?? ($json_input['student_id'] ?? null);
+        $pickup_point_id = $this->input->get('pickup_point_id') ?? $this->input->get('pickuppointid') ?? $this->input->post('pickup_point_id') ?? ($json_input['pickup_point_id'] ?? null);
+        $search          = $this->input->get('search') ?? $this->input->get('q') ?? $this->input->post('search') ?? ($json_input['search'] ?? null);
+
+        $raw_lat = $this->input->get('latitude') ?? $this->input->get('lat') ?? $this->input->get('current_latitude') ?? $this->input->post('latitude') ?? $this->input->post('lat') ?? ($json_input['latitude'] ?? $json_input['lat'] ?? null);
+        $raw_lng = $this->input->get('longitude') ?? $this->input->get('lng') ?? $this->input->get('lon') ?? $this->input->get('current_longitude') ?? $this->input->post('longitude') ?? $this->input->post('lng') ?? ($json_input['longitude'] ?? $json_input['lng'] ?? null);
+        $geofence_meters = (float)($this->input->get('geofence_meters') ?? $this->input->post('geofence_meters') ?? ($json_input['geofence_meters'] ?? 350));
+        if ($geofence_meters <= 0) {
+            $geofence_meters = 350.0;
+        }
+
+        $given_lat = ($raw_lat !== null && $raw_lat !== '' && is_numeric($raw_lat)) ? (float)$raw_lat : null;
+        $given_lng = ($raw_lng !== null && $raw_lng !== '' && is_numeric($raw_lng)) ? (float)$raw_lng : null;
+        $coordinate_source = ($given_lat !== null && $given_lng !== null) ? 'flutter_input' : 'none';
 
         // If route_id is missing and student_id is provided, resolve route_id from student
         if (empty($route_id) && !empty($student_id)) {
@@ -500,9 +516,10 @@ class Routes extends Base
         if ($this->db->table_exists('pickup_point') && $this->db->field_exists('latitude', 'pickup_point')) {
             $pp_rows = $this->db->select('id, latitude, longitude')->get('pickup_point')->result_array();
             foreach ($pp_rows as $pp) {
+                list($p_lat, $p_lng) = $this->_parse_lat_lng($pp['latitude'], $pp['longitude']);
                 $stop_coords[(int)$pp['id']] = [
-                    'latitude'  => is_numeric($pp['latitude']) ? (float)$pp['latitude'] : null,
-                    'longitude' => is_numeric($pp['longitude']) ? (float)$pp['longitude'] : null,
+                    'latitude'  => ($p_lat != 0.0 || $p_lng != 0.0) ? $p_lat : null,
+                    'longitude' => ($p_lat != 0.0 || $p_lng != 0.0) ? $p_lng : null,
                 ];
             }
         }
@@ -605,6 +622,124 @@ class Routes extends Base
                 'timeline' => []
             ];
         }
+
+        // Fallback to latest bus_locations if Flutter coordinates were not supplied
+        if (($given_lat === null || $given_lng === null) && !empty($response_data['route']['bus_id']) && $this->db->table_exists('bus_locations')) {
+            $latest_loc = $this->db->select('latitude, longitude')
+                ->from('bus_locations')
+                ->where('bus_id', (int)$response_data['route']['bus_id'])
+                ->order_by('id', 'DESC')
+                ->limit(1)
+                ->get()->row_array();
+            if ($latest_loc && is_numeric($latest_loc['latitude']) && is_numeric($latest_loc['longitude'])) {
+                $given_lat = (float)$latest_loc['latitude'];
+                $given_lng = (float)$latest_loc['longitude'];
+                $coordinate_source = 'bus_locations';
+            }
+        }
+
+        // Build route stop timeline & compare against given coordinates
+        $route_timeline = [];
+        $nearest_idx = null;
+        $nearest_dist_m = null;
+        $matched_stop = null;
+
+        if (!empty($route_id) && $this->db->table_exists('route_pickup_point') && $this->db->table_exists('pickup_point')) {
+            $has_order_num  = $this->db->field_exists('order_number', 'route_pickup_point');
+            $has_point_type = $this->db->field_exists('point_type', 'route_pickup_point');
+            $has_lat        = $this->db->field_exists('latitude', 'pickup_point');
+            $has_lng        = $this->db->field_exists('longitude', 'pickup_point');
+
+            $select_cols = 'rpp.id as route_pickup_point_id, rpp.pickup_point_id, pp.name as stop_name, rpp.pickup_time';
+            if ($has_order_num) {
+                $select_cols .= ', rpp.order_number';
+            }
+            if ($has_point_type) {
+                $select_cols .= ', rpp.point_type';
+            }
+            if ($has_lat && $has_lng) {
+                $select_cols .= ', pp.latitude, pp.longitude';
+            }
+
+            $this->db->select($select_cols)
+                ->from('route_pickup_point rpp')
+                ->join('pickup_point pp', 'pp.id = rpp.pickup_point_id', 'left')
+                ->where('rpp.transport_route_id', (int)$route_id);
+            if ($has_order_num) {
+                $this->db->order_by('rpp.order_number', 'ASC');
+            }
+            $stops_rows = $this->db->order_by('rpp.id', 'ASC')->get()->result_array();
+
+            foreach ($stops_rows as $idx => $sp) {
+                list($s_lat, $s_lng) = $this->_parse_lat_lng($sp['latitude'] ?? null, $sp['longitude'] ?? null);
+                $has_stop_coords = ($s_lat != 0.0 || $s_lng != 0.0);
+
+                $dist_km = null;
+                $dist_m  = null;
+                $is_match = false;
+                $eta_minutes = ($idx + 1) * 5;
+
+                if ($given_lat !== null && $given_lng !== null && $has_stop_coords) {
+                    $dist_km = round($this->_calculate_distance_km($given_lat, $given_lng, $s_lat, $s_lng), 3);
+                    $dist_m  = round($dist_km * 1000, 1);
+                    $eta_minutes = $dist_m <= $geofence_meters ? 0 : (int)ceil(($dist_km / 30.0) * 60);
+                    $is_match = ($dist_m <= $geofence_meters);
+
+                    if ($nearest_dist_m === null || $dist_m < $nearest_dist_m) {
+                        $nearest_dist_m = $dist_m;
+                        $nearest_idx = $idx;
+                    }
+                }
+
+                $route_timeline[] = [
+                    'stop_order'                  => !empty($sp['order_number']) ? (float)$sp['order_number'] : ($idx + 1),
+                    'route_pickup_point_id'       => (int)$sp['route_pickup_point_id'],
+                    'pickup_point_id'             => !empty($sp['pickup_point_id']) ? (int)$sp['pickup_point_id'] : null,
+                    'stop_name'                   => (string)$sp['stop_name'],
+                    'point_type'                  => !empty($sp['point_type']) ? $sp['point_type'] : 'stop',
+                    'pickup_time'                 => !empty($sp['pickup_time']) ? date('h:i A', strtotime($sp['pickup_time'])) : null,
+                    'latitude'                    => $has_stop_coords ? $s_lat : null,
+                    'longitude'                   => $has_stop_coords ? $s_lng : null,
+                    'distance_km'                 => $dist_km,
+                    'distance_meters'             => $dist_m,
+                    'is_current_coordinate_match' => $is_match,
+                    'eta_minutes'                 => $eta_minutes,
+                    'stop_status'                 => 'upcoming',
+                ];
+            }
+
+            if ($nearest_idx !== null) {
+                foreach ($route_timeline as $idx => &$rt_item) {
+                    if ($idx < $nearest_idx) {
+                        $rt_item['stop_status'] = 'completed';
+                    } elseif ($idx === $nearest_idx) {
+                        $rt_item['stop_status'] = 'current';
+                        if ($rt_item['is_current_coordinate_match']) {
+                            $matched_stop = $rt_item;
+                        }
+                    } else {
+                        $rt_item['stop_status'] = 'upcoming';
+                    }
+                }
+                unset($rt_item);
+            }
+        }
+
+        $timeline_started = ($given_lat !== null && $given_lng !== null && !empty($route_timeline));
+        $is_on_route      = ($matched_stop !== null || ($nearest_dist_m !== null && $nearest_dist_m <= 5000));
+
+        $response_data['coordinate_comparison'] = [
+            'coordinate_source'       => $coordinate_source,
+            'given_latitude'          => $given_lat,
+            'given_longitude'         => $given_lng,
+            'geofence_meters'         => $geofence_meters,
+            'timeline_started'        => $timeline_started,
+            'is_on_route'             => $is_on_route,
+            'matched_stop'            => $matched_stop,
+            'nearest_stop'            => ($nearest_idx !== null && isset($route_timeline[$nearest_idx])) ? $route_timeline[$nearest_idx] : null,
+            'nearest_distance_meters' => $nearest_dist_m,
+        ];
+        $response_data['route_timeline'] = $route_timeline;
 
         $this->_success('Student timeline history retrieved successfully', $response_data);
     }
