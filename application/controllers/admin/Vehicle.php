@@ -47,15 +47,30 @@ class Vehicle extends Admin_Controller
             access_denied();
         }
         $this->form_validation->set_rules('vehicle_no', $this->lang->line('vehicle_number'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('vehicle_model', $this->lang->line('vehicle_model'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('manufacture_year', $this->lang->line('year_made'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('registration_number', $this->lang->line('registration_number'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('chasis_number', $this->lang->line('chasis_number'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('max_seating_capacity', $this->lang->line('max_seating_capacity'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('status', 'Status', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('note', $this->lang->line('note'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('documents', $this->lang->line('documents'), 'callback_handle_upload');
 
         $storage_array = "documents";
         $this->form_validation->set_rules('documents', $this->lang->line('storage'), "callback_validateCanUploadFile[$storage_array]");
-    
-        if ($this->form_validation->run() == false) {
+
+        $missing_doc = empty($_FILES['documents']['name']);
+        if ($this->form_validation->run() == false || $missing_doc) {
             $msg = array(
-                'vehicle_no' => form_error('vehicle_no'),
-                'documents'  => form_error('documents'),
+                'vehicle_no'           => form_error('vehicle_no'),
+                'vehicle_model'        => form_error('vehicle_model'),
+                'manufacture_year'     => form_error('manufacture_year'),
+                'registration_number'  => form_error('registration_number'),
+                'chasis_number'        => form_error('chasis_number'),
+                'max_seating_capacity' => form_error('max_seating_capacity'),
+                'status'               => form_error('status'),
+                'note'                 => form_error('note'),
+                'documents'            => form_error('documents') ?: ($missing_doc ? '<p>' . $this->lang->line('documents') . ' field is required.</p>' : ''),
             );
 
             $array = array('status' => 'fail', 'error' => $msg, 'message' => '');
@@ -113,6 +128,13 @@ class Vehicle extends Admin_Controller
         }
         
         $this->form_validation->set_rules('vehicle_no', $this->lang->line('vehicle_number'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('vehicle_model', $this->lang->line('vehicle_model'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('manufacture_year', $this->lang->line('year_made'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('registration_number', $this->lang->line('registration_number'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('chasis_number', $this->lang->line('chasis_number'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('max_seating_capacity', $this->lang->line('max_seating_capacity'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('status', 'Status', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('note', $this->lang->line('note'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('documents', $this->lang->line('documents'), 'callback_handle_upload');
         $storage_array = "documents";
         $this->form_validation->set_rules('documents', $this->lang->line('storage'), "callback_validateCanUploadFile[$storage_array]");
@@ -120,10 +142,18 @@ class Vehicle extends Admin_Controller
         $id        =    $this->input->post('id');
         $vehicle   =    $this->vehicle_model->get($id);       
         
-        if ($this->form_validation->run() == false) {
+        $missing_doc = ($vehicle && empty($vehicle->documents) && empty($_FILES['documents']['name']));
+        if ($this->form_validation->run() == false || $missing_doc) {
             $msg = array(
-                'vehicle_no' => form_error('vehicle_no'),
-                'documents'  => form_error('documents'),
+                'vehicle_no'           => form_error('vehicle_no'),
+                'vehicle_model'        => form_error('vehicle_model'),
+                'manufacture_year'     => form_error('manufacture_year'),
+                'registration_number'  => form_error('registration_number'),
+                'chasis_number'        => form_error('chasis_number'),
+                'max_seating_capacity' => form_error('max_seating_capacity'),
+                'status'               => form_error('status'),
+                'note'                 => form_error('note'),
+                'documents'            => form_error('documents') ?: ($missing_doc ? '<p>' . $this->lang->line('documents') . ' field is required.</p>' : ''),
             );
 
             $array = array('status' => 'fail', 'error' => $msg, 'message' => '');

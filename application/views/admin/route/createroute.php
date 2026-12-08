@@ -181,8 +181,17 @@ if ($this->rbac->hasPrivilege('routes', 'can_add')) {
                                                     <td class="mailbox-name">
                                                         <?php
                                                         if (!empty($data['between_stops_array'])) {
+                                                            $total_between = count($data['between_stops_array']);
                                                             foreach ($data['between_stops_array'] as $b_idx => $b_name) {
+                                                                if ($b_idx === 3) {
+                                                                    echo '<span class="extra-between-stops" style="display:none;">';
+                                                                }
                                                                 echo '<span class="label label-info" style="display:inline-block; margin:2px 2px; font-weight:normal; font-size:11px;" data-toggle="tooltip" title="' . htmlspecialchars($b_name) . '"><i class="fa fa-map-pin"></i> ' . ($b_idx + 1) . '. ' . htmlspecialchars($shortStopName($b_name)) . '</span> ';
+                                                            }
+                                                            if ($total_between > 3) {
+                                                                $extra_count = $total_between - 3;
+                                                                echo '</span>';
+                                                                echo '<button type="button" class="btn btn-xs btn-default btn-toggle-stops" data-extra="' . $extra_count . '" style="margin:2px; font-size:11px; border-radius:10px; border-color:#d8b4fe; color:#7c3aed; background:#faf5ff;"><i class="fa fa-plus"></i> Read More (+' . $extra_count . ')</button>';
                                                             }
                                                         } elseif (!empty($data['between_stops_names'])) {
                                                             echo '<span data-toggle="tooltip" title="' . htmlspecialchars($data['between_stops_names']) . '">' . htmlspecialchars($shortStopName($data['between_stops_names'])) . '</span>';
@@ -287,6 +296,19 @@ if ($this->rbac->hasPrivilege('routes', 'can_add')) {
 
         return true;
     }
+
+    $(document).on('click', '.btn-toggle-stops', function () {
+        var $btn = $(this);
+        var $extra = $btn.siblings('.extra-between-stops');
+        var count = $btn.data('extra');
+        if ($extra.is(':visible')) {
+            $extra.hide();
+            $btn.html('<i class="fa fa-plus"></i> Read More (+' + count + ')');
+        } else {
+            $extra.show();
+            $btn.html('<i class="fa fa-minus"></i> Show Less');
+        }
+    });
 </script>
 
 <?php $this->load->view('admin/route/_pickup_modal'); ?>

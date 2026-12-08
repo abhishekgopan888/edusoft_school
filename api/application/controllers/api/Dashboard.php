@@ -209,11 +209,8 @@ class Dashboard extends CI_Controller
             $ss_id = !empty($st['student_session_id']) ? (int)$st['student_session_id'] : $s_id;
 
             $b_status = ($is_today && !empty($st['boarding_status'])) ? strtolower(trim($st['boarding_status'])) : 'pending';
-            if (isset($boarding_point_map[$s_id])) {
-                $bp_st = $boarding_point_map[$s_id];
-                if (in_array($bp_st, ['boarded', 'dropped', 'pending'], true)) {
-                    $b_status = $bp_st;
-                }
+            if (in_array($b_status, ['deboarded', 'drop'], true)) {
+                $b_status = 'dropped';
             }
             if (isset($attendance_map[$ss_id])) {
                 $att_type = (int)$attendance_map[$ss_id]['attendence_type_id'];
@@ -221,6 +218,17 @@ class Dashboard extends CI_Controller
                     $b_status = 'boarded';
                 } elseif ($att_type === 6 || (isset($attendance_map[$ss_id]['remark']) && strpos(strtolower($attendance_map[$ss_id]['remark']), 'drop') !== false)) {
                     $b_status = 'dropped';
+                }
+            }
+            // Live boarding_point event for this date takes highest precedence
+            if (isset($boarding_point_map[$s_id])) {
+                $bp_st = $boarding_point_map[$s_id];
+                if (in_array($bp_st, ['deboarded', 'drop', 'dropped'], true)) {
+                    $b_status = 'dropped';
+                } elseif (in_array($bp_st, ['board', 'boarded'], true)) {
+                    $b_status = 'boarded';
+                } elseif ($bp_st === 'pending') {
+                    $b_status = 'pending';
                 }
             }
 
