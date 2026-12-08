@@ -59,6 +59,18 @@ class Dashboard extends CI_Controller
         ]
     ];
 
+    public function __construct()
+    {
+        parent::__construct();
+        $this->load->database();
+        if ($this->db->table_exists('sch_settings')) {
+            $row = $this->db->select('timezone')->limit(1)->get('sch_settings')->row();
+            if (!empty($row->timezone)) {
+                date_default_timezone_set($row->timezone);
+            }
+        }
+    }
+
     private $valid_keys = [
         'dashboard-api-secret-key-2026',
         'system-admin-api-key-2026'
@@ -153,7 +165,6 @@ class Dashboard extends CI_Controller
             $bp_records = $this->db->select('studentid, status')
                                    ->from('boarding_point')
                                    ->where('DATE(timestamp)', $date)
-                                   ->order_by('timestamp', 'DESC')
                                    ->order_by('id', 'DESC')
                                    ->get()->result_array();
             foreach ($bp_records as $bp) {

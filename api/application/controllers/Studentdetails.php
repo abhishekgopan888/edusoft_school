@@ -69,13 +69,6 @@ class Studentdetails extends CI_Controller
         $section_id = $this->input->get('section_id');
         $limit = $this->input->get('limit') ? (int) $this->input->get('limit') : 100;
 
-        $summary = [
-            'total' => (int) $this->db->where('is_active', 'yes')->count_all_results('students'),
-            'boarded' => (int) $this->db->where('is_active', 'yes')->where('boarding_status', 'Boarded')->count_all_results('students'),
-            'dropped' => (int) $this->db->where('is_active', 'yes')->where('boarding_status', 'Dropped')->count_all_results('students'),
-            'pending' => (int) $this->db->where('is_active', 'yes')->group_start()->where('boarding_status', 'Pending')->or_where('boarding_status IS NULL')->or_where("boarding_status = ''")->group_end()->count_all_results('students')
-        ];
-
         $this->db->select('students.id, students.admission_no, students.roll_no, students.firstname, students.lastname, students.gender, students.dob, students.mobileno, students.email, students.current_address, students.guardian_name, students.guardian_phone, COALESCE(NULLIF(students.boarding_status, ""), "Pending") as boarding_status, classes.class, sections.section')
             ->from('students')
             ->join('student_session', 'student_session.student_id = students.id', 'left')
@@ -86,16 +79,70 @@ class Studentdetails extends CI_Controller
             $this->db->where('student_session.class_id', $class_id);
         if (!empty($section_id))
             $this->db->where('student_session.section_id', $section_id);
+        $this->db->group_by('students.id');
 
         $students = $this->db->limit($limit)->get()->result_array();
 
+        // Sync today's latest boarding_point status so Boarded -> Dropped always reflects immediately
+        $bp_today = [];
+        if ($this->db->table_exists('boarding_point')) {
+            $bp_rows = $this->db->select('studentid, status, timestamp')
+                ->from('boarding_point')
+                ->where('DATE(timestamp)', date('Y-m-d'))
+                ->order_by('id', 'DESC')
+                ->get()->result_array();
+            foreach ($bp_rows as $bp) {
+                $bp_sid = (int)$bp['studentid'];
+                if (!isset($bp_today[$bp_sid]) && !empty($bp['status'])) {
+                    $st_l = strtolower(trim($bp['status']));
+                    if (in_array($st_l, ['dropped', 'deboarded', 'drop'], true)) {
+                        $bp_today[$bp_sid] = 'Dropped';
+                    } elseif (in_array($st_l, ['boarded', 'board'], true)) {
+                        $bp_today[$bp_sid] = 'Boarded';
+                    } elseif ($st_l === 'pending') {
+                        $bp_today[$bp_sid] = 'Pending';
+                    }
+                }
+            }
+        }
+
+        $summary = [
+            'total'   => count($students),
+            'boarded' => 0,
+            'dropped' => 0,
+            'pending' => 0,
+        ];
+
         foreach ($students as &$s) {
+            $sid = (int)$s['id'];
+            if (isset($bp_today[$sid])) {
+                $s['boarding_status'] = $bp_today[$sid];
+            } else {
+                $st_l = strtolower(trim((string)$s['boarding_status']));
+                if (in_array($st_l, ['dropped', 'deboarded', 'drop'], true)) {
+                    $s['boarding_status'] = 'Dropped';
+                } elseif (in_array($st_l, ['boarded', 'board'], true)) {
+                    $s['boarding_status'] = 'Boarded';
+                } else {
+                    $s['boarding_status'] = 'Pending';
+                }
+            }
+
+            if ($s['boarding_status'] === 'Boarded') {
+                $summary['boarded']++;
+            } elseif ($s['boarding_status'] === 'Dropped') {
+                $summary['dropped']++;
+            } else {
+                $summary['pending']++;
+            }
+
             $s['full_name'] = trim($s['firstname'] . ' ' . $s['lastname']);
             $s['phone_number'] = !empty($s['mobileno']) ? $s['mobileno'] : '';
             $s['address'] = $s['current_address'];
             $s['grade'] = !empty($s['class']) ? ('Grade ' . $s['class'] . ($s['section'] ? ' ' . $s['section'] : '')) : '';
             unset($s['status']);
         }
+        unset($s);
 
         $payload = [
             'message' => 'Students list retrieved successfully',

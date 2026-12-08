@@ -1835,7 +1835,6 @@ class Routes extends Base
             $bp_rows = $this->db->select('studentid, status')
                 ->from('boarding_point')
                 ->where('DATE(timestamp)', $today)
-                ->order_by('timestamp', 'DESC')
                 ->order_by('id', 'DESC')
                 ->get()->result_array();
             foreach ($bp_rows as $bp) {
@@ -1954,7 +1953,7 @@ class Routes extends Base
                 $this->db->where('DATE(bp.timestamp) <=', date('Y-m-d', strtotime($date_to)));
             }
 
-            $this->db->order_by('bp.timestamp', 'DESC');
+            $this->db->order_by('bp.id', 'DESC');
             $bp_records = $this->db->get()->result_array();
         }
 
@@ -2095,7 +2094,17 @@ class Routes extends Base
                             $bp_attender = $rec['attender_name'];
                         }
                     }
-                    $bp_status = ucfirst($student_bp[0]['status']);
+                    $latest_st = strtolower(trim((string)$student_bp[0]['status']));
+                    if (in_array($latest_st, ['dropped', 'deboarded', 'drop'], true)) {
+                        $bp_status = 'Dropped';
+                    } elseif (in_array($latest_st, ['boarded', 'board'], true)) {
+                        $bp_status = 'Boarded';
+                    } else {
+                        $bp_status = ucfirst($latest_st);
+                    }
+                    if (!empty($dropped_time) && $bp_status === 'Boarded' && (empty($boarded_time) || strtotime($dropped_time) >= strtotime($boarded_time))) {
+                        $bp_status = 'Dropped';
+                    }
                 }
 
                 if (empty($bp_status)) {

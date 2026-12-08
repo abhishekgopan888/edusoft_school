@@ -163,7 +163,8 @@ class Boardingpoint extends CI_Controller
 
         if ($insert_id) {
             // Also keep students.boarding_status in sync
-            $this->db->where('id', $studentid)->update('students', ['boarding_status' => ucfirst($status)]);
+            $normalized_student_status = in_array(strtolower($status), ['dropped', 'deboarded', 'drop'], true) ? 'Dropped' : ucfirst($status);
+            $this->db->where('id', $studentid)->update('students', ['boarding_status' => $normalized_student_status]);
 
             $this->_success('Boarding record added successfully', ['id' => $insert_id], 201);
         } else {
@@ -253,7 +254,8 @@ class Boardingpoint extends CI_Controller
 
         // Also keep students.boarding_status in sync
         if (!empty($sid)) {
-            $this->db->where('id', $sid)->update('students', ['boarding_status' => ucfirst($status)]);
+            $normalized_student_status = in_array(strtolower($status), ['dropped', 'deboarded', 'drop'], true) ? 'Dropped' : ucfirst($status);
+            $this->db->where('id', $sid)->update('students', ['boarding_status' => $normalized_student_status]);
         }
 
         $updated_record = $this->boardingpoint_model->get($target_id);

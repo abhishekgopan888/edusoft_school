@@ -79,14 +79,16 @@ class Boardingpoint extends CI_Controller
         $route_id = $this->input->get('route_id') ?? $this->input->get('routeid');
 
         $filters = array_filter([
-            'route_id'   => $route_id,
-            'status'     => $this->input->get('status'),
-            'busid'      => $this->input->get('busid'),
+            'route_id' => $route_id,
+            'status' => $this->input->get('status'),
+            'busid' => $this->input->get('busid'),
             'attenderid' => $this->input->get('attenderid'),
-            'studentid'  => $this->input->get('studentid'),
-            'date'       => $this->input->get('date'),
-            'search'     => $this->input->get('search')
-        ], function($v) { return $v !== null && $v !== ''; });
+            'studentid' => $this->input->get('studentid'),
+            'date' => $this->input->get('date'),
+            'search' => $this->input->get('search')
+        ], function ($v) {
+            return $v !== null && $v !== '';
+        });
 
         $records = $this->boardingpoint_model->get(null, $filters);
         $this->_success('Boarding records retrieved successfully', $records);
@@ -118,10 +120,10 @@ class Boardingpoint extends CI_Controller
             $input = $this->input->post();
         }
 
-        $studentid  = isset($input['studentid']) ? $input['studentid'] : null;
-        $busid      = isset($input['busid']) ? $input['busid'] : null;
+        $studentid = isset($input['studentid']) ? $input['studentid'] : null;
+        $busid = isset($input['busid']) ? $input['busid'] : null;
         $attenderid = isset($input['attenderid']) ? $input['attenderid'] : null;
-        $status     = isset($input['status']) ? strtolower(trim($input['status'])) : 'pending';
+        $status = isset($input['status']) ? strtolower(trim($input['status'])) : 'pending';
 
         if (empty($studentid) || empty($attenderid)) {
             $this->_error('Required fields missing: studentid, attenderid', 400);
@@ -138,12 +140,12 @@ class Boardingpoint extends CI_Controller
                 ->limit(1);
             $veh_row = $this->db->get()->row_array();
             if ($veh_row && !empty($veh_row['vehicle_id'])) {
-                $busid = (int)$veh_row['vehicle_id'];
+                $busid = (int) $veh_row['vehicle_id'];
             } else {
                 $busid = 0;
             }
         } else {
-            $busid = (int)$busid;
+            $busid = (int) $busid;
         }
 
         $allowed_statuses = ['pending', 'boarded', 'deboarded', 'dropped'];
@@ -153,17 +155,18 @@ class Boardingpoint extends CI_Controller
         }
 
         $data = [
-            'studentid'  => (int)$studentid,
-            'busid'      => (int)$busid,
-            'attenderid' => (int)$attenderid,
-            'status'     => $status
+            'studentid' => (int) $studentid,
+            'busid' => (int) $busid,
+            'attenderid' => (int) $attenderid,
+            'status' => $status
         ];
 
         $insert_id = $this->boardingpoint_model->add($data);
 
         if ($insert_id) {
             // Also keep students.boarding_status in sync
-            $this->db->where('id', $studentid)->update('students', ['boarding_status' => ucfirst($status)]);
+            $normalized_student_status = in_array(strtolower($status), ['dropped', 'deboarded', 'drop'], true) ? 'Dropped' : ucfirst($status);
+            $this->db->where('id', $studentid)->update('students', ['boarding_status' => $normalized_student_status]);
 
             $this->_success('Boarding record added successfully', ['id' => $insert_id], 201);
         } else {
@@ -179,9 +182,9 @@ class Boardingpoint extends CI_Controller
             $input = $this->input->post();
         }
 
-        $id        = isset($input['id']) ? $input['id'] : null;
+        $id = isset($input['id']) ? $input['id'] : null;
         $studentid = isset($input['studentid']) ? $input['studentid'] : null;
-        $status    = isset($input['status']) ? strtolower(trim($input['status'])) : null;
+        $status = isset($input['status']) ? strtolower(trim($input['status'])) : null;
 
         if (empty($status)) {
             $this->_error('Status is required', 400);
@@ -200,25 +203,25 @@ class Boardingpoint extends CI_Controller
                 $this->_error('Boarding record not found', 404);
                 return;
             }
-            $sid = !empty($record['studentid']) ? (int)$record['studentid'] : (int)$studentid;
+            $sid = !empty($record['studentid']) ? (int) $record['studentid'] : (int) $studentid;
             $update_data = [
-                'id'     => (int)$record['id'],
+                'id' => (int) $record['id'],
                 'status' => $status
             ];
             if (isset($input['busid'])) {
-                $update_data['busid'] = !empty($input['busid']) ? (int)$input['busid'] : 0;
+                $update_data['busid'] = !empty($input['busid']) ? (int) $input['busid'] : 0;
             }
             if (isset($input['attenderid'])) {
-                $update_data['attenderid'] = !empty($input['attenderid']) ? (int)$input['attenderid'] : 0;
+                $update_data['attenderid'] = !empty($input['attenderid']) ? (int) $input['attenderid'] : 0;
             }
             $target_id = $this->boardingpoint_model->add($update_data);
         } elseif (!empty($studentid)) {
             $records = $this->boardingpoint_model->get(null, ['studentid' => $studentid]);
-            $record  = !empty($records) ? $records[0] : null;
-            $sid     = (int)$studentid;
+            $record = !empty($records) ? $records[0] : null;
+            $sid = (int) $studentid;
 
-            $busid = isset($input['busid']) ? (int)$input['busid'] : (!empty($record['busid']) ? (int)$record['busid'] : 0);
-            $attenderid = isset($input['attenderid']) ? (int)$input['attenderid'] : (!empty($record['attenderid']) ? (int)$record['attenderid'] : 0);
+            $busid = isset($input['busid']) ? (int) $input['busid'] : (!empty($record['busid']) ? (int) $record['busid'] : 0);
+            $attenderid = isset($input['attenderid']) ? (int) $input['attenderid'] : (!empty($record['attenderid']) ? (int) $record['attenderid'] : 0);
 
             if ($busid === 0 || $attenderid === 0) {
                 $vr = $this->db->select('vr.vehicle_id, vr.attender_id')
@@ -230,21 +233,21 @@ class Boardingpoint extends CI_Controller
                     ->get()->row_array();
                 if ($vr) {
                     if ($busid === 0 && !empty($vr['vehicle_id'])) {
-                        $busid = (int)$vr['vehicle_id'];
+                        $busid = (int) $vr['vehicle_id'];
                     }
                     if ($attenderid === 0 && !empty($vr['attender_id'])) {
-                        $attenderid = (int)$vr['attender_id'];
+                        $attenderid = (int) $vr['attender_id'];
                     }
                 }
             }
 
             // Insert new boarding/dropping event so timestamps for boarded and dropped are both preserved
             $target_id = $this->boardingpoint_model->add([
-                'studentid'  => $sid,
-                'busid'      => $busid,
+                'studentid' => $sid,
+                'busid' => $busid,
                 'attenderid' => $attenderid,
-                'status'     => $status,
-                'timestamp'  => date('Y-m-d H:i:s')
+                'status' => $status,
+                'timestamp' => date('Y-m-d H:i:s')
             ]);
         } else {
             $this->_error('Either Boarding record ID or studentid is required', 400);
@@ -253,7 +256,8 @@ class Boardingpoint extends CI_Controller
 
         // Also keep students.boarding_status in sync
         if (!empty($sid)) {
-            $this->db->where('id', $sid)->update('students', ['boarding_status' => ucfirst($status)]);
+            $normalized_student_status = in_array(strtolower($status), ['dropped', 'deboarded', 'drop'], true) ? 'Dropped' : ucfirst($status);
+            $this->db->where('id', $sid)->update('students', ['boarding_status' => $normalized_student_status]);
         }
 
         $updated_record = $this->boardingpoint_model->get($target_id);
