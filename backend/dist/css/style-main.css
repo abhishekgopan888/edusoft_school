@@ -40528,7 +40528,7 @@ body:not(.dark) .main-sidebar .sidebar-menu>li.menu-open,
 body:not(.dark) #alert2 .sidebar-menu>li:hover,
 body:not(.dark) #alert2 .sidebar-menu>li.active,
 body:not(.dark) #alert2 .sidebar-menu>li.menu-open {
-    border-bottom: none !important;
+    border-bottom: 1px solid transparent !important;
 }
 
 body:not(.dark) .main-sidebar .sidebar-menu>li>a,
