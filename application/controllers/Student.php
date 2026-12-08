@@ -1955,6 +1955,58 @@ class Student extends Admin_Controller
         return array('success' => true, 'message' => '');
     }
 
+    private function send_external_student_update($payload, $base_url = 'http://43.205.138.36:8000')
+    {
+        if (!function_exists('curl_init')) {
+            return array('success' => false, 'message' => 'cURL is not enabled');
+        }
+
+        $endpoints = [
+            [
+                'url' => rtrim($base_url, '/') . '/api/v1/edusoft/update-student',
+                'key' => 'edusoft-external-secret-key-2024',
+            ],
+            [
+                'url' => rtrim($base_url, '/') . '/api/v1/update-student',
+                'key' => 'miki-external-secret-key-2024',
+            ],
+        ];
+
+        $last_error = '';
+        foreach ($endpoints as $ep) {
+            $ch = curl_init($ep['url']);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                'X-API-Key: ' . $ep['key'],
+                'Content-Type: application/json'
+            ]);
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 12);
+            curl_setopt($ch, CURLOPT_FAILONERROR, false);
+
+            $body = curl_exec($ch);
+            $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $errno = curl_errno($ch);
+            $err = curl_error($ch);
+            curl_close($ch);
+
+            if (!$errno && $body !== false && $code >= 200 && $code < 300) {
+                log_message('debug', 'External student update synced (' . $ep['url'] . '): ' . $body);
+                return array('success' => true, 'message' => '');
+            }
+
+            $last_error = $errno ? $err : ('HTTP ' . $code . ' - ' . $body);
+            if ($code !== 404 && $code !== 405) {
+                break;
+            }
+        }
+
+        log_message('error', 'External student update failed: ' . $last_error);
+        return array('success' => false, 'message' => $last_error);
+    }
+
     public function import()
     {
 
@@ -2932,6 +2984,54 @@ class Student extends Admin_Controller
 
 
                 $this->student_model->UpdateNewMethod($data, $update_session, $add_fee_session_group, $student_session_id, $delete_fee_session_group, $trns_data_insert, $delete_discount_id, $add_discount_id);
+
+                // Sync updated student details to Miki (Python)
+                $sync_class_name = '';
+                $sync_division_name = '';
+                if (!empty($class_id)) {
+                    $c_row = $this->db->select('class')->from('classes')->where('id', $class_id)->get()->row();
+                    if ($c_row) {
+                        $sync_class_name = $c_row->class;
+                    }
+                }
+                if (!empty($section_id)) {
+                    $s_row = $this->db->select('section')->from('sections')->where('id', $section_id)->get()->row();
+                    if ($s_row) {
+                        $sync_division_name = $s_row->section;
+                    }
+                }
+                $sync_admission_no = trim((string)$this->input->post('admission_no'));
+                if ($sync_admission_no === '' && !empty($student['admission_no'])) {
+                    $sync_admission_no = (string)$student['admission_no'];
+                }
+                $sync_phone = (string)$this->input->post('mobileno');
+                $sync_guardian_phone = (string)$this->input->post('guardian_phone');
+                $sync_address = !empty($data['permanent_address']) ? $data['permanent_address'] : $data['current_address'];
+                $sync_name = trim($this->input->post('firstname') . ' ' . $this->input->post('lastname'));
+                $sync_base_url = $this->input->get('base_url')
+                    ? $this->input->get('base_url')
+                    : ($this->input->post('base_url') ? $this->input->post('base_url') : 'http://43.205.138.36:8000');
+
+                $this->send_external_student_update([
+                    'edusoft_student_id' => (string)$id,
+                    'student_id'         => (string)$id,
+                    'username'           => $this->student_login_prefix . $id,
+                    'name'               => $sync_name,
+                    'firstname'          => (string)$this->input->post('firstname'),
+                    'lastname'           => (string)$this->input->post('lastname'),
+                    'admission_no'       => $sync_admission_no,
+                    'admission_number'   => $sync_admission_no,
+                    'student_class'      => $sync_class_name,
+                    'division'           => $sync_division_name,
+                    'syllabus'           => $syllabus,
+                    'address'            => $sync_address,
+                    'dob'                => $data['dob'],
+                    'student_phone'      => $sync_phone,
+                    'phone_number'       => $sync_phone,
+                    'mobileno'           => $sync_phone,
+                    'guardian_name'      => (string)$this->input->post('guardian_name'),
+                    'guardian_phone'     => $sync_guardian_phone,
+                ], $sync_base_url);
 
                 $this->session->set_flashdata('msg', '<div student="alert alert-success text-left">' . $this->lang->line('update_message') . '</div>');
                 redirect('student/search');
