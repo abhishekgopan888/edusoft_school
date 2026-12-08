@@ -809,20 +809,29 @@ class Bus extends Base
         $min_dist_to_route = !empty($dists_from_bus) ? min($dists_from_bus) : PHP_FLOAT_MAX;
         $bus_is_nearby = ($min_dist_to_route <= 5.0); // Within 5 km of route
 
-        // Find which stops have been reached during this trip
+        // Find which stops have been reached during this trip (by trip_id or today's bus_id telemetry)
         $visited_stop_times = [];
-        if (!empty($trip_id) && $this->db->table_exists('bus_locations')) {
-            $history_points = $this->db->select('latitude, longitude, recorded_at')
-                ->from('bus_locations')
-                ->where('trip_id', $trip_id)
-                ->order_by('id', 'ASC')
-                ->get()
-                ->result_array();
+        if ($this->db->table_exists('bus_locations') && (!empty($trip_id) || !empty($bus_id))) {
+            $this->db->select('latitude, longitude, recorded_at')->from('bus_locations');
+            if (!empty($trip_id)) {
+                $this->db->group_start()->where('trip_id', $trip_id);
+                if (!empty($bus_id)) {
+                    $this->db->or_group_start()
+                        ->where('bus_id', (string)$bus_id)
+                        ->where('DATE(recorded_at)', date('Y-m-d'))
+                        ->group_end();
+                }
+                $this->db->group_end();
+            } else {
+                $this->db->where('bus_id', (string)$bus_id)
+                         ->where('DATE(recorded_at)', date('Y-m-d'));
+            }
+            $history_points = $this->db->order_by('id', 'ASC')->get()->result_array();
 
             foreach ($history_points as $hp) {
                 $h_lat = (float)$hp['latitude'];
                 $h_lng = (float)$hp['longitude'];
-                if ($h_lat == 0.0 || $h_lng == 0.0) continue;
+                if ($h_lat == 0.0 && $h_lng == 0.0) continue;
 
                 foreach ($parsed_points as $idx => $p) {
                     if ($p['latitude'] != 0.0 && $p['longitude'] != 0.0 && !isset($visited_stop_times[$idx])) {
@@ -853,7 +862,7 @@ class Bus extends Base
                 $completed_map[$i] = true;
             }
             $in_progress_idx = $total_points - 1;
-        } elseif ($trip_status === 'started' && $valid_bus_coords && $bus_is_nearby && $total_points > 1) {
+        } elseif (in_array($trip_status, ['started', 'in_progress', 'active']) && $valid_bus_coords && $bus_is_nearby && $total_points > 1) {
             for ($i = 0; $i < $total_points; $i++) {
                 if ($i === 0) {
                     $at_stop_0 = (isset($dists_from_bus[0]) && $dists_from_bus[0] <= $geofence_km);

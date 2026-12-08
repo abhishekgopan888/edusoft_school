@@ -609,13 +609,26 @@ class Routes extends Base
             $stops_rows = $this->db->order_by('rpp.id', 'ASC')->get()->result_array();
             $total_stops_raw = count($stops_rows);
 
-            // Check visited stops from bus_locations for active trip
-            if (!empty($trip_id) && $this->db->table_exists('bus_locations')) {
-                $hist_pts = $this->db->select('latitude, longitude, recorded_at')
-                    ->from('bus_locations')
-                    ->where('trip_id', $trip_id)
-                    ->order_by('id', 'ASC')
-                    ->get()->result_array();
+            // Check visited stops from bus_locations (by trip_id or today's bus_id telemetry)
+            if ($this->db->table_exists('bus_locations')) {
+                $this->db->select('latitude, longitude, recorded_at')->from('bus_locations');
+                if (!empty($trip_id)) {
+                    $this->db->group_start()
+                        ->where('trip_id', $trip_id);
+                    if (!empty($bus_id)) {
+                        $this->db->or_group_start()
+                            ->where('bus_id', (string)$bus_id)
+                            ->where('DATE(recorded_at)', date('Y-m-d'))
+                            ->group_end();
+                    }
+                    $this->db->group_end();
+                } elseif (!empty($bus_id)) {
+                    $this->db->where('bus_id', (string)$bus_id)
+                             ->where('DATE(recorded_at)', date('Y-m-d'));
+                } else {
+                    $this->db->where('1 = 0', null, false);
+                }
+                $hist_pts = $this->db->order_by('id', 'ASC')->get()->result_array();
                 foreach ($hist_pts as $hp) {
                     $h_lat = (float)$hp['latitude'];
                     $h_lng = (float)$hp['longitude'];
@@ -689,35 +702,50 @@ class Routes extends Base
         // Determine stop statuses (completed / in_progress / upcoming)
         $total_stops = count($timeline);
         $in_progress_idx = 0;
+        $all_completed = false;
+        $is_moving = ($speed >= 3.0);
 
         if ($total_stops > 0) {
             if ($trip_status === 'completed') {
-                foreach ($timeline as &$item) {
-                    $item['status'] = 'completed';
-                }
-                unset($item);
+                $all_completed = true;
                 $in_progress_idx = $total_stops - 1;
             } else {
                 $max_visited_idx = !empty($visited_stop_times) ? max(array_keys($visited_stop_times)) : null;
                 if ($max_visited_idx !== null) {
-                    $in_progress_idx = min($total_stops - 1, $max_visited_idx + 1);
-                } elseif ($nearest_idx !== null) {
+                    $last_visited_dist = $timeline[$max_visited_idx]['_dist_km'];
+                    $still_at_visited = ($last_visited_dist !== null && $last_visited_dist <= $geofence_km);
+
+                    if ($max_visited_idx === $total_stops - 1 && $still_at_visited) {
+                        // Reached final stop -> route completed
+                        $all_completed = true;
+                        $in_progress_idx = $total_stops - 1;
+                    } elseif ($still_at_visited && !$is_moving) {
+                        // Currently stopped at this stop -> stay in_progress here
+                        $in_progress_idx = $max_visited_idx;
+                    } else {
+                        // Left visited stop (or moving) -> advance timeline to next stop
+                        $in_progress_idx = min($total_stops - 1, $max_visited_idx + 1);
+                    }
+                } elseif ($nearest_idx !== null && $nearest_dist_km !== null && $nearest_dist_km <= 5.0) {
                     $in_progress_idx = $nearest_idx;
                 } else {
                     $in_progress_idx = 0;
                 }
-
-                foreach ($timeline as $idx => &$item) {
-                    if ($idx < $in_progress_idx) {
-                        $item['status'] = 'completed';
-                    } elseif ($idx === $in_progress_idx) {
-                        $item['status'] = 'in_progress';
-                    } else {
-                        $item['status'] = 'upcoming';
-                    }
-                }
-                unset($item);
             }
+
+            foreach ($timeline as $idx => &$item) {
+                if ($all_completed || $idx < $in_progress_idx) {
+                    $item['status'] = 'completed';
+                    if (empty($item['actual_time'])) {
+                        $item['actual_time'] = $item['scheduled_time'];
+                    }
+                } elseif ($idx === $in_progress_idx) {
+                    $item['status'] = 'in_progress';
+                } else {
+                    $item['status'] = 'upcoming';
+                }
+            }
+            unset($item);
         }
 
         $completed_stops = 0;
