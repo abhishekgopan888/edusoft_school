@@ -4,14 +4,16 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="nav-tabs-custom box box-primary theme-shadow">
-                    <ul class="nav nav-tabs pull-right flex-sm-wrap d-xs-flex">
+                    <div class="box-header with-border">
+                        <h3 class="box-title titlefix"><i class="fa fa-file-text-o"></i> <?php echo $this->lang->line('print_headerfooter'); ?></h3>
+                    </div>
+                    <ul class="nav nav-tabs flex-sm-wrap d-xs-flex">
                         <li><a href="#tab_5" data-toggle="tab"><?php echo $this->lang->line('general_purpose'); ?></a></li>
                         <li><a href="#tab_6" data-toggle="tab"><?php echo $this->lang->line('email'); ?></a></li>
                         <li><a href="#tab_2" data-toggle="tab"><?php echo $this->lang->line('online_exam'); ?></a></li>
                         <li><a href="#tab_1" data-toggle="tab"><?php echo $this->lang->line('online_admission_receipt'); ?></a></li>
                         <li><a href="#tab_4" data-toggle="tab"><?php echo $this->lang->line('payslip') ?></a></li>
                         <li class="active"><a href="#tab_3" data-toggle="tab"><?php echo $this->lang->line('fees_receipt'); ?></a></li>
-                        <li class="pull-left header"> <?php echo $this->lang->line('print_headerfooter'); ?></li>
                     </ul>
                     <div class="tab-content">
                                 <?php 
