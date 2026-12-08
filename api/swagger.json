@@ -29,24 +29,48 @@
             "description": "Endpoints for user authentication and API key management."
         },
         {
+            "name": "Student Attendance",
+            "description": "Endpoints for retrieving student attendance records and attendance summaries."
+        },
+        {
             "name": "Attender Management",
             "description": "Endpoints for managing transport attenders. Requires X-API-Key: attender-api-secret-key-2026"
         },
         {
-            "name": "Boarding Point Tracking",
-            "description": "Endpoints for managing student bus boarding records with student details, grade, address, search, and filtering."
+            "name": "Bavo Parent Tracking",
+            "description": "Bavo Parent App API for real-time student location, arrival timeline, boarding/drop status, drop-near-location alert, route history, and parent notifications."
         },
         {
             "name": "Bus Live Location",
             "description": "Real-time GPS tracking and telemetry endpoints for school buses. Used by the Flutter driver app to push live coordinates and parents/admin apps to track buses."
         },
         {
+            "name": "Class Timetable",
+            "description": "Endpoints for retrieving class and teacher timetables."
+        },
+        {
+            "name": "Daily Assignment",
+            "description": "Endpoints for retrieving student daily assignments and evaluation details."
+        },
+        {
             "name": "Dashboard",
-            "description": "Dashboard API returning Bus details, Route details, and Student transport status (Total, Boarded, Dropped, Pending) under a single API key: dashboard-api-secret-key-2026"
+            "description": "Dashboard API returning route-wise student boarding summary (route, total_students, boarded, pending, dropped, boarding_progress) under a single API key: dashboard-api-secret-key-2026"
+        },
+        {
+            "name": "Download Center",
+            "description": "Endpoints for retrieving shared study materials, syllabi, and downloadable content from Download Center."
         },
         {
             "name": "Driver Management",
             "description": "Endpoints for managing transport drivers. Requires X-API-Key: driver-api-secret-key-2026"
+        },
+        {
+            "name": "Examination",
+            "description": "Endpoints for retrieving exam groups, exam schedules, and student exam results."
+        },
+        {
+            "name": "Fees Management",
+            "description": "Endpoints for retrieving student fees, fee groups, payment statuses, and transport fees."
         },
         {
             "name": "Health",
@@ -57,12 +81,24 @@
             "description": "Endpoints for retrieving homework assignments, student submission statuses, and daily assignments. Requires X-API-Key or Bearer token."
         },
         {
-            "name": "Route Management",
-            "description": "Endpoints for managing and retrieving school transport routes (from /admin/route), assigned vehicles/buses, and pickup points. Requires X-API-Key or Bearer token."
+            "name": "Lesson Plan",
+            "description": "Endpoints for retrieving lesson plans and syllabus topics."
         },
         {
-            "name": "Student Details Management",
-            "description": "Endpoints for searching, viewing, registering student details, and managing student boarding & drop status (Pending, Boarded, Dropped). Requires X-API-Key: student-details-api-secret-key-2026"
+            "name": "Library",
+            "description": "Endpoints for retrieving library books and issued/returned book records."
+        },
+        {
+            "name": "Live Class",
+            "description": "Endpoints for retrieving scheduled and past Zoom and Google Meet live classes."
+        },
+        {
+            "name": "Noticeboard",
+            "description": "Endpoints for retrieving school noticeboard announcements."
+        },
+        {
+            "name": "Route Management",
+            "description": "Endpoints for managing and retrieving school transport routes (from /admin/route), assigned vehicles/buses, and pickup points. Requires X-API-Key or Bearer token."
         },
         {
             "name": "Students",
@@ -75,6 +111,10 @@
         {
             "name": "Users",
             "description": "User related endpoints for the API."
+        },
+        {
+            "name": "Visitor Book",
+            "description": "Endpoints for retrieving school visitor log records."
         }
     ],
     "paths": {
@@ -151,6 +191,205 @@
                     {
                         "ApiKeyAuth": []
                     }
+                ]
+            }
+        },
+        "/attendance": {
+            "get": {
+                "summary": "Get student attendance list",
+                "description": "Retrieves student attendance records with attendance type (Present, Absent, Late, Half Day, Holiday), in/out times, and remarks. Supports filtering by student_id, class_id, section_id, date, date_from, date_to, month, and attendence_type_id.",
+                "tags": [
+                    "Student Attendance"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Student attendance retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Student ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 825
+                        }
+                    },
+                    {
+                        "name": "class_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Class ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "section_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Section ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by exact date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-11-27"
+                        }
+                    },
+                    {
+                        "name": "date_from",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter from start date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter up to end date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "month",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by month (YYYY-MM)",
+                        "schema": {
+                            "type": "string",
+                            "example": "2026-11"
+                        }
+                    },
+                    {
+                        "name": "attendence_type_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Attendance Type ID (1=Present, 3=Late, 4=Absent, 5=Holiday, 6=Half Day)",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Maximum number of records to return (default 50, max 200)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Number of records to skip (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/attendance/details": {
+            "get": {
+                "summary": "Get student attendance summary and records by student_id",
+                "description": "Retrieves complete attendance summary (present, absent, late, half day, holiday, percentage) and day-wise records for a specific student.",
+                "tags": [
+                    "Student Attendance"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Student attendance details retrieved successfully"
+                    },
+                    "400": {
+                        "description": "student_id is required"
+                    },
+                    "404": {
+                        "description": "Student not found"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": true,
+                        "description": "Student ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 825
+                        }
+                    },
+                    {
+                        "name": "month",
+                        "in": "query",
+                        "required": false,
+                        "description": "Optional month filter (YYYY-MM)",
+                        "schema": {
+                            "type": "string",
+                            "example": "2026-11"
+                        }
+                    },
+                    {
+                        "name": "date_from",
+                        "in": "query",
+                        "required": false,
+                        "description": "Optional start date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query",
+                        "required": false,
+                        "description": "Optional end date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
                 ]
             }
         },
@@ -395,326 +634,33 @@
                 ]
             }
         },
-        "/boardingpoint": {
+        "/bavo": {
             "get": {
-                "summary": "Get all route-based boarding records with filters",
-                "description": "Retrieves list of student bus boarding records with route, stop, student name, grade, address, vehicle, and attender details. Supports filtering by route_id, status, busid, attenderid, studentid, date, and keyword search.",
+                "summary": "Get Bavo parent live student tracking, timeline, history, drop location, and notifications",
+                "description": "Returns complete parent view for Bavo app: where the student is right now, arrival timeline across route stops, boarded/dropped status, drop near location details, student route history, and notifications.",
                 "tags": [
-                    "Boarding Point Tracking"
+                    "Bavo Parent Tracking"
                 ],
                 "responses": {
                     "200": {
-                        "description": "Boarding records retrieved successfully"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "route_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Route ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 2
-                        }
-                    },
-                    {
-                        "name": "status",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by status (pending, boarded, deboarded, dropped)",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "pending",
-                                "boarded",
-                                "deboarded",
-                                "dropped"
-                            ],
-                            "example": "boarded"
-                        }
-                    },
-                    {
-                        "name": "busid",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Bus/Vehicle ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 5
-                        }
-                    },
-                    {
-                        "name": "attenderid",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Attender ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 2
-                        }
-                    },
-                    {
-                        "name": "studentid",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Student ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 101
-                        }
-                    },
-                    {
-                        "name": "date",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by record date (YYYY-MM-DD)",
-                        "schema": {
-                            "type": "string",
-                            "format": "date",
-                            "example": "2026-08-06"
-                        }
-                    },
-                    {
-                        "name": "search",
-                        "in": "query",
-                        "required": false,
-                        "description": "Search by student name, admission no, roll no, grade, vehicle no, attender name, or address",
-                        "schema": {
-                            "type": "string",
-                            "example": "John"
-                        }
-                    }
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    }
-                ]
-            }
-        },
-        "/boardingpoint/details": {
-            "get": {
-                "summary": "Get single boarding record details",
-                "description": "Retrieves details of a specific boarding record by ID including student info, grade, and address.",
-                "tags": [
-                    "Boarding Point Tracking"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Record details retrieved successfully"
-                    },
-                    "404": {
-                        "description": "Record not found"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "query",
-                        "required": true,
-                        "description": "Boarding record ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    }
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    }
-                ]
-            }
-        },
-        "/boardingpoint/add": {
-            "post": {
-                "summary": "Add new boarding entry",
-                "description": "Creates a new boarding entry for a student with status (pending, boarded, deboarded, dropped). Bus ID is optional (defaults to student's assigned bus or 0 if unassigned).",
-                "tags": [
-                    "Boarding Point Tracking"
-                ],
-                "responses": {
-                    "201": {
-                        "description": "Boarding record created successfully"
+                        "description": "Bavo parent tracking details retrieved successfully"
                     },
                     "400": {
-                        "description": "Required fields missing: studentid, attenderid or invalid status"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                },
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "required": [
-                                    "studentid",
-                                    "attenderid"
-                                ],
-                                "properties": {
-                                    "studentid": {
-                                        "type": "integer",
-                                        "example": 816,
-                                        "description": "Student ID"
-                                    },
-                                    "busid": {
-                                        "type": "integer",
-                                        "nullable": true,
-                                        "example": 0,
-                                        "description": "Bus ID (optional/nullable, defaults to student's assigned bus or 0 if unassigned)"
-                                    },
-                                    "attenderid": {
-                                        "type": "integer",
-                                        "example": 5,
-                                        "description": "Attender ID"
-                                    },
-                                    "status": {
-                                        "type": "string",
-                                        "enum": [
-                                            "pending",
-                                            "boarded",
-                                            "deboarded",
-                                            "dropped"
-                                        ],
-                                        "example": "boarded",
-                                        "description": "Boarding status"
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    }
-                ]
-            }
-        },
-        "/boardingpoint/update_status": {
-            "post": {
-                "summary": "Update student boarding status",
-                "description": "Updates the status (pending, boarded, deboarded, dropped) of a boarding record by ID or studentid.",
-                "tags": [
-                    "Boarding Point Tracking"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Boarding status updated successfully"
-                    },
-                    "400": {
-                        "description": "Missing required fields or parameters"
+                        "description": "student_id is required"
                     },
                     "404": {
-                        "description": "Boarding record not found"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                },
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "required": [
-                                    "status"
-                                ],
-                                "properties": {
-                                    "id": {
-                                        "type": "integer",
-                                        "example": 1,
-                                        "description": "Boarding record ID"
-                                    },
-                                    "studentid": {
-                                        "type": "integer",
-                                        "example": 101,
-                                        "description": "Student ID (if ID is not provided)"
-                                    },
-                                    "busid": {
-                                        "type": "integer",
-                                        "nullable": true,
-                                        "example": 5,
-                                        "description": "Bus ID (optional/nullable)"
-                                    },
-                                    "attenderid": {
-                                        "type": "integer",
-                                        "example": 2,
-                                        "description": "Attender ID (optional)"
-                                    },
-                                    "status": {
-                                        "type": "string",
-                                        "enum": [
-                                            "pending",
-                                            "boarded",
-                                            "deboarded",
-                                            "dropped"
-                                        ],
-                                        "example": "boarded",
-                                        "description": "New status value (pending, boarded, deboarded, dropped)"
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    }
-                ]
-            }
-        },
-        "/boardingpoint/delete": {
-            "delete": {
-                "summary": "Delete boarding record",
-                "description": "Removes a boarding record by ID.",
-                "tags": [
-                    "Boarding Point Tracking"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Boarding record deleted successfully"
-                    },
-                    "404": {
-                        "description": "Record not found"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
+                        "description": "Student not found"
                     }
                 },
                 "parameters": [
                     {
-                        "name": "id",
+                        "name": "student_id",
                         "in": "query",
                         "required": true,
-                        "description": "Boarding record ID to delete",
+                        "description": "4-digit Student Admission No / Student ID (e.g. 1020)",
                         "schema": {
                             "type": "integer",
-                            "example": 1
+                            "example": 1020
                         }
                     }
                 ],
@@ -724,7 +670,8 @@
                     },
                     {
                         "ApiKeyAuth": []
-                    }
+                    },
+                    []
                 ]
             }
         },
@@ -860,6 +807,244 @@
                 ]
             }
         },
+        "/class-timetable": {
+            "get": {
+                "summary": "Get class timetable",
+                "description": "Retrieves class timetable slots with day, time_from, time_to, room_no, class, section, subject, and teacher details.",
+                "tags": [
+                    "Class Timetable"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Class timetable retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "class_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Class ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "section_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Section ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "day",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Day (e.g. Monday, Tuesday)",
+                        "schema": {
+                            "type": "string",
+                            "example": "Monday"
+                        }
+                    },
+                    {
+                        "name": "staff_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Teacher/Staff ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "subject_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Subject ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Max records (default 100, max 300)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 100
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Offset (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/daily_assignment": {
+            "get": {
+                "summary": "Get daily assignments list",
+                "description": "Retrieves daily assignments with student, class, section, subject, attachment URL, and evaluation details. Supports filtering by student_id, class_id, section_id, subject_id, and date.",
+                "tags": [
+                    "Daily Assignment"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daily assignments retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Student ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 825
+                        }
+                    },
+                    {
+                        "name": "class_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Class ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "section_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Section ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "subject_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Subject ID or Subject Group Subject ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 3
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by assignment date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-11-27"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Maximum number of records to return (default 50, max 200)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Number of records to skip (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/daily_assignment/details": {
+            "get": {
+                "summary": "Get daily assignment details by ID",
+                "description": "Retrieves full details for a single daily assignment record including student, subject, attachment URL, and evaluation remark.",
+                "tags": [
+                    "Daily Assignment"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daily assignment details retrieved successfully"
+                    },
+                    "400": {
+                        "description": "id is required"
+                    },
+                    "404": {
+                        "description": "Daily assignment not found"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "required": true,
+                        "description": "Daily Assignment ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
         "/dashboard": {
             "get": {
                 "summary": "Get Route-based Dashboard summary (Total students, Boarded, Pending, Dropped, Boarding progress)",
@@ -922,11 +1107,149 @@
                 ],
                 "security": [
                     {
+                        "ApiKeyAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/download_center": {
+            "get": {
+                "summary": "Get download center contents",
+                "description": "Retrieves shared download center contents including attachments, video links, content types, share dates, and creator details. Supports filtering by student_id, class_id, section_id, content_type_id, and keyword search.",
+                "tags": [
+                    "Download Center"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Download center contents retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter contents shared with a specific Student ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 825
+                        }
+                    },
+                    {
+                        "name": "class_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Class ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "section_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Section ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "content_type_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Content Type ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "description": "Search by title or description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Maximum number of records to return (default 50, max 200)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Number of records to skip (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
                         "BearerAuth": []
                     },
                     {
                         "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/download_center/details": {
+            "get": {
+                "summary": "Get download center content details by ID",
+                "description": "Retrieves full details and downloadable file URLs for a single share_content record.",
+                "tags": [
+                    "Download Center"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Download center content details retrieved successfully"
+                    },
+                    "400": {
+                        "description": "id is required"
+                    },
+                    "404": {
+                        "description": "Content not found"
                     }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "required": true,
+                        "description": "Share Content ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
                 ]
             }
         },
@@ -1189,6 +1512,217 @@
                 ]
             }
         },
+        "/examination": {
+            "get": {
+                "summary": "Get examinations list with subject schedules",
+                "description": "Retrieves exam groups and scheduled exams with subjects, dates, timings, max/min marks, and optional student marks.",
+                "tags": [
+                    "Examination"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Examinations retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "exam_group_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Exam Group ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "exam_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Exam ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Student ID (includes student marks)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 825
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Max exams (default 50, max 200)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Offset (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/fees": {
+            "get": {
+                "summary": "Get student fees list",
+                "description": "Retrieves assigned fee records with student, class, fee group, fee type, amount, paid, discount, fine, balance, and status details. Supports filtering by student_id, class_id, section_id, and status.",
+                "tags": [
+                    "Fees Management"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Student fees retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Student ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 825
+                        }
+                    },
+                    {
+                        "name": "class_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Class ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "section_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Section ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by fee payment status (paid, partial, unpaid)",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "paid",
+                                "partial",
+                                "unpaid"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Maximum number of records to return (default 50, max 200)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Number of records to skip (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/fees/details": {
+            "get": {
+                "summary": "Get student fee details by student_id",
+                "description": "Retrieves complete fee breakdown for a specific student including regular fee groups, payment history, transport fees, and overall balance summary.",
+                "tags": [
+                    "Fees Management"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Student fee details retrieved successfully"
+                    },
+                    "400": {
+                        "description": "student_id is required"
+                    },
+                    "404": {
+                        "description": "Student not found"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": true,
+                        "description": "Student ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 825
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
         "/health/ping": {
             "get": {
                 "summary": "Ping the API",
@@ -1215,6 +1749,778 @@
                         "description": "Successful response"
                     }
                 }
+            }
+        },
+        "/homework": {
+            "get": {
+                "summary": "Get homework list",
+                "description": "Retrieves homework assignments with class, section, subject, and staff information. Supports filtering by student_id, class_id, section_id, homework_status (pending, submitted, evaluated), subject_id, or date.",
+                "tags": [
+                    "Homework Management"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of homework assignments retrieved successfully."
+                    },
+                    "401": {
+                        "description": "Unauthorized - Invalid or missing authentication token / API key."
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Student ID to fetch homework for (includes student-specific status: pending, submitted, evaluated).",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "class_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by class ID.",
+                        "schema": {
+                            "type": "integer",
+                            "example": 2
+                        }
+                    },
+                    {
+                        "name": "section_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by section ID.",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "homework_status",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by homework status: pending, submitted, evaluated (when student_id is provided).",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "pending",
+                                "submitted",
+                                "evaluated"
+                            ],
+                            "example": "pending"
+                        }
+                    },
+                    {
+                        "name": "subject_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by subject ID or subject_group_subject_id.",
+                        "schema": {
+                            "type": "integer",
+                            "example": 3
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by homework date (YYYY-MM-DD). Alias: homework_date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-11-26"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Maximum number of records to return (default 50, max 200).",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Number of records to skip for pagination (default 0).",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/homework/details": {
+            "get": {
+                "summary": "Get homework details by ID",
+                "description": "Retrieves complete information for a specific homework assignment including subject, class, teacher, instructions, document URL, and optional student submission details.",
+                "tags": [
+                    "Homework Management"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Homework details retrieved successfully."
+                    },
+                    "400": {
+                        "description": "Homework ID is required."
+                    },
+                    "404": {
+                        "description": "Homework assignment not found."
+                    },
+                    "401": {
+                        "description": "Unauthorized."
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "required": true,
+                        "description": "Homework ID to retrieve (alias: homework_id).",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Optional student ID to include submission & evaluation status.",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/homework/daily": {
+            "get": {
+                "summary": "Get daily assignments",
+                "description": "Retrieves daily assignments for a student or session.",
+                "tags": [
+                    "Homework Management"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daily assignments retrieved successfully."
+                    },
+                    "400": {
+                        "description": "Student ID is required."
+                    },
+                    "401": {
+                        "description": "Unauthorized."
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": true,
+                        "description": "Student ID to fetch daily assignments for.",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter assignments by date (YYYY-MM-DD).",
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-11-26"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/lesson-plan": {
+            "get": {
+                "summary": "Get lesson plans list",
+                "description": "Retrieves lesson plan entries with class, section, subject, lesson, topic, date, time, and staff details.",
+                "tags": [
+                    "Lesson Plan"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lesson plans retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "class_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Class ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "section_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Section ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "subject_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Subject ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "staff_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Teacher/Staff ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by exact date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-12-08"
+                        }
+                    },
+                    {
+                        "name": "date_from",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter from date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter to date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Max records (default 50, max 200)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Offset (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/library": {
+            "get": {
+                "summary": "Get library books catalog",
+                "description": "Retrieves library books with title, book_no, isbn_no, subject, author, publish, rack_no, qty, available status, and optional student issued books.",
+                "tags": [
+                    "Library"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Library books retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Book ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "If provided, returns books issued to this student as well",
+                        "schema": {
+                            "type": "integer",
+                            "example": 825
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "description": "Search by book_title, book_no, isbn_no, or author",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Max records (default 50, max 200)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Offset (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/library/issued": {
+            "get": {
+                "summary": "Get issued library books",
+                "description": "Retrieves issued and returned book records with member and student/staff details.",
+                "tags": [
+                    "Library"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Issued books retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Student ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 825
+                        }
+                    },
+                    {
+                        "name": "member_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Library Member ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "is_returned",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by return status (0 = issued, 1 = returned)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Max records (default 50, max 200)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Offset (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/live_class": {
+            "get": {
+                "summary": "Get live classes list (Zoom & Google Meet)",
+                "description": "Retrieves live classes with title, date, duration, subject, class, section, teacher, join URL, and status. Supports filtering by student_id, class_id, section_id, staff_id, date, status, and platform.",
+                "tags": [
+                    "Live Class"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Live classes retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter live classes for a specific Student ID (auto-resolves class & section)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 825
+                        }
+                    },
+                    {
+                        "name": "class_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Class ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "section_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Section ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "staff_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Teacher/Staff ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by class date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by status (0=Awaited, 1=Cancelled, 2=Finished)",
+                        "schema": {
+                            "type": "integer",
+                            "enum": [
+                                0,
+                                1,
+                                2
+                            ]
+                        }
+                    },
+                    {
+                        "name": "platform",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by platform (all, zoom, gmeet)",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "all",
+                                "zoom",
+                                "gmeet"
+                            ],
+                            "example": "all"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Maximum number of records to return (default 50, max 200)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Number of records to skip (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/live_class/details": {
+            "get": {
+                "summary": "Get live class details by ID",
+                "description": "Retrieves complete details for a single live class including join URL, password, teacher, class/section, and description.",
+                "tags": [
+                    "Live Class"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Live class details retrieved successfully"
+                    },
+                    "400": {
+                        "description": "id is required"
+                    },
+                    "404": {
+                        "description": "Live class not found"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "required": true,
+                        "description": "Live Class ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "platform",
+                        "in": "query",
+                        "required": false,
+                        "description": "Platform (zoom or gmeet). Defaults to zoom.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "zoom",
+                                "gmeet"
+                            ],
+                            "example": "zoom"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/noticeboard": {
+            "get": {
+                "summary": "Get noticeboard list",
+                "description": "Retrieves school notices/announcements with title, message, publish_date, date, attachment URL, and visibility flags.",
+                "tags": [
+                    "Noticeboard"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Notices retrieved successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter by Notice ID",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "visible_student",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter student notices (Yes/No)",
+                        "schema": {
+                            "type": "string",
+                            "example": "Yes"
+                        }
+                    },
+                    {
+                        "name": "visible_parent",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter parent notices (Yes/No)",
+                        "schema": {
+                            "type": "string",
+                            "example": "Yes"
+                        }
+                    },
+                    {
+                        "name": "visible_staff",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter staff notices (Yes/No)",
+                        "schema": {
+                            "type": "string",
+                            "example": "Yes"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "description": "Search by title or message",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Max records (default 50, max 200)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Offset (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
             }
         },
         "/routes": {
@@ -1379,8 +2685,8 @@
         },
         "/routes/students": {
             "get": {
-                "summary": "Get students assigned to transport routes and pickup stops with day-wise transit history",
-                "description": "Retrieves all students assigned to a specific transport route, stop, or vehicle, including class, section, guardian details, stop-level breakdown, and day-wise boarding/trip history.",
+                "summary": "Get students assigned to transport routes and pickup stops",
+                "description": "Retrieves all students assigned to a specific transport route, stop, or vehicle, including class, section, guardian details, and stop-level breakdown.",
                 "tags": [
                     "Route Management"
                 ],
@@ -1425,132 +2731,21 @@
                 ]
             }
         },
-        "/routes/history": {
+        "/routes/student_timeline": {
             "get": {
-                "summary": "Get student transit and day-wise history for routes",
-                "description": "Retrieves day-wise student transit history including boarding/drop times, status, vehicle, driver, attender, and stop details.",
+                "summary": "Get route-against full student timeline",
+                "description": "Retrieves the complete timeline of a route against its assigned students, including each student's stop-by-stop route timeline and chronological day-wise boarding/drop transit timeline.",
                 "tags": [
                     "Route Management"
                 ],
                 "responses": {
                     "200": {
-                        "description": "Student transit and day-wise history retrieved successfully"
+                        "description": "Route-against student full timeline retrieved successfully"
                     },
                     "401": {
                         "description": "Unauthorized"
                     }
                 },
-                "parameters": [
-                    {
-                        "name": "route_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter history by Route ID (e.g. 2)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 2
-                        }
-                    },
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter history by Student ID (e.g. 825)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 825
-                        }
-                    },
-                    {
-                        "name": "search",
-                        "in": "query",
-                        "required": false,
-                        "description": "Search student by name, admission number, or mobile",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "date",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter history by date (YYYY-MM-DD)",
-                        "schema": {
-                            "type": "string",
-                            "format": "date",
-                            "example": "2026-11-26"
-                        }
-                    },
-                    {
-                        "name": "date_from",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter history from start date (YYYY-MM-DD)",
-                        "schema": {
-                            "type": "string",
-                            "format": "date",
-                            "example": "2026-11-01"
-                        }
-                    },
-                    {
-                        "name": "date_to",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter history up to end date (YYYY-MM-DD)",
-                        "schema": {
-                            "type": "string",
-                            "format": "date",
-                            "example": "2026-11-30"
-                        }
-                    },
-                    {
-                        "name": "limit",
-                        "in": "query",
-                        "required": false,
-                        "description": "Number of history records to return (default 50, max 200)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 50
-                        }
-                    },
-                    {
-                        "name": "offset",
-                        "in": "query",
-                        "required": false,
-                        "description": "Number of records to skip (default 0)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 0
-                        }
-                    }
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    []
-                ]
-            }
-        },
-        "/routes/student_timeline": {
-            "get": {
-                "summary": "Get route-against student full timeline",
-                "description": "Retrieves the complete timeline of a route against its assigned students, including each student's stop-by-stop route timeline and chronological day-wise boarding/drop transit timeline.",
-                "tags": [
-                    "Route Management"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
                 "parameters": [
                     {
                         "name": "route_id",
@@ -1612,14 +2807,122 @@
                         }
                     }
                 ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
+            }
+        },
+        "/routes/history": {
+            "get": {
+                "summary": "Get student transit and day-wise timeline history by route_id and student_id",
+                "description": "Retrieves student details and day-wise transit timeline history including boarding/drop times, status, vehicle, driver, attender, and stop details. Filter by route_id and student_id.",
+                "tags": [
+                    "Route Management"
+                ],
                 "responses": {
                     "200": {
-                        "description": "Route-against student full timeline retrieved successfully"
+                        "description": "Route trip history retrieved successfully"
                     },
                     "401": {
                         "description": "Unauthorized"
                     }
-                }
+                },
+                "parameters": [
+                    {
+                        "name": "route_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter history by Route ID (e.g. 2)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 2
+                        }
+                    },
+                    {
+                        "name": "student_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter history by Student ID (e.g. 825)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 825
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "description": "Search student by name, admission number, or mobile",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter history by date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "example": "2026-11-26"
+                        }
+                    },
+                    {
+                        "name": "date_from",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter history from start date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "example": "2026-11-01"
+                        }
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter history up to end date (YYYY-MM-DD)",
+                        "schema": {
+                            "type": "string",
+                            "example": "2026-11-30"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Number of history records to return (default 50, max 200)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 50
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "description": "Number of records to skip (default 0)",
+                        "schema": {
+                            "type": "integer",
+                            "example": 0
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    },
+                    []
+                ]
             }
         },
         "/routes/timeline": {
@@ -1687,351 +2990,6 @@
                         "ApiKeyAuth": []
                     },
                     []
-                ]
-            }
-        },
-        "/studentdetails": {
-            "get": {
-                "summary": "Get students list with attendance status and summary counts",
-                "description": "Retrieves a list of students with grade, address, boarding status (Pending, Boarded, Dropped), and summary counts.",
-                "tags": [
-                    "Student Details Management"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "List of students and status summary retrieved successfully"
-                    },
-                    "401": {
-                        "description": "Unauthorized - Invalid or missing API key"
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "class_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Class ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "section_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Section ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "limit",
-                        "in": "query",
-                        "required": false,
-                        "description": "Max number of records",
-                        "schema": {
-                            "type": "integer",
-                            "example": 50
-                        }
-                    }
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    }
-                ]
-            }
-        },
-        "/studentdetails/details": {
-            "get": {
-                "summary": "Get single student details",
-                "description": "Retrieves full details of a specific student by student ID or parent phone number (parent login check without token).",
-                "tags": [
-                    "Student Details Management"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Student details retrieved successfully"
-                    },
-                    "404": {
-                        "description": "Student not found"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Student ID, Admission No, or Roll No",
-                        "schema": {
-                            "type": "integer",
-                            "example": 803
-                        }
-                    },
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Alias for student ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 803
-                        }
-                    },
-                    {
-                        "name": "parent_phone",
-                        "in": "query",
-                        "required": false,
-                        "description": "Parent phone number for parent login check without token",
-                        "schema": {
-                            "type": "string",
-                            "example": "9876543210"
-                        }
-                    }
-                ],
-                "security": []
-            }
-        },
-        "/studentdetails/latest_boarding_point": {
-            "get": {
-                "summary": "Get latest boarding point and transport info",
-                "description": "Retrieves the latest boarding point record for a student, along with assigned route, pickup point, bus information, driver, and attender details by student ID and parent phone number.",
-                "tags": [
-                    "Student Details Management"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Latest student boarding point and transport info retrieved successfully"
-                    },
-                    "400": {
-                        "description": "Missing student_id or phone_number"
-                    },
-                    "404": {
-                        "description": "Student not found"
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Student ID, Admission No, or Roll No",
-                        "schema": {
-                            "type": "integer",
-                            "example": 803
-                        }
-                    },
-                    {
-                        "name": "phone_number",
-                        "in": "query",
-                        "required": false,
-                        "description": "Parent phone number (guardian, father, mother, or student mobile)",
-                        "schema": {
-                            "type": "string",
-                            "example": "9876543210"
-                        }
-                    }
-                ],
-                "security": []
-            }
-        },
-        "/studentdetails/status": {
-            "post": {
-                "summary": "Update student boarding status (Mark Boarded / Mark Dropped)",
-                "description": "Updates student boarding status. Accepts student_id (or admission_no) and action (\"Mark Boarded\", \"Mark Dropped\", \"Mark Pending\") or status (\"Boarded\", \"Dropped\", \"Pending\").",
-                "tags": [
-                    "Student Details Management"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Student boarding status updated successfully"
-                    },
-                    "400": {
-                        "description": "Invalid parameters"
-                    },
-                    "404": {
-                        "description": "Student not found"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                },
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "required": [
-                                    "student_id"
-                                ],
-                                "properties": {
-                                    "student_id": {
-                                        "type": "integer",
-                                        "example": 803,
-                                        "description": "Student ID or Admission No"
-                                    },
-                                    "action": {
-                                        "type": "string",
-                                        "example": "Mark Boarded",
-                                        "description": "Action: \"Mark Boarded\", \"Mark Dropped\", or \"Mark Pending\""
-                                    },
-                                    "boarding_status": {
-                                        "type": "string",
-                                        "example": "Boarded",
-                                        "description": "Status: \"Boarded\", \"Dropped\", or \"Pending\""
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    }
-                ]
-            }
-        },
-        "/studentdetails/search": {
-            "post": {
-                "summary": "Search students",
-                "description": "Searches students by name, admission number, or roll number.",
-                "tags": [
-                    "Student Details Management"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Search results retrieved successfully"
-                    },
-                    "400": {
-                        "description": "Search text missing"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                },
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "required": [
-                                    "search_text"
-                                ],
-                                "properties": {
-                                    "search_text": {
-                                        "type": "string",
-                                        "example": "Sophia"
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    }
-                ]
-            }
-        },
-        "/studentdetails/register": {
-            "post": {
-                "summary": "Register new student",
-                "description": "Registers a new student record into the system.",
-                "tags": [
-                    "Student Details Management"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Student registered successfully"
-                    },
-                    "400": {
-                        "description": "Required fields missing"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                },
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "required": [
-                                    "name",
-                                    "student_class",
-                                    "division"
-                                ],
-                                "properties": {
-                                    "name": {
-                                        "type": "string",
-                                        "example": "Sophia Carter"
-                                    },
-                                    "student_class": {
-                                        "type": "string",
-                                        "example": "10"
-                                    },
-                                    "division": {
-                                        "type": "string",
-                                        "example": "A"
-                                    },
-                                    "address": {
-                                        "type": "string",
-                                        "example": "123 Tech City"
-                                    },
-                                    "dob": {
-                                        "type": "string",
-                                        "format": "date",
-                                        "example": "2008-04-12"
-                                    },
-                                    "phone_number": {
-                                        "type": "string",
-                                        "example": "9876543210",
-                                        "description": "Student phone / mobile number"
-                                    },
-                                    "mobileno": {
-                                        "type": "string",
-                                        "example": "9876543210",
-                                        "description": "Alias for student phone number"
-                                    },
-                                    "guardian_name": {
-                                        "type": "string",
-                                        "example": "Michael Carter"
-                                    },
-                                    "guardian_phone": {
-                                        "type": "string",
-                                        "example": "9876543210"
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    }
                 ]
             }
         },
@@ -2130,6 +3088,95 @@
                                         "type": "string",
                                         "format": "uri",
                                         "example": "https://demo-academy.onedusoft.in/site/login"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/update-student": {
+            "post": {
+                "summary": "Update an existing student",
+                "description": "Updates student details in EduSoft when edited from Miki or external systems.",
+                "tags": [
+                    "Students"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Student updated successfully"
+                    },
+                    "400": {
+                        "description": "Student identifier or update fields missing"
+                    },
+                    "401": {
+                        "description": "Unauthorized - Invalid X-API-Key"
+                    },
+                    "404": {
+                        "description": "Student, Class, or Division/Section not found"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "edusoft_student_id": {
+                                        "type": "string",
+                                        "example": "825"
+                                    },
+                                    "student_id": {
+                                        "type": "integer",
+                                        "example": 825
+                                    },
+                                    "admission_no": {
+                                        "type": "string",
+                                        "example": "1020"
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Sophia Carter"
+                                    },
+                                    "student_class": {
+                                        "type": "string",
+                                        "example": "10"
+                                    },
+                                    "division": {
+                                        "type": "string",
+                                        "example": "A"
+                                    },
+                                    "syllabus": {
+                                        "type": "string",
+                                        "example": "NCERT"
+                                    },
+                                    "address": {
+                                        "type": "string",
+                                        "example": "123 Innovation Drive"
+                                    },
+                                    "dob": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2008-04-12"
+                                    },
+                                    "phone_number": {
+                                        "type": "string",
+                                        "example": "9876543210"
+                                    },
+                                    "guardian_name": {
+                                        "type": "string",
+                                        "example": "Michael Carter"
+                                    },
+                                    "guardian_phone": {
+                                        "type": "string",
+                                        "example": "9876543210"
                                     }
                                 }
                             }
@@ -2401,603 +3448,56 @@
                 }
             }
         },
-        "/homework": {
+        "/visitor-book": {
             "get": {
-                "summary": "Get homework list",
-                "description": "Retrieves homework assignments with class, section, subject, and staff information. Supports filtering by student_id, class_id, section_id, homework_status (pending, submitted, evaluated), subject_id, or date.",
+                "summary": "Get visitor book records",
+                "description": "Retrieves visitor log entries with purpose, visitor name, contact, in/out times, date, meeting person, and attachment URL.",
                 "tags": [
-                    "Homework Management"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Student ID to fetch homework for (includes student-specific status: pending, submitted, evaluated).",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "class_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by class ID.",
-                        "schema": {
-                            "type": "integer",
-                            "example": 2
-                        }
-                    },
-                    {
-                        "name": "section_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by section ID.",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "homework_status",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by homework status: pending, submitted, evaluated (when student_id is provided).",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "pending",
-                                "submitted",
-                                "evaluated"
-                            ],
-                            "example": "pending"
-                        }
-                    },
-                    {
-                        "name": "subject_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by subject ID or subject_group_subject_id.",
-                        "schema": {
-                            "type": "integer",
-                            "example": 3
-                        }
-                    },
-                    {
-                        "name": "date",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by homework date (YYYY-MM-DD). Alias: homework_date",
-                        "schema": {
-                            "type": "string",
-                            "format": "date",
-                            "example": "2026-11-26"
-                        }
-                    },
-                    {
-                        "name": "limit",
-                        "in": "query",
-                        "required": false,
-                        "description": "Maximum number of records to return (default 50, max 200).",
-                        "schema": {
-                            "type": "integer",
-                            "example": 50
-                        }
-                    },
-                    {
-                        "name": "offset",
-                        "in": "query",
-                        "required": false,
-                        "description": "Number of records to skip for pagination (default 0).",
-                        "schema": {
-                            "type": "integer",
-                            "example": 0
-                        }
-                    }
+                    "Visitor Book"
                 ],
                 "responses": {
                     "200": {
-                        "description": "List of homework assignments retrieved successfully."
-                    },
-                    "401": {
-                        "description": "Unauthorized - Invalid or missing authentication token / API key."
-                    }
-                }
-            }
-        },
-        "/homework/details": {
-            "get": {
-                "summary": "Get homework details by ID",
-                "description": "Retrieves complete information for a specific homework assignment including subject, class, teacher, instructions, document URL, and optional student submission details.",
-                "tags": [
-                    "Homework Management"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "query",
-                        "required": true,
-                        "description": "Homework ID to retrieve (alias: homework_id).",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Optional student ID to include submission & evaluation status.",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Homework details retrieved successfully."
-                    },
-                    "400": {
-                        "description": "Homework ID is required."
-                    },
-                    "404": {
-                        "description": "Homework assignment not found."
-                    },
-                    "401": {
-                        "description": "Unauthorized."
-                    }
-                }
-            }
-        },
-        "/homework/daily": {
-            "get": {
-                "summary": "Get daily assignments",
-                "description": "Retrieves daily assignments for a student.",
-                "tags": [
-                    "Homework Management"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": true,
-                        "description": "Student ID to fetch daily assignments for.",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "date",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter assignments by date (YYYY-MM-DD).",
-                        "schema": {
-                            "type": "string",
-                            "format": "date",
-                            "example": "2026-11-26"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Daily assignments retrieved successfully."
-                    },
-                    "400": {
-                        "description": "Student ID is required."
-                    },
-                    "401": {
-                        "description": "Unauthorized."
-                    }
-                }
-            }
-        },
-        "/fees": {
-            "get": {
-                "summary": "Get student fees list",
-                "description": "Retrieves assigned fee records with student, class, fee group, fee type, amount, paid, discount, fine, balance, and status details. Supports filtering by student_id, class_id, section_id, and status.",
-                "tags": [
-                    "Fees Management"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Student ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 825
-                        }
-                    },
-                    {
-                        "name": "class_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Class ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "section_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Section ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "status",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by fee payment status (paid, partial, unpaid)",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "paid",
-                                "partial",
-                                "unpaid"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "limit",
-                        "in": "query",
-                        "required": false,
-                        "description": "Maximum number of records to return (default 50, max 200)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 50
-                        }
-                    },
-                    {
-                        "name": "offset",
-                        "in": "query",
-                        "required": false,
-                        "description": "Number of records to skip (default 0)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 0
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Student fees retrieved successfully"
+                        "description": "Visitor records retrieved successfully"
                     },
                     "401": {
                         "description": "Unauthorized"
                     }
-                }
-            }
-        },
-        "/fees/details": {
-            "get": {
-                "summary": "Get student fee details by student_id",
-                "description": "Retrieves complete fee breakdown for a specific student including regular fee groups, payment history, transport fees, and overall balance summary.",
-                "tags": [
-                    "Fees Management"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": true,
-                        "description": "Student ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 825
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Student fee details retrieved successfully"
-                    },
-                    "400": {
-                        "description": "student_id is required"
-                    },
-                    "404": {
-                        "description": "Student not found"
-                    }
-                }
-            }
-        },
-        "/daily_assignment": {
-            "get": {
-                "summary": "Get daily assignments list",
-                "description": "Retrieves daily assignments with student, class, section, subject, attachment URL, and evaluation details. Supports filtering by student_id, class_id, section_id, subject_id, and date.",
-                "tags": [
-                    "Daily Assignment"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Student ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 825
-                        }
-                    },
-                    {
-                        "name": "class_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Class ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "section_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Section ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "subject_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Subject ID or Subject Group Subject ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 3
-                        }
-                    },
-                    {
-                        "name": "date",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by assignment date (YYYY-MM-DD)",
-                        "schema": {
-                            "type": "string",
-                            "format": "date",
-                            "example": "2026-11-27"
-                        }
-                    },
-                    {
-                        "name": "limit",
-                        "in": "query",
-                        "required": false,
-                        "description": "Maximum number of records to return (default 50, max 200)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 50
-                        }
-                    },
-                    {
-                        "name": "offset",
-                        "in": "query",
-                        "required": false,
-                        "description": "Number of records to skip (default 0)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 0
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Daily assignments retrieved successfully"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                }
-            }
-        },
-        "/daily_assignment/details": {
-            "get": {
-                "summary": "Get daily assignment details by ID",
-                "description": "Retrieves full details for a single daily assignment record including student, subject, attachment URL, and evaluation remark.",
-                "tags": [
-                    "Daily Assignment"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
+                },
                 "parameters": [
                     {
                         "name": "id",
                         "in": "query",
-                        "required": true,
-                        "description": "Daily Assignment ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Daily assignment details retrieved successfully"
-                    },
-                    "400": {
-                        "description": "id is required"
-                    },
-                    "404": {
-                        "description": "Daily assignment not found"
-                    }
-                }
-            }
-        },
-        "/bavo": {
-            "get": {
-                "summary": "Get Bavo parent live student tracking, timeline, history, drop location, and notifications",
-                "description": "Returns complete parent view for Bavo app: where the student is right now, arrival timeline across route stops, boarded/dropped status, drop near location details, student route history, and notifications.",
-                "tags": [
-                    "Bavo Parent Tracking"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": true,
-                        "description": "4-digit Student Admission No / Student ID (e.g. 1020)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1020
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Bavo parent tracking details retrieved successfully"
-                    },
-                    "400": {
-                        "description": "student_id is required"
-                    },
-                    "404": {
-                        "description": "Student not found"
-                    }
-                }
-            }
-        },
-        "/attendance": {
-            "get": {
-                "summary": "Get student attendance list",
-                "description": "Retrieves student attendance records with attendance type (Present, Absent, Late, Half Day, Holiday), in/out times, and remarks. Supports filtering by student_id, class_id, section_id, date, date_from, date_to, month, and attendence_type_id.",
-                "tags": [
-                    "Student Attendance"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "student_id",
-                        "in": "query",
                         "required": false,
-                        "description": "Filter by Student ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 825
-                        }
-                    },
-                    {
-                        "name": "class_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Class ID",
+                        "description": "Filter by Visitor record ID",
                         "schema": {
                             "type": "integer",
                             "example": 1
                         }
                     },
                     {
-                        "name": "section_id",
+                        "name": "purpose",
                         "in": "query",
                         "required": false,
-                        "description": "Filter by Section ID",
+                        "description": "Filter by visit purpose",
                         "schema": {
-                            "type": "integer",
-                            "example": 1
+                            "type": "string"
                         }
                     },
                     {
                         "name": "date",
                         "in": "query",
                         "required": false,
-                        "description": "Filter by exact date (YYYY-MM-DD)",
+                        "description": "Filter by exact visit date (YYYY-MM-DD)",
                         "schema": {
                             "type": "string",
-                            "format": "date",
-                            "example": "2026-11-27"
+                            "format": "date"
                         }
                     },
                     {
                         "name": "date_from",
                         "in": "query",
                         "required": false,
-                        "description": "Filter from start date (YYYY-MM-DD)",
+                        "description": "Filter from date (YYYY-MM-DD)",
                         "schema": {
                             "type": "string",
                             "format": "date"
@@ -3007,195 +3507,17 @@
                         "name": "date_to",
                         "in": "query",
                         "required": false,
-                        "description": "Filter up to end date (YYYY-MM-DD)",
+                        "description": "Filter to date (YYYY-MM-DD)",
                         "schema": {
                             "type": "string",
                             "format": "date"
-                        }
-                    },
-                    {
-                        "name": "month",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by month (YYYY-MM)",
-                        "schema": {
-                            "type": "string",
-                            "example": "2026-11"
-                        }
-                    },
-                    {
-                        "name": "attendence_type_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Attendance Type ID (1=Present, 3=Late, 4=Absent, 5=Holiday, 6=Half Day)",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "name": "limit",
-                        "in": "query",
-                        "required": false,
-                        "description": "Maximum number of records to return (default 50, max 200)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 50
-                        }
-                    },
-                    {
-                        "name": "offset",
-                        "in": "query",
-                        "required": false,
-                        "description": "Number of records to skip (default 0)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 0
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Student attendance retrieved successfully"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                }
-            }
-        },
-        "/attendance/details": {
-            "get": {
-                "summary": "Get student attendance summary and records by student_id",
-                "description": "Retrieves complete attendance summary (present, absent, late, half day, holiday, percentage) and day-wise records for a specific student.",
-                "tags": [
-                    "Student Attendance"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": true,
-                        "description": "Student ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 825
-                        }
-                    },
-                    {
-                        "name": "month",
-                        "in": "query",
-                        "required": false,
-                        "description": "Optional month filter (YYYY-MM)",
-                        "schema": {
-                            "type": "string",
-                            "example": "2026-11"
-                        }
-                    },
-                    {
-                        "name": "date_from",
-                        "in": "query",
-                        "required": false,
-                        "description": "Optional start date (YYYY-MM-DD)",
-                        "schema": {
-                            "type": "string",
-                            "format": "date"
-                        }
-                    },
-                    {
-                        "name": "date_to",
-                        "in": "query",
-                        "required": false,
-                        "description": "Optional end date (YYYY-MM-DD)",
-                        "schema": {
-                            "type": "string",
-                            "format": "date"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Student attendance details retrieved successfully"
-                    },
-                    "400": {
-                        "description": "student_id is required"
-                    },
-                    "404": {
-                        "description": "Student not found"
-                    }
-                }
-            }
-        },
-        "/download_center": {
-            "get": {
-                "summary": "Get download center contents",
-                "description": "Retrieves shared download center contents including attachments, video links, content types, share dates, and creator details. Supports filtering by student_id, class_id, section_id, content_type_id, and keyword search.",
-                "tags": [
-                    "Download Center"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter contents shared with a specific Student ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 825
-                        }
-                    },
-                    {
-                        "name": "class_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Class ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "section_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Section ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "content_type_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Content Type ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
                         }
                     },
                     {
                         "name": "search",
                         "in": "query",
                         "required": false,
-                        "description": "Search by title or description",
+                        "description": "Search by visitor name, contact, or purpose",
                         "schema": {
                             "type": "string"
                         }
@@ -3204,7 +3526,7 @@
                         "name": "limit",
                         "in": "query",
                         "required": false,
-                        "description": "Maximum number of records to return (default 50, max 200)",
+                        "description": "Max records (default 50, max 200)",
                         "schema": {
                             "type": "integer",
                             "example": 50
@@ -3214,30 +3536,13 @@
                         "name": "offset",
                         "in": "query",
                         "required": false,
-                        "description": "Number of records to skip (default 0)",
+                        "description": "Offset (default 0)",
                         "schema": {
                             "type": "integer",
                             "example": 0
                         }
                     }
                 ],
-                "responses": {
-                    "200": {
-                        "description": "Download center contents retrieved successfully"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                }
-            }
-        },
-        "/download_center/details": {
-            "get": {
-                "summary": "Get download center content details by ID",
-                "description": "Retrieves full details and downloadable file URLs for a single share_content record.",
-                "tags": [
-                    "Download Center"
-                ],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3245,212 +3550,8 @@
                     {
                         "ApiKeyAuth": []
                     },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "query",
-                        "required": true,
-                        "description": "Share Content ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Download center content details retrieved successfully"
-                    },
-                    "400": {
-                        "description": "id is required"
-                    },
-                    "404": {
-                        "description": "Content not found"
-                    }
-                }
-            }
-        },
-        "/live_class": {
-            "get": {
-                "summary": "Get live classes list (Zoom & Google Meet)",
-                "description": "Retrieves live classes with title, date, duration, subject, class, section, teacher, join URL, and status. Supports filtering by student_id, class_id, section_id, staff_id, date, status, and platform.",
-                "tags": [
-                    "Live Class"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "student_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter live classes for a specific Student ID (auto-resolves class & section)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 825
-                        }
-                    },
-                    {
-                        "name": "class_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Class ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "section_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Section ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "staff_id",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by Teacher/Staff ID",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "name": "date",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by class date (YYYY-MM-DD)",
-                        "schema": {
-                            "type": "string",
-                            "format": "date"
-                        }
-                    },
-                    {
-                        "name": "status",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by status (0=Awaited, 1=Cancelled, 2=Finished)",
-                        "schema": {
-                            "type": "integer",
-                            "enum": [
-                                0,
-                                1,
-                                2
-                            ]
-                        }
-                    },
-                    {
-                        "name": "platform",
-                        "in": "query",
-                        "required": false,
-                        "description": "Filter by platform (all, zoom, gmeet)",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "all",
-                                "zoom",
-                                "gmeet"
-                            ],
-                            "example": "all"
-                        }
-                    },
-                    {
-                        "name": "limit",
-                        "in": "query",
-                        "required": false,
-                        "description": "Maximum number of records to return (default 50, max 200)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 50
-                        }
-                    },
-                    {
-                        "name": "offset",
-                        "in": "query",
-                        "required": false,
-                        "description": "Number of records to skip (default 0)",
-                        "schema": {
-                            "type": "integer",
-                            "example": 0
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Live classes retrieved successfully"
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    }
-                }
-            }
-        },
-        "/live_class/details": {
-            "get": {
-                "summary": "Get live class details by ID",
-                "description": "Retrieves complete details for a single live class including join URL, password, teacher, class/section, and description.",
-                "tags": [
-                    "Live Class"
-                ],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "ApiKeyAuth": []
-                    },
-                    {}
-                ],
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "query",
-                        "required": true,
-                        "description": "Live Class ID",
-                        "schema": {
-                            "type": "integer",
-                            "example": 1
-                        }
-                    },
-                    {
-                        "name": "platform",
-                        "in": "query",
-                        "required": false,
-                        "description": "Platform (zoom or gmeet). Defaults to zoom.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "zoom",
-                                "gmeet"
-                            ],
-                            "example": "zoom"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Live class details retrieved successfully"
-                    },
-                    "400": {
-                        "description": "id is required"
-                    },
-                    "404": {
-                        "description": "Live class not found"
-                    }
-                }
+                    []
+                ]
             }
         }
     },

@@ -253,6 +253,38 @@ $route['live_class/details'] = 'liveclass/details';
 $route['api/live_class'] = 'liveclass/index';
 $route['api/live_class/details'] = 'liveclass/details';
 
+// Lesson Plan routes
+$route['lesson-plan'] = 'lessonplan/index';
+$route['lesson_plan'] = 'lessonplan/index';
+$route['api/lesson-plan'] = 'lessonplan/index';
+$route['api/lesson_plan'] = 'lessonplan/index';
+
+// Class Timetable routes
+$route['class-timetable'] = 'classtimetable/index';
+$route['class_timetable'] = 'classtimetable/index';
+$route['api/class-timetable'] = 'classtimetable/index';
+$route['api/class_timetable'] = 'classtimetable/index';
+
+// Examination routes
+$route['examination'] = 'examination/index';
+$route['api/examination'] = 'examination/index';
+
+// Noticeboard routes
+$route['noticeboard'] = 'noticeboard/index';
+$route['api/noticeboard'] = 'noticeboard/index';
+
+// Visitor Book routes
+$route['visitor-book'] = 'visitorbook/index';
+$route['visitor_book'] = 'visitorbook/index';
+$route['api/visitor-book'] = 'visitorbook/index';
+$route['api/visitor_book'] = 'visitorbook/index';
+
+// Library routes
+$route['library'] = 'library/index';
+$route['library/issued'] = 'library/issued';
+$route['api/library'] = 'library/index';
+$route['api/library/issued'] = 'library/issued';
+
 
 
 
