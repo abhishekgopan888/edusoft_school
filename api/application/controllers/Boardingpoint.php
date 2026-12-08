@@ -17,6 +17,13 @@ class Boardingpoint extends CI_Controller
     public function __construct()
     {
         parent::__construct();
+        $this->load->database();
+        if ($this->db->table_exists('sch_settings')) {
+            $row = $this->db->select('timezone')->limit(1)->get('sch_settings')->row();
+            if (!empty($row->timezone)) {
+                date_default_timezone_set($row->timezone);
+            }
+        }
         $this->load->model('boardingpoint_model');
     }
 
