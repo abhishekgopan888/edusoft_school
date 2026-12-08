@@ -45926,6 +45926,56 @@ body:not(.dark) .content-wrapper .box-primary:has(#searchform) .addon-services .
     font-weight: 600 !important;
 }
 
+/* Modal Input Group Addon (Calendar / Clock Icons) */
+body:not(.dark) .modal-content .input-group {
+    display: flex !important;
+    align-items: stretch !important;
+}
+
+body:not(.dark) .modal-content .input-group .form-control:first-child {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+body:not(.dark) .modal-content .input-group .input-group-addon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 40px !important;
+    min-width: 38px !important;
+    width: auto !important;
+    padding: 0 12px !important;
+    border: 1px solid rgba(96, 60, 216, 0.18) !important;
+    border-left: none !important;
+    border-radius: 0 10px 10px 0 !important;
+    background-color: #f8f7fc !important;
+    color: #603cd8 !important;
+    line-height: 1 !important;
+}
+
+/* Bootstrap Datetimepicker Popup Width & Overflow Fix */
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu {
+    width: auto !important;
+    min-width: 280px !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.16) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 30px rgba(64, 9, 126, 0.15) !important;
+    padding: 12px !important;
+    z-index: 9999 !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget table {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .modal-content [class*="col-"]:last-child .bootstrap-datetimepicker-widget.dropdown-menu {
+    left: auto !important;
+    right: 0 !important;
+}
+
 body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists {
     display: flex !important;
     flex-direction: row !important;
