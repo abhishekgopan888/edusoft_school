@@ -9,13 +9,14 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="nav-tabs-custom theme-shadow">
-                    <ul class="nav nav-tabs pull-right">
+                    <div class="box-header with-border">
+                        <h3 class="box-title titlefix"><i class="fa fa-th-large"></i> <?php echo $this->lang->line('modules'); ?></h3>
+                    </div>
+                    <ul class="nav nav-tabs">
 
                         <li><a href="#tab_parent" data-toggle="tab"><?php echo $this->lang->line('parent') ?></a></li>
                         <li><a href="#tab_students" data-toggle="tab"><?php echo $this->lang->line('student') ?></a></li>
                         <li class="active"><a href="#tab_system" data-toggle="tab"><?php echo $this->lang->line('system') ?></a></li>
-
-                        <li class="pull-left header"><span class="pt5 displayblock"><?php echo $this->lang->line('modules'); ?></span></li>
                     </ul>
                     <div class="tab-content">
                         <div class="tab-pane table-responsive active" id="tab_system">

@@ -45976,6 +45976,30 @@ body:not(.dark) .modal-content [class*="col-"]:last-child .bootstrap-datetimepic
     right: 0 !important;
 }
 
+/* Modules Page (System, Student, Parent) Tables: Equal 50/50 Width & Centered Action */
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example thead th,
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example tbody td {
+    width: 50% !important;
+    min-width: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example thead th:last-child,
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example tbody td:last-child {
+    text-align: center !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example tbody td:last-child .pull-right {
+    float: none !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+}
+
 body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists {
     display: flex !important;
     flex-direction: row !important;
