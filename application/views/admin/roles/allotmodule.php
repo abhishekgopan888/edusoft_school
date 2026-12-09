@@ -15,7 +15,7 @@
                             <input type="hidden" name="role_id" value="<?php echo $role['id'] ?>" />
                             <div class="table-responsive">
     
-                                <table class="table table-striped table-bordered table-hover  table-fixed-header">
+                                <table class="table table-striped table-bordered table-hover table-fixed-header permission-table">
                                     <thead class="header">
                                         <tr>
                                             <th><?php echo $this->lang->line('module'); ?></th>

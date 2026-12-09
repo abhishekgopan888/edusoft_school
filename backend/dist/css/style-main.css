@@ -40518,6 +40518,17 @@ body:not(.dark) #alert2 .sidebar-menu {
 body:not(.dark) .main-sidebar .sidebar-menu>li,
 body:not(.dark) #alert2 .sidebar-menu>li {
     margin: 6px 10px 10px !important;
+    border-bottom: 1px solid #ffffff45;
+    border-radius: 0px !important;
+}
+
+body:not(.dark) .main-sidebar .sidebar-menu>li:hover,
+body:not(.dark) .main-sidebar .sidebar-menu>li.active,
+body:not(.dark) .main-sidebar .sidebar-menu>li.menu-open,
+body:not(.dark) #alert2 .sidebar-menu>li:hover,
+body:not(.dark) #alert2 .sidebar-menu>li.active,
+body:not(.dark) #alert2 .sidebar-menu>li.menu-open {
+    border-bottom: 1px solid transparent !important;
 }
 
 body:not(.dark) .main-sidebar .sidebar-menu>li>a,
@@ -45292,6 +45303,8 @@ body:not(.dark) .content-wrapper table.example:is([data-export-title*="Postal Di
 /* Setup Front Office (visitorspurpose, complainttype, source, reference): Horizontal Tab Bar & Clean Table */
 body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-2 {
     width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
     float: none !important;
     margin-bottom: 18px !important;
 }
@@ -45301,16 +45314,690 @@ body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-2>.box.border0::b
     content: none !important;
 }
 
-body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-2>.box.border0 {
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-2>.box.border0,
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-3>.box.border0 {
     display: block !important;
     width: 100% !important;
     background: #ffffff !important;
     border: 1px solid rgba(96, 60, 216, 0.12) !important;
     border-left: 1px solid rgba(96, 60, 216, 0.12) !important;
     border-radius: 14px !important;
-    padding: 0 14px !important;
+    padding: 10px 14px !important;
     margin-bottom: 0 !important;
     box-shadow: 0 2px 10px rgba(64, 9, 126, 0.04) !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-3 ul.tablists {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-3 ul.tablists li,
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-3 ul.tablists li a {
+    width: 100% !important;
+    display: flex !important;
+}
+
+/* General Settings Sidebar Card Design */
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-3>.box.border0.setting-sidebar-card {
+    padding: 16px !important;
+}
+
+body:not(.dark) .content-wrapper .setting-sidebar-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 14px 16px !important;
+    margin-bottom: 12px !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #603cd8 0%, #7c3aed 100%) !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    box-shadow: 0 4px 12px rgba(96, 60, 216, 0.25) !important;
+}
+
+body:not(.dark) .content-wrapper .setting-sidebar-title {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    line-height: 1.3 !important;
+}
+
+body:not(.dark) .content-wrapper .setting-sidebar-subtitle {
+    font-size: 11px !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    margin-top: 2px !important;
+}
+
+body:not(.dark) .content-wrapper .setting-sidebar-icon {
+    font-size: 16px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists.setting-sidebar-menu li.setting-menu-group {
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    color: #94a3b8 !important;
+    padding: 12px 12px 6px !important;
+    margin-top: 6px !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
+    text-transform: uppercase !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists.setting-sidebar-menu li.setting-menu-group:first-child {
+    border-top: none !important;
+    margin-top: 0 !important;
+    padding-top: 4px !important;
+}
+
+body:not(.dark) .content-wrapper ul.setting-sidebar-menu li a {
+    justify-content: space-between !important;
+    padding: 9px 12px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    position: relative !important;
+}
+
+body:not(.dark) .content-wrapper ul.setting-sidebar-menu li a i.fa-angle-right {
+    font-size: 13px !important;
+    color: #94a3b8 !important;
+    transition: transform 0.2s ease, color 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper ul.setting-sidebar-menu li a:hover {
+    background: rgba(96, 60, 216, 0.05) !important;
+    color: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper ul.setting-sidebar-menu li a:hover i.fa-angle-right {
+    color: #603cd8 !important;
+    transform: translateX(2px) !important;
+}
+
+body:not(.dark) .content-wrapper ul.setting-sidebar-menu li a.active {
+    background: rgba(96, 60, 216, 0.08) !important;
+    color: #603cd8 !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+body:not(.dark) .content-wrapper ul.setting-sidebar-menu li a.active::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 6px !important;
+    top: 8px !important;
+    bottom: 8px !important;
+    width: 2.5px !important;
+    border-radius: 2px !important;
+    background: #603cd8 !important;
+}
+
+body:not(.dark) .content-wrapper ul.setting-sidebar-menu li a.active {
+    padding-left: 16px !important;
+}
+
+body:not(.dark) .content-wrapper ul.setting-sidebar-menu li a.active i.fa-angle-right {
+    color: #603cd8 !important;
+}
+
+/* General Settings Form Inputs, Selects & Labels */
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .form-group.row {
+    display: flex !important;
+    align-items: center !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 16px !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .form-group.row>label:first-child {
+    padding-left: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .form-group.row>label {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
+    margin-bottom: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 input.form-control,
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 select.form-control {
+    height: 38px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(96, 60, 216, 0.18) !important;
+    background-color: #ffffff !important;
+    padding: 7px 12px !important;
+    font-size: 13px !important;
+    color: #1e293b !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 input.form-control:focus,
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 select.form-control:focus {
+    border-color: #603cd8 !important;
+    box-shadow: 0 0 0 3px rgba(96, 60, 216, 0.12) !important;
+    outline: none !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .session-head {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #4c1d95 !important;
+    background: linear-gradient(90deg, rgba(96, 60, 216, 0.08) 0%, rgba(96, 60, 216, 0.01) 100%) !important;
+    border-left: 3.5px solid #603cd8 !important;
+    border-radius: 6px !important;
+    padding: 9px 14px !important;
+    margin: 20px 0 14px 0 !important;
+    letter-spacing: 0.01em !important;
+    display: block !important;
+    width: 100% !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .settinghr {
+    display: none !important;
+}
+
+/* Modal Radio Inline Alignment Fix */
+body:not(.dark) .modal-content .form-group .radio-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding-left: 0 !important;
+    margin: 4px 18px 4px 0 !important;
+    cursor: pointer !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+}
+
+body:not(.dark) .modal-content .form-group .radio-inline input[type="radio"] {
+    position: static !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    accent-color: #603cd8 !important;
+}
+
+/* Logo Settings Cards Design */
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .box-body>.row:has(.card-body-logo) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .box-body>.row:has(.card-body-logo)>[class*="col-"] {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .card-body-logo {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    min-height: 250px !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 14px !important;
+    padding: 16px !important;
+    margin-bottom: 16px !important;
+    box-shadow: 0 2px 10px rgba(64, 9, 126, 0.04) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .card-body-logo:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(96, 60, 216, 0.10) !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .card-body-logo h4 {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #4c1d95 !important;
+    background: linear-gradient(90deg, rgba(96, 60, 216, 0.08) 0%, rgba(96, 60, 216, 0.01) 100%) !important;
+    border-left: 3px solid #603cd8 !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    margin: 0 0 14px 0 !important;
+    border-bottom: none !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .card-body-logo-img {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 90px !important;
+    background: #ffffff !important;
+    /* border: 1px dashed rgba(96, 60, 216, 0.2) !important; */
+    border-radius: 10px !important;
+    padding: 10px !important;
+    overflow: hidden !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .card-body-logo-img img {
+    max-width: 100% !important;
+    max-height: 70px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .card-body-logo p.bolds {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    margin: 10px 0 14px 0 !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .card-body-logo a.btn {
+    position: static !important;
+    float: none !important;
+    width: 100% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px 14px !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    margin-top: auto !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .card-body-logo a.btn[style*="display: none"],
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .card-body-logo a.btn[style*="display:none"] {
+    display: none !important;
+}
+
+/* Attendance Type & Settings Input Group Addon (% and Clock Icons) */
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .input-group {
+    display: flex !important;
+    align-items: stretch !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .input-group .form-control:first-child {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .input-group .input-group-addon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 48px !important;
+    min-width: 38px !important;
+    width: auto !important;
+    padding: 0 12px !important;
+    border: 1px solid rgba(96, 60, 216, 0.18) !important;
+    border-left: none !important;
+    border-radius: 0 10px 10px 0 !important;
+    background-color: #f8f7fc !important;
+    color: #603cd8 !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+}
+
+/* Move select / box-tools to right side of box-header */
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .box-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .box-header>form {
+    width: 100% !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-lg-9 .box-header .box-tools {
+    position: static !important;
+    margin-left: auto !important;
+}
+
+/* Sessions List Table: Equal Column Widths, Centered Action & Clean Status Badge */
+body:not(.dark) .content-wrapper .row:has(form[action*="sessions"]) table.example {
+    table-layout: fixed !important;
+    width: 100% !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="sessions"]) table.example th,
+body:not(.dark) .content-wrapper .row:has(form[action*="sessions"]) table.example td {
+    width: 33.333% !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="sessions"]) table.example th:last-child,
+body:not(.dark) .content-wrapper .row:has(form[action*="sessions"]) table.example td:last-child {
+    text-align: center !important;
+    float: none !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="sessions"]) table.example td .label {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 5px 12px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-indent: 0 !important;
+    line-height: 1.2 !important;
+}
+
+body:not(.dark) .content-wrapper .row:has(form[action*="sessions"]) table.example td .label::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Notification Setting Table: Wrap Long Sample Messages & Fit Container */
+body:not(.dark) .content-wrapper .table-responsive:has(table.notification-setting-table) {
+    overflow-x: auto !important;
+    width: 100% !important;
+}
+
+body:not(.dark) .content-wrapper table.notification-setting-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+}
+
+body:not(.dark) .content-wrapper table.notification-setting-table thead th,
+body:not(.dark) .content-wrapper table.notification-setting-table tbody td {
+    width: 16.666% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow-wrap: anywhere !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper table.notification-setting-table thead th:last-child,
+body:not(.dark) .content-wrapper table.notification-setting-table tbody td:last-child {
+    text-align: center !important;
+}
+
+body:not(.dark) .content-wrapper table.notification-setting-table tbody td:last-child .btn-xs {
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+    margin: 0 3px !important;
+    font-size: 13px !important;
+}
+
+/* Horizontal Form Labels, Spacing & Required Asterisk */
+body:not(.dark) .content-wrapper .form-horizontal .form-group {
+    margin-bottom: 16px !important;
+}
+
+body:not(.dark) .content-wrapper .form-horizontal .form-group>label.control-label {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    min-height: 38px !important;
+    padding-top: 0 !important;
+    padding-right: 18px !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
+}
+
+body:not(.dark) .content-wrapper .form-horizontal .form-group>label.control-label small.req {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    color: #ef4444 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    margin-left: 4px !important;
+    line-height: 1 !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(form[action*="admin/language/create"]) .box-footer {
+    display: flex !important;
+    justify-content: flex-end !important;
+    padding: 14px 20px !important;
+}
+
+/* Print Header Footer Dropify Image Input */
+body:not(.dark) .content-wrapper .nav-tabs-custom .dropify-wrapper {
+    height: auto !important;
+    min-height: 150px !important;
+    border-radius: 12px !important;
+    border: 1.5px dashed rgba(96, 60, 216, 0.25) !important;
+    background-color: #faf9fe !important;
+    padding: 10px !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom .dropify-wrapper .dropify-preview {
+    background-color: transparent !important;
+    padding: 8px !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom .dropify-wrapper .dropify-preview .dropify-render img {
+    max-height: 130px !important;
+    width: auto !important;
+    object-fit: contain !important;
+}
+
+/* Roles Table: Center Action Header */
+body:not(.dark) .content-wrapper .row:has(form[action*="roles"]) table.example thead th:last-child {
+    text-align: center !important;
+}
+
+/* Assign Permission Table: Equal Width for All 6 Columns */
+body:not(.dark) .content-wrapper table.permission-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+
+body:not(.dark) .content-wrapper table.permission-table thead th,
+body:not(.dark) .content-wrapper table.permission-table tbody td {
+    width: 16.666% !important;
+    min-width: 0 !important;
+}
+
+/* Language List Table: Equal Width (8 Columns) & Center Aligned */
+body:not(.dark) .content-wrapper .box-primary:has(a[href*="admin/language"]) table.table {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(a[href*="admin/language"]) table.table tr th,
+body:not(.dark) .content-wrapper .box-primary:has(a[href*="admin/language"]) table.table tr th.text-right,
+body:not(.dark) .content-wrapper .box-primary:has(a[href*="admin/language"]) table.table tr td,
+body:not(.dark) .content-wrapper .box-primary:has(a[href*="admin/language"]) table.table:not(#exam_table) tbody td:nth-child(2) {
+    width: 12.5% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(a[href*="admin/language"]) table.table tbody td input.form-control {
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+
+/* Users Page (Staff, Parent, Student) Tables: Equal Column Widths */
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_staff) table.example {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_staff) table.example thead th,
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_staff) table.example tbody td {
+    width: auto !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Addons Page: Search Bar, Upload Alignment & Card Design */
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) .box-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) .box-tools {
+    position: static !important;
+    margin-left: auto !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) .box-tools .pb20 {
+    padding-bottom: 0 !important;
+}
+
+body:not(.dark) .content-wrapper #searchform .input-group {
+    display: flex !important;
+    align-items: stretch !important;
+    width: 260px !important;
+    margin-right: 20px;
+}
+
+body:not(.dark) .content-wrapper #searchform .post_search_text {
+    height: 36px !important;
+    border-radius: 10px 0 0 10px !important;
+    border: 1px solid rgba(96, 60, 216, 0.18) !important;
+    padding: 6px 12px !important;
+}
+
+body:not(.dark) .content-wrapper #searchform .input-group-btn {
+    width: auto !important;
+    display: flex !important;
+}
+
+body:not(.dark) .content-wrapper #searchform .post_search_submit {
+    height: 48px !important;
+    border-radius: 0 10px 10px 0 !important;
+    border: 1px solid #603cd8 !important;
+    background: #603cd8 !important;
+    color: #ffffff !important;
+    padding: 0 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) #local_form.form-inline.row {
+    display: flex !important;
+    align-items: center !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) #local_form.form-inline.row .form-group {
+    margin-bottom: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) .addon-services {
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.14) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 2px 12px rgba(64, 9, 126, 0.05) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) .addon-services:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 22px rgba(96, 60, 216, 0.12) !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) .addon-services h4,
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) .addon-services h5,
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) .addon-services strong {
+    color: #1e293b !important;
+    font-weight: 700 !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) .addon-services p {
+    color: #64748b !important;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+}
+
+body:not(.dark) .content-wrapper .box-primary:has(#searchform) .addon-services .btn {
+    background: linear-gradient(135deg, #603cd8 0%, #7c3aed 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 6px 14px !important;
+    font-weight: 600 !important;
+}
+
+/* Modal Input Group Addon (Calendar / Clock Icons) */
+body:not(.dark) .modal-content .input-group {
+    display: flex !important;
+    align-items: stretch !important;
+}
+
+body:not(.dark) .modal-content .input-group .form-control:first-child {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+body:not(.dark) .modal-content .input-group .input-group-addon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 40px !important;
+    min-width: 38px !important;
+    width: auto !important;
+    padding: 0 12px !important;
+    border: 1px solid rgba(96, 60, 216, 0.18) !important;
+    border-left: none !important;
+    border-radius: 0 10px 10px 0 !important;
+    background-color: #f8f7fc !important;
+    color: #603cd8 !important;
+    line-height: 1 !important;
+}
+
+/* Bootstrap Datetimepicker Popup Width & Overflow Fix */
+body:not(.dark) .bootstrap-datetimepicker-widget.dropdown-menu {
+    width: auto !important;
+    min-width: 280px !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(96, 60, 216, 0.16) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 30px rgba(64, 9, 126, 0.15) !important;
+    padding: 12px !important;
+    z-index: 9999 !important;
+}
+
+body:not(.dark) .bootstrap-datetimepicker-widget table {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+body:not(.dark) .modal-content [class*="col-"]:last-child .bootstrap-datetimepicker-widget.dropdown-menu {
+    left: auto !important;
+    right: 0 !important;
+}
+
+/* Modules Page (System, Student, Parent) Tables: Equal 50/50 Width & Centered Action */
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example thead th,
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example tbody td {
+    width: 50% !important;
+    min-width: 0 !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example thead th:last-child,
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example tbody td:last-child {
+    text-align: center !important;
+}
+
+body:not(.dark) .content-wrapper .nav-tabs-custom:has(#tab_system) table.example tbody td:last-child .pull-right {
+    float: none !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
 }
 
 body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists {
@@ -45335,35 +46022,35 @@ body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists li {
 body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists li a {
     display: inline-flex !important;
     align-items: center !important;
-    padding: 13px 18px !important;
-    border-radius: 0 !important;
-    font-size: 13.5px !important;
+    padding: 8px 14px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
     font-weight: 600 !important;
     color: #64748b !important;
     background: transparent !important;
     border: none !important;
-    border-bottom: 2.5px solid transparent !important;
+    white-space: nowrap !important;
     transition: all 0.2s ease !important;
 }
 
 body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists li a:hover {
-    background: rgba(96, 60, 216, 0.04) !important;
+    background: rgba(96, 60, 216, 0.08) !important;
     color: #603cd8 !important;
 }
 
 body:not(.dark) .content-wrapper .row:has(ul.tablists) ul.tablists li a.active {
-    background: rgba(96, 60, 216, 0.06) !important;
-    color: #603cd8 !important;
-    border-bottom: 2.5px solid #603cd8 !important;
-    box-shadow: none !important;
+    background: linear-gradient(135deg, #603cd8 0%, #7c3aed 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 3px 10px rgba(96, 60, 216, 0.25) !important;
 }
 
 @media (min-width: 992px) {
-    body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-4 {
+    body:not(.dark) .content-wrapper .row:has(>.col-md-2 ul.tablists)>.col-md-4 {
         width: 34% !important;
     }
 
-    body:not(.dark) .content-wrapper .row:has(ul.tablists)>.col-md-6 {
+    body:not(.dark) .content-wrapper .row:has(>.col-md-2 ul.tablists)>.col-md-6 {
         width: 66% !important;
     }
 }
