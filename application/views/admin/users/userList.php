@@ -15,7 +15,10 @@
 
             <div class="col-md-12">            
                 <div class="nav-tabs-custom theme-shadow">
-                    <ul class="nav nav-tabs pull-right">
+                    <div class="box-header with-border">
+                        <h3 class="box-title titlefix"><i class="fa fa-users"></i> <?php echo $this->lang->line('users'); ?></h3>
+                    </div>
+                    <ul class="nav nav-tabs">
 
                         <li><a href="#tab_staff" data-toggle="tab"><?php echo $this->lang->line('staff') ?></a></li>
                         <?php if($sch_setting->guardian_name){ ?>
@@ -23,8 +26,6 @@
                       <?php  }?>
                                                 
                         <li class="active"><a href="#tab_students" data-toggle="tab"><?php echo $this->lang->line('student') ?></a></li>
-
-                        <li class="pull-left header"><?php echo $this->lang->line('users'); ?></li>
                     </ul>
                     <div class="tab-content">
 

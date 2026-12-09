@@ -21,7 +21,7 @@
                         <div class="box-body pt0">
                             <!-- Button HTML (to Trigger Modal) -->
                             <div class="table-responsive">
-                                <table class="table table-hover">
+                                <table class="table table-hover notification-setting-table">
                                     <thead>
                                         <th><?php echo $this->lang->line('event'); ?></th>
                                         <th><?php echo $this->lang->line('destination'); ?></th>
@@ -33,6 +33,7 @@
 										<?php } ?>
 										
                                         <th><?php echo $this->lang->line('sample_message'); ?></th>
+                                        <th><?php echo $this->lang->line('action'); ?></th>
                                     </thead>
                                     <tbody>
 
@@ -135,13 +136,13 @@ if (!empty($note_value)) {
         echo $note_value->template;
     }
     ?>
-                                                    <br/>
+                                                </td>
+                                                <td>
                                                     <?php if ($this->rbac->hasPrivilege('notification_setting', 'can_edit')) {?>
                                                     <button type="button" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>" class="button_template btn btn-primary btn-xs" id="load" data-record-id="<?php echo $note_value->id; ?>" data-loading-text="<i class='fa fa-spinner fa-spin '></i> <?php echo $this->lang->line('please_wait'); ?>"><i class="fa fa-pencil-square-o"></i></button>
                                                     <?php }?>
 													
 													<button type="button" data-toggle="tooltip" title="<?php echo $this->lang->line('view'); ?>" class="view_template btn btn-primary btn-xs" id="load" data-record-id="<?php echo $note_value->id; ?>" data-loading-text="<i class='fa fa-spinner fa-spin '></i> <?php echo $this->lang->line('please_wait'); ?>"><i class="fa fa-reorder"></i></button>
-													
                                                 </td>
                                             </tr>
                                             <?php
