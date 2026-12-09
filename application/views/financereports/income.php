@@ -1,3 +1,10 @@
+<style>
+    .content table tbody td b:only-child {
+        padding-right: 0 !important;
+        min-width: 0 !important;
+        text-align: inherit !important;
+    }
+</style>
 <?php
 $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 ?>
@@ -13,7 +20,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                 <div class="box removeboxmius">
                     <div class="box-header ptbnull"></div>
                     <div class="box-header with-border">
-                        <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
+                        <h3 class="box-title"><?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
                     <form role="form" action="<?php echo site_url('financereports/searchreportvalidation') ?>" method="post" class="" id="reportform" >
                         <div class="box-body row">
@@ -50,7 +57,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     <div class="">
                         <div class="box-header ptbnull"></div>
                         <div class="box-header ptbnull">
-                            <h3 class="box-title titlefix"><i class="fa fa-money"></i> <?php echo $this->lang->line('income_report'); ?></h3>
+                            <h3 class="box-title titlefix"><?php echo $this->lang->line('income_report'); ?></h3>
                         </div>
                         <div class="box-body table-responsive">                         
                             <table class="table table-striped table-bordered table-hover income-list" data-export-title="<?php echo $this->lang->line('income_report');  $this->customlib->get_postmessage();   ?>">

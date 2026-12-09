@@ -28,7 +28,7 @@
                             <div class="row">
                                 <div class="col-md-3">
                                     <div class="form-group">
-                                        <label for="exampleInputEmail1"><?php echo $this->lang->line('date'); ?></label><span class="req"> *</span>
+                                        <label for="exampleInputEmail1"><?php echo $this->lang->line('date'); ?><span class="req"> *</span></label>
                                         <input type="text" name="date" value="<?php echo set_value('date', $date); ?>" class="form-control date">
 
                                         <span class="text-danger"><?php echo form_error('date'); ?></span>

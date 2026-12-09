@@ -9,22 +9,23 @@
         <div class="row"> 
 
             <div class="col-md-12">
-                <div class="nav-tabs-custom theme-shadow">
-                    <ul class="nav nav-tabs pull-right">
-                        <?php
-                    if ($this->module_lib->hasModule('online_course')) { ?>
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title"><?php echo $this->lang->line('user_log'); ?></h3>
+                    </div>
+                    <div class="nav-tabs-custom" style="box-shadow: none; margin-bottom: 0;">
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a href="#tab_allusers" data-toggle="tab" data-list="all-list"><?php echo $this->lang->line('all_users'); ?></a></li>
+                            <li><a href="#tab_staff" data-toggle="tab" data-list="staff-list"><?php echo $this->lang->line('staff') ?></a></li>
+                            <li><a href="#tab_student" data-toggle="tab" data-list="student-list"><?php echo $this->lang->line('students'); ?></a></li>
+                            <li><a href="#tab_parent" data-toggle="tab" data-list="parent-list"><?php echo $this->lang->line('parent'); ?></a></li>
+                            <?php
+                        if ($this->module_lib->hasModule('online_course')) { ?>
 
-                        <li><a href="#tab_guest" data-toggle="tab" data-list="guest-list"><?php echo $this->lang->line('guest'); ?></a></li>
+                            <li><a href="#tab_guest" data-toggle="tab" data-list="guest-list"><?php echo $this->lang->line('guest'); ?></a></li>
 
-                    <?php } ?>
-                        <li><a href="#tab_parent" data-toggle="tab" data-list="parent-list"><?php echo $this->lang->line('parent'); ?></a></li>
-                        <li><a href="#tab_student" data-toggle="tab" data-list="student-list"><?php echo $this->lang->line('students'); ?></a></li>
-
-                        <li><a href="#tab_staff" data-toggle="tab" data-list="staff-list"><?php echo $this->lang->line('staff') ?></a></li>
-                        <li class="active"><a href="#tab_allusers" data-toggle="tab" data-list="all-list"><?php echo $this->lang->line('all_users'); ?></a></li>
-
-                        <li class="pull-left header"><?php echo $this->lang->line('user_log'); ?></li>
-                    </ul>				
+                        <?php } ?>
+                        </ul>				
 					
                     <div class="tab-content">					
                         <div class="tab-pane active table-responsive" id="tab_allusers">

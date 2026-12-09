@@ -2,6 +2,11 @@
 $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 ?>
 <style type="text/css">
+    .content table tbody td b:only-child {
+        padding-right: 0 !important;
+        min-width: 0 !important;
+        text-align: inherit !important;
+    }
     /*REQUIRED*/
     .carousel-row {
         margin-bottom: 10px;
@@ -86,7 +91,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                 <div class="box removeboxmius">
                     <div class="box-header ptbnull"></div>
                     <div class="box-header with-border">
-                        <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
+                        <h3 class="box-title"><?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
 
                     <form role="form" action="<?php echo site_url('financereports/searchreportvalidation') ?>" method="post" class="" id="reportform">
@@ -128,7 +133,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     <div class="">
                         <div class="box-header ptbnull"></div>
                         <div class="box-header ptbnull">
-                            <h3 class="box-title titlefix"><i class="fa fa-money"></i> <?php echo $this->lang->line('expense_report'); ?></h3>
+                            <h3 class="box-title titlefix"><?php echo $this->lang->line('expense_report'); ?></h3>
                         </div>
                         <div class="box-body table-responsive">
                             <div class="download_label"><?php echo $this->lang->line('expense_report').' '.

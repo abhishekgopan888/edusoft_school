@@ -111,7 +111,7 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="form-group col-md-12">
-                            <label><?php echo $this->lang->line('event_for'); ?></label><small class="req"> *</small>&nbsp;&nbsp;&nbsp;
+                            <label><?php echo $this->lang->line('event_for'); ?><small class="req"> *</small></label>&nbsp;&nbsp;&nbsp;
                             <label class="radio-inline">
                                 <input onchange="hideshowclass()" type="radio" name="event_for" id="all" value="all" autocomplete="off" checked> <?php echo $this->lang->line('all_alumni'); ?>&nbsp;&nbsp;&nbsp;
                             </label>
@@ -201,7 +201,7 @@
                         </div>
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label><?php echo $this->lang->line('template_id'); ?> </label> (<?php echo $this->lang->line('this_field_is_reqiured_only_for_indian_sms_gateway'); ?>)
+                                <label><?php echo $this->lang->line('template_id'); ?> (<?php echo $this->lang->line('this_field_is_reqiured_only_for_indian_sms_gateway'); ?>)</label>
                                 <input type="text" name="template_id" id="template_id" class="form-control" autocomplete="off">
                             </div>
                         </div>

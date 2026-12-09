@@ -13,13 +13,15 @@
         <div class="row">
 
             <div class="col-md-12">
-                <div class="nav-tabs-custom theme-shadow">
-                    <ul class="nav nav-tabs pull-right">
-                        <li><a href="#tab_parent" data-toggle="tab"><?php echo $this->lang->line('staff') ?></a></li>
-                        <li class="active"><a href="#tab_student" data-toggle="tab" ><?php echo $this->lang->line('student') ?></a></li>
-                        <li class="pull-left header"><?php echo $this->lang->line('system_fields'); ?></li>
-
-                    </ul>
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title"><?php echo $this->lang->line('system_fields'); ?></h3>
+                    </div>
+                    <div class="nav-tabs-custom" style="box-shadow: none; margin-bottom: 0;">
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a href="#tab_student" data-toggle="tab"><?php echo $this->lang->line('student') ?></a></li>
+                            <li><a href="#tab_parent" data-toggle="tab"><?php echo $this->lang->line('staff') ?></a></li>
+                        </ul>
                     <div class="tab-content">
                         <div class="tab-pane active table-responsive" id="tab_student">
                             <div class="download_label"><?php echo $this->lang->line('system_fields'); ?></div>

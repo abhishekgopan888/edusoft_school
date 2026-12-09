@@ -7,6 +7,18 @@ $admin = $this->customlib->getLoggedInUserData();
         <form id="evaluation_data" method="post" class="ptt10" style="min-height: 500px;">
             <div class="download_label"><?php echo $this->lang->line("homework_evaluation") . ' ' . $this->lang->line("report") . ' ' . $result[0]["class"] . "(" . $result[0]["section"] . ")  " . $result[0]["name"]; ?></div>
             <div class="table-responsive mailbox-messages">
+                <style>
+                    #modaltable {
+                        table-layout: fixed !important;
+                        width: 100% !important;
+                    }
+                    #modaltable colgroup col,
+                    #modaltable thead th,
+                    #modaltable tbody td {
+                        width: 33.33% !important;
+                        min-width: 0 !important;
+                    }
+                </style>
                 <table class="table table-striped table-bordered table-hover example" cellspacing="0" width="100%" id="modaltable">
                     <thead>
                         <tr>
