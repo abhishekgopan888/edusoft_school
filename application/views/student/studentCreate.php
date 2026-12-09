@@ -63,28 +63,38 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         value="<?php echo set_value('sibling_name'); ?>" id="sibling_name_next">
                                     <input type="hidden" name="sibling_id"
                                         value="<?php echo set_value('sibling_id', 0); ?>" id="sibling_id">
-                                    <div class="row">
-                                        <?php if (!$adm_auto_insert) {?>
-                                        <div class="col-md-3">
+                                    <?php
+                                        $img_ext_list = !empty($filetype->image_extension) ? $filetype->image_extension : 'jpg, jpeg, png';
+                                        $img_max_mb   = !empty($filetype->image_size) ? number_format($filetype->image_size / 1048576, 2) : '2.00';
+                                        $doc_ext_list = !empty($filetype->file_extension) ? $filetype->file_extension : 'pdf, doc, docx, jpg, jpeg, png';
+                                        $doc_max_mb   = !empty($filetype->file_size) ? number_format($filetype->file_size / 1048576, 2) : '10.00';
+                                        $img_accept   = '.' . implode(',.', array_map('trim', explode(',', strtolower($img_ext_list))));
+                                        $doc_accept   = '.' . implode(',.', array_map('trim', explode(',', strtolower($doc_ext_list))));
+                                        $img_hint     = 'Allowed: ' . strtoupper($img_ext_list) . ' | Max: ' . $img_max_mb . ' MB';
+                                        $doc_hint     = 'Allowed: ' . strtoupper($doc_ext_list) . ' | Max: ' . $doc_max_mb . ' MB';
+                                    ?>
+                                    <div class="row" style="display:flex; flex-wrap:wrap;">
+                                        <div class="col-md-3 col-sm-6">
                                             <div class="form-group">
                                                 <label
-                                                    for="exampleInputEmail1"><?php echo $this->lang->line('admission_no'); ?></label>
+                                                    for="admission_no"><?php echo $this->lang->line('admission_no'); ?></label>
                                                 <small class="req"> *</small>
                                                 <input autofocus="" id="admission_no" name="admission_no" placeholder=""
                                                     type="text" class="form-control"
-                                                    value="<?php echo set_value('admission_no'); ?>" />
+                                                    value="<?php echo set_value('admission_no', isset($next_admission_no) ? $next_admission_no : ''); ?>" readonly />
+                                                <small class="text-muted">Auto-generated (unique in school)</small>
                                                 <span
                                                     class="text-danger"><?php echo form_error('admission_no'); ?></span>
                                             </div>
                                         </div>
-                                        <?php }?>
                                         <?php if ($sch_setting->roll_no) {?>
                                         <div class="col-md-3">
                                             <div class="form-group">
                                                 <label
-                                                    for="exampleInputEmail1"><?php echo $this->lang->line('roll_number'); ?></label>
+                                                    for="roll_no"><?php echo $this->lang->line('roll_number'); ?></label><small class="req"> *</small>
                                                 <input id="roll_no" name="roll_no" placeholder="" type="text"
-                                                    class="form-control" value="<?php echo set_value('roll_no'); ?>" />
+                                                    class="form-control" value="<?php echo set_value('roll_no'); ?>" required />
+                                                <small class="text-muted">Unique in class</small>
                                                 <span class="text-danger"><?php echo form_error('roll_no'); ?></span>
                                             </div>
                                         </div>
@@ -122,10 +132,10 @@ if (set_value('class_id') == $class['id']) {
                                                 <span class="text-danger"><?php echo form_error('section_id'); ?></span>
                                             </div>
                                         </div>
-                                        <div class="col-md-3">
+                                        <div class="col-md-3 col-sm-6">
                                             <div class="form-group">
-                                                <label for="syllabus"><?php echo $this->lang->line('syllabus') ? $this->lang->line('syllabus') : 'Syllabus'; ?></label>
-                                                <select id="syllabus" name="syllabus" class="form-control">
+                                                <label for="syllabus"><?php echo $this->lang->line('syllabus') ? $this->lang->line('syllabus') : 'Syllabus'; ?></label><small class="req"> *</small>
+                                                <select id="syllabus" name="syllabus" class="form-control" required>
                                                     <option value=""><?php echo $this->lang->line('select'); ?></option>
                                                     <option value="NCERT" <?php echo set_value('syllabus') == 'NCERT' ? 'selected="selected"' : ''; ?>>NCERT</option>
                                                     <option value="SCERT" <?php echo set_value('syllabus') == 'SCERT' ? 'selected="selected"' : ''; ?>>SCERT</option>
@@ -133,16 +143,14 @@ if (set_value('class_id') == $class['id']) {
                                                 <span class="text-danger"><?php echo form_error('syllabus'); ?></span>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-3">
+                                        <div class="col-md-3 col-sm-6">
                                             <div class="form-group">
                                                 <label
                                                     for="exampleInputEmail1"><?php echo $this->lang->line('first_name'); ?></label><small
                                                     class="req"> *</small>
                                                 <input id="firstname" name="firstname" placeholder="" type="text"
                                                     class="form-control"
-                                                    value="<?php echo set_value('firstname'); ?>" />
+                                                    value="<?php echo set_value('firstname'); ?>" required />
                                                 <span class="text-danger"><?php echo form_error('firstname'); ?></span>
                                             </div>
                                         </div>
@@ -162,9 +170,9 @@ if (set_value('class_id') == $class['id']) {
                                         <div class="col-md-3">
                                             <div class="form-group">
                                                 <label
-                                                    for="exampleInputEmail1"><?php echo $this->lang->line('last_name'); ?></label>
+                                                    for="exampleInputEmail1"><?php echo $this->lang->line('last_name'); ?></label><small class="req"> *</small>
                                                 <input id="lastname" name="lastname" placeholder="" type="text"
-                                                    class="form-control" value="<?php echo set_value('lastname'); ?>" />
+                                                    class="form-control" value="<?php echo set_value('lastname'); ?>" required />
                                                 <span class="text-danger"><?php echo form_error('lastname'); ?></span>
                                             </div>
                                         </div>
@@ -201,11 +209,9 @@ if (set_value('gender') == $key) {
                                                 <span class="text-danger"><?php echo form_error('dob'); ?></span>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="row">
                                         <?php if ($sch_setting->category) {
     ?>
-                                        <div class="col-md-2">
+                                        <div class="col-md-3 col-sm-6">
                                             <div class="form-group">
                                                 <label
                                                     for="exampleInputEmail1"><?php echo $this->lang->line('category'); ?></label>
@@ -226,7 +232,7 @@ if (set_value('category_id') == $category['id']) {
                                             </div>
                                         </div>
                                         <?php }if ($sch_setting->religion) {?>
-                                        <div class="col-md-2">
+                                        <div class="col-md-3 col-sm-6">
                                             <div class="form-group">
                                                 <label
                                                     for="exampleInputEmail1"><?php echo $this->lang->line('religion'); ?></label>
@@ -236,7 +242,7 @@ if (set_value('category_id') == $category['id']) {
                                             </div>
                                         </div>
                                         <?php }if ($sch_setting->cast) {?>
-                                        <div class="col-md-2">
+                                        <div class="col-md-3 col-sm-6">
                                             <div class="form-group">
                                                 <label
                                                     for="exampleInputEmail1"><?php echo $this->lang->line('caste'); ?></label>
@@ -249,9 +255,9 @@ if (set_value('category_id') == $category['id']) {
                                         <div class="col-md-3">
                                             <div class="form-group">
                                                 <label
-                                                    for="exampleInputEmail1"><?php echo $this->lang->line('mobile_number'); ?></label>
+                                                    for="exampleInputEmail1"><?php echo $this->lang->line('mobile_number'); ?></label><small class="req"> *</small>
                                                 <input id="mobileno" name="mobileno" placeholder="" type="text" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
-                                                    class="form-control" value="<?php echo set_value('mobileno'); ?>" />
+                                                    class="form-control" value="<?php echo set_value('mobileno'); ?>" required />
                                                 <span class="text-danger"><?php echo form_error('mobileno'); ?></span>
                                             </div>
                                         </div>
@@ -259,17 +265,16 @@ if (set_value('category_id') == $category['id']) {
                                         <div class="col-md-3">
                                             <div class="form-group">
                                                 <label
-                                                    for="exampleInputEmail1"><?php echo $this->lang->line('email'); ?></label>
-                                                <input id="email" name="email" placeholder="" type="text"
-                                                    class="form-control" value="<?php echo set_value('email'); ?>" />
+                                                    for="email"><?php echo $this->lang->line('email'); ?></label><small class="req"> *</small>
+                                                <input id="email" name="email" placeholder="example@gmail.com" type="email"
+                                                    class="form-control" value="<?php echo set_value('email'); ?>" required />
+                                                <small class="text-muted">Must be a @gmail.com address</small>
                                                 <span class="text-danger"><?php echo form_error('email'); ?></span>
                                             </div>
                                         </div>
                                         <?php }?>
-                                    </div>
-                                    <div class="row">
                                         <?php if ($sch_setting->admission_date) {?>
-                                        <div class="col-md-3">
+                                        <div class="col-md-3 col-sm-6">
                                             <div class="form-group">
                                                 <label
                                                     for="exampleInputEmail1"><?php echo $this->lang->line('admission_date'); ?></label>
@@ -288,8 +293,9 @@ if (set_value('category_id') == $category['id']) {
                                                     for="exampleInputFile"><?php echo $this->lang->line('student_photo'); ?>
                                                     (100px X 100px)</label>
                                                 <div><input class="filestyle form-control" type='file' name='image'
-                                                        id="image" size='20' />
+                                                        id="image" size='20' accept="<?php echo htmlspecialchars($img_accept); ?>" />
                                                 </div>
+                                                <small class="text-muted"><?php echo htmlspecialchars($img_hint); ?></small>
                                                 <span class="text-danger"><?php echo form_error('file'); ?></span>
                                             </div>
                                         </div>
@@ -341,10 +347,8 @@ if ($sch_setting->is_student_house) {
 }
 ?>
 
-                                    </div>
-                                    <div class="row">
                                         <?php if ($sch_setting->student_height) {?>
-                                        <div class="col-md-3 col-xs-12">
+                                        <div class="col-md-3 col-sm-6 col-xs-12">
                                             <div class="form-group">
                                                 <label
                                                     for="exampleInputEmail1"><?php echo $this->lang->line('height'); ?></label>
@@ -970,8 +974,9 @@ echo $this->customlib->dateformat($fee_type_value->due_date);
                                                 for="exampleInputFile"><?php echo $this->lang->line('father_photo'); ?>
                                                 (100px X 100px)</label>
                                             <div><input class="filestyle form-control" type='file' name='father_pic'
-                                                    id="file" size='20' />
+                                                    id="file" size='20' accept="<?php echo htmlspecialchars($img_accept); ?>" />
                                             </div>
+                                            <small class="text-muted"><?php echo htmlspecialchars($img_hint); ?></small>
                                             <span class="text-danger"><?php echo form_error('file'); ?></span>
                                         </div>
                                     </div>
@@ -1017,8 +1022,9 @@ echo $this->customlib->dateformat($fee_type_value->due_date);
                                                 for="exampleInputFile"><?php echo $this->lang->line('mother_photo'); ?>
                                                 (100px X 100px)</label>
                                             <div><input class="filestyle form-control" type='file' name='mother_pic'
-                                                    id="file" size='20' />
+                                                    id="file" size='20' accept="<?php echo htmlspecialchars($img_accept); ?>" />
                                             </div>
+                                            <small class="text-muted"><?php echo htmlspecialchars($img_hint); ?></small>
                                             <span class="text-danger"><?php echo form_error('file'); ?></span>
                                         </div>
                                     </div>
@@ -1135,8 +1141,9 @@ if ($sch_setting->guardian_phone) {
                                                 for="exampleInputFile"><?php echo $this->lang->line('guardian_photo'); ?>
                                                 (100px X 100px)</label>
                                             <div><input class="filestyle form-control" type='file' name='guardian_pic'
-                                                    id="file" size='20' />
+                                                    id="file" size='20' accept="<?php echo htmlspecialchars($img_accept); ?>" />
                                             </div>
+                                            <small class="text-muted"><?php echo htmlspecialchars($img_hint); ?></small>
                                             <span class="text-danger"><?php echo form_error('file'); ?></span>
                                         </div>
                                     </div>
@@ -1180,9 +1187,9 @@ if ($sch_setting->guardian_phone) {
                                                 </div>
                                                 <div class="form-group">
                                                     <label
-                                                        for="exampleInputEmail1"><?php echo $this->lang->line('current_address'); ?></label>
+                                                        for="exampleInputEmail1"><?php echo $this->lang->line('current_address'); ?></label><small class="req"> *</small>
                                                     <textarea id="current_address" name="current_address" placeholder=""
-                                                        class="form-control"><?php echo set_value('current_address'); ?></textarea>
+                                                        class="form-control" minlength="5" required><?php echo set_value('current_address'); ?></textarea>
                                                     <span
                                                         class="text-danger"><?php echo form_error('current_address'); ?></span>
                                                 </div>
@@ -1343,7 +1350,8 @@ echo set_value('rte') == "no" ? "checked" : "";
                                                                         </td>
                                                                         <td>
                                                                             <input class="filestyle form-control"
-                                                                                type='file' name='first_doc' id="doc1">
+                                                                                type='file' name='first_doc' id="doc1" accept="<?php echo htmlspecialchars($doc_accept); ?>">
+                                                                            <small class="text-muted"><?php echo htmlspecialchars($doc_hint); ?></small>
                                                                             <span
                                                                                 class="text-danger"><?php echo form_error('first_doc'); ?></span>
                                                                         </td>
@@ -1355,7 +1363,8 @@ echo set_value('rte') == "no" ? "checked" : "";
                                                                         </td>
                                                                         <td>
                                                                             <input class="filestyle form-control"
-                                                                                type='file' name='second_doc' id="doc1">
+                                                                                type='file' name='second_doc' id="doc1" accept="<?php echo htmlspecialchars($doc_accept); ?>">
+                                                                            <small class="text-muted"><?php echo htmlspecialchars($doc_hint); ?></small>
                                                                             <span
                                                                                 class="text-danger"><?php echo form_error('second_doc'); ?></span>
                                                                         </td>
@@ -1381,7 +1390,8 @@ echo set_value('rte') == "no" ? "checked" : "";
                                                                         </td>
                                                                         <td>
                                                                             <input class="filestyle form-control"
-                                                                                type='file' name='fourth_doc' id="doc1">
+                                                                                type='file' name='fourth_doc' id="doc1" accept="<?php echo htmlspecialchars($doc_accept); ?>">
+                                                                            <small class="text-muted"><?php echo htmlspecialchars($doc_hint); ?></small>
                                                                             <span
                                                                                 class="text-danger"><?php echo form_error('fourth_doc'); ?></span>
                                                                         </td>
@@ -1393,7 +1403,8 @@ echo set_value('rte') == "no" ? "checked" : "";
                                                                         </td>
                                                                         <td>
                                                                             <input class="filestyle form-control"
-                                                                                type='file' name='fifth_doc' id="doc1">
+                                                                                type='file' name='fifth_doc' id="doc1" accept="<?php echo htmlspecialchars($doc_accept); ?>">
+                                                                            <small class="text-muted"><?php echo htmlspecialchars($doc_hint); ?></small>
                                                                             <span
                                                                                 class="text-danger"><?php echo form_error('fifth_doc'); ?></span>
                                                                         </td>
@@ -2068,6 +2079,73 @@ $(document).on('input', '#mobileno, #father_phone, #mother_phone, #guardian_phon
 $(document).on('keypress', '#mobileno, #father_phone, #mother_phone, #guardian_phone', function(e) {
     if (e.which < 48 || e.which > 57) {
         e.preventDefault();
+    }
+});
+
+// Auto-capitalize first letter and enforce letter-only names
+$(document).on('input blur', '#firstname, #lastname, #middlename', function() {
+    var val = $(this).val().replace(/[^a-zA-Z\s.']/g, '');
+    if (val.length > 0) {
+        val = val.charAt(0).toUpperCase() + val.slice(1);
+    }
+    $(this).val(val);
+    if (this.setCustomValidity) {
+        this.setCustomValidity('');
+    }
+});
+
+$(document).ready(function() {
+    if ($.fn.datepicker) {
+        $('#dob').datepicker('setEndDate', '-1d');
+    }
+});
+
+$('#form1').on('submit', function(e) {
+    var nameRegex = /^[A-Z][a-zA-Z\s.']*$/;
+    var first = $.trim($('#firstname').val() || '');
+    if (first && !nameRegex.test(first)) {
+        alert('First Name must start with a capital letter and contain only letters.');
+        $('#firstname').focus();
+        e.preventDefault();
+        return false;
+    }
+    var $last = $('#lastname');
+    if ($last.length) {
+        var last = $.trim($last.val() || '');
+        if (!last || !nameRegex.test(last)) {
+            alert('Last Name is required and must start with a capital letter.');
+            $last.focus();
+            e.preventDefault();
+            return false;
+        }
+    }
+    var $mob = $('#mobileno');
+    if ($mob.length && !/^[0-9]{10}$/.test($.trim($mob.val() || ''))) {
+        alert('Mobile Number is required and must be exactly 10 digits.');
+        $mob.focus();
+        e.preventDefault();
+        return false;
+    }
+    var $email = $('#email');
+    if ($email.length && !/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test($.trim($email.val() || ''))) {
+        alert('Email is required and must be a valid @gmail.com address.');
+        $email.focus();
+        e.preventDefault();
+        return false;
+    }
+    var $roll = $('#roll_no');
+    if ($roll.length && $.trim($roll.val() || '') === '') {
+        alert('Roll Number is required and must be unique in the selected class.');
+        $roll.focus();
+        e.preventDefault();
+        return false;
+    }
+    var $addr = $('#current_address');
+    if ($addr.length && $.trim($addr.val() || '').length < 5) {
+        alert('Current Address is required and must be at least 5 characters.');
+        $addr.focus();
+        e.preventDefault();
+        return false;
     }
 });
 </script>

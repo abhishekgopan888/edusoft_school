@@ -2112,6 +2112,54 @@ class Student_model extends MY_Model
         }
     }
 
+    public function generate_unique_admission_no($sch_setting = null)
+    {
+        if (empty($sch_setting)) {
+            $sch_setting = $this->setting_model->getSetting();
+        }
+        $prefix     = !empty($sch_setting->adm_prefix) ? (string) $sch_setting->adm_prefix : '';
+        $digits     = !empty($sch_setting->adm_no_digit) ? (int) $sch_setting->adm_no_digit : 4;
+        $start_from = !empty($sch_setting->adm_start_from) ? (int) preg_replace('/\D/', '', (string) $sch_setting->adm_start_from) : 1;
+        if ($start_from < 1) {
+            $start_from = 1;
+        }
+
+        $num = $start_from;
+        $last_student = $this->lastRecord();
+        if (!empty($last_student) && !empty($last_student->admission_no)) {
+            $stripped = $prefix !== '' ? str_replace($prefix, '', (string) $last_student->admission_no) : (string) $last_student->admission_no;
+            $numeric  = (int) preg_replace('/\D/', '', $stripped);
+            if ($numeric >= $start_from) {
+                $num = $numeric + 1;
+            }
+        }
+
+        $candidate = $prefix . sprintf("%0" . $digits . "d", $num);
+        while ($this->check_adm_exists($candidate)) {
+            $num++;
+            $candidate = $prefix . sprintf("%0" . $digits . "d", $num);
+        }
+        return $candidate;
+    }
+
+    public function check_class_roll_exists($roll_no, $class_id, $exclude_student_id = null)
+    {
+        $roll_no = trim((string) $roll_no);
+        if ($roll_no === '' || empty($class_id)) {
+            return false;
+        }
+        $this->db->select('s.id')
+            ->from('students s')
+            ->join('student_session ss', 'ss.student_id = s.id', 'inner')
+            ->where('ss.class_id', (int) $class_id)
+            ->where('ss.session_id', $this->current_session)
+            ->where('s.roll_no', $roll_no);
+        if (!empty($exclude_student_id)) {
+            $this->db->where('s.id !=', (int) $exclude_student_id);
+        }
+        return $this->db->limit(1)->get()->num_rows() > 0;
+    }
+
     public function lastRecord()
     {
         $last_row = $this->db->select('*')->order_by('id', "desc")->limit(1)->get('students')->row();

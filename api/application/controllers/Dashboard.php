@@ -121,17 +121,17 @@ class Dashboard extends CI_Controller
     {
         $this->_check_auth();
 
-        $date       = $this->input->get('date') ? trim($this->input->get('date')) : date('Y-m-d');
-        $route_id   = $this->input->get('route_id') ? (int)$this->input->get('route_id') : null;
-        $vehicle_id = $this->input->get('vehicle_id') ? (int)$this->input->get('vehicle_id') : null;
-        $is_today   = ($date === date('Y-m-d'));
+        $date = $this->input->get('date') ? trim($this->input->get('date')) : date('Y-m-d');
+        $route_id = $this->input->get('route_id') ? (int) $this->input->get('route_id') : null;
+        $vehicle_id = $this->input->get('vehicle_id') ? (int) $this->input->get('vehicle_id') : null;
+        $is_today = ($date === date('Y-m-d'));
 
         // Resolve current active session_id
         $current_session_id = null;
         if ($this->db->table_exists('sch_settings')) {
             $sch_row = $this->db->select('session_id')->from('sch_settings')->limit(1)->get()->row_array();
             if (!empty($sch_row['session_id'])) {
-                $current_session_id = (int)$sch_row['session_id'];
+                $current_session_id = (int) $sch_row['session_id'];
             }
         }
 
@@ -139,9 +139,9 @@ class Dashboard extends CI_Controller
         $attendance_map = [];
         if (!empty($date) && $this->db->table_exists('student_attendences')) {
             $att_records = $this->db->select('student_session_id, attendence_type_id, remark')
-                                    ->from('student_attendences')
-                                    ->where('date', $date)
-                                    ->get()->result_array();
+                ->from('student_attendences')
+                ->where('date', $date)
+                ->get()->result_array();
             foreach ($att_records as $att) {
                 $attendance_map[$att['student_session_id']] = $att;
             }
@@ -151,13 +151,13 @@ class Dashboard extends CI_Controller
         $boarding_point_map = [];
         if (!empty($date) && $this->db->table_exists('boarding_point')) {
             $bp_records = $this->db->select('studentid, status')
-                                   ->from('boarding_point')
-                                   ->where('DATE(timestamp)', $date)
-                                   ->order_by('timestamp', 'DESC')
-                                   ->order_by('id', 'DESC')
-                                   ->get()->result_array();
+                ->from('boarding_point')
+                ->where('DATE(timestamp)', $date)
+                ->order_by('timestamp', 'DESC')
+                ->order_by('id', 'DESC')
+                ->get()->result_array();
             foreach ($bp_records as $bp) {
-                $st_id = (int)$bp['studentid'];
+                $st_id = (int) $bp['studentid'];
                 if (!isset($boarding_point_map[$st_id]) && !empty($bp['status'])) {
                     $boarding_point_map[$st_id] = strtolower(trim($bp['status']));
                 }
@@ -177,12 +177,12 @@ class Dashboard extends CI_Controller
                 COALESCE(vr.route_id, rpp.transport_route_id) as route_id,
                 vr.vehicle_id
             ')
-            ->from('student_session ss')
-            ->join('students s', 's.id = ss.student_id')
-            ->join('route_pickup_point rpp', 'rpp.id = ss.route_pickup_point_id', 'left')
-            ->join('vehicle_routes vr', 'vr.id = ss.vehroute_id', 'left')
-            ->where('s.is_active', 'yes')
-            ->where('((ss.vehroute_id IS NOT NULL AND ss.vehroute_id > 0) OR (ss.route_pickup_point_id IS NOT NULL AND ss.route_pickup_point_id > 0))', null, false);
+                ->from('student_session ss')
+                ->join('students s', 's.id = ss.student_id')
+                ->join('route_pickup_point rpp', 'rpp.id = ss.route_pickup_point_id', 'left')
+                ->join('vehicle_routes vr', 'vr.id = ss.vehroute_id', 'left')
+                ->where('s.is_active', 'yes')
+                ->where('((ss.vehroute_id IS NOT NULL AND ss.vehroute_id > 0) OR (ss.route_pickup_point_id IS NOT NULL AND ss.route_pickup_point_id > 0))', null, false);
 
             if ($current_session_id) {
                 $this->db->where('ss.session_id', $current_session_id);
@@ -201,19 +201,19 @@ class Dashboard extends CI_Controller
         $students_by_route = [];
         $seen_students = [];
         foreach ($all_students as $st) {
-            $s_id  = (int)$st['student_id'];
+            $s_id = (int) $st['student_id'];
             if (isset($seen_students[$s_id])) {
                 continue;
             }
             $seen_students[$s_id] = true;
-            $ss_id = !empty($st['student_session_id']) ? (int)$st['student_session_id'] : $s_id;
+            $ss_id = !empty($st['student_session_id']) ? (int) $st['student_session_id'] : $s_id;
 
             $b_status = ($is_today && !empty($st['boarding_status'])) ? strtolower(trim($st['boarding_status'])) : 'pending';
             if (in_array($b_status, ['deboarded', 'drop'], true)) {
                 $b_status = 'dropped';
             }
             if (isset($attendance_map[$ss_id])) {
-                $att_type = (int)$attendance_map[$ss_id]['attendence_type_id'];
+                $att_type = (int) $attendance_map[$ss_id]['attendence_type_id'];
                 if ($att_type === 1) {
                     $b_status = 'boarded';
                 } elseif ($att_type === 6 || (isset($attendance_map[$ss_id]['remark']) && strpos(strtolower($attendance_map[$ss_id]['remark']), 'drop') !== false)) {
@@ -232,7 +232,7 @@ class Dashboard extends CI_Controller
                 }
             }
 
-            $r_id = !empty($st['route_id']) ? (int)$st['route_id'] : 0;
+            $r_id = !empty($st['route_id']) ? (int) $st['route_id'] : 0;
             if ($r_id > 0) {
                 $students_by_route[$r_id][] = $b_status;
             }
@@ -260,16 +260,16 @@ class Dashboard extends CI_Controller
         }
 
         $routes_list = [];
-        $all_total   = 0;
+        $all_total = 0;
         $all_boarded = 0;
         $all_dropped = 0;
         $all_pending = 0;
 
         foreach ($routes_query as $r) {
-            $r_id = (int)$r['id'];
+            $r_id = (int) $r['id'];
             $statuses = isset($students_by_route[$r_id]) ? $students_by_route[$r_id] : [];
 
-            $r_total   = count($statuses);
+            $r_total = count($statuses);
             $r_boarded = 0;
             $r_dropped = 0;
             $r_pending = 0;
@@ -284,20 +284,20 @@ class Dashboard extends CI_Controller
                 }
             }
 
-            $r_progress = $r_total > 0 ? (float)number_format((($r_boarded + $r_dropped) / $r_total) * 100, 2, '.', '') : 0.00;
+            $r_progress = $r_total > 0 ? (float) number_format((($r_boarded + $r_dropped) / $r_total) * 100, 2, '.', '') : 0.00;
 
-            $all_total   += $r_total;
+            $all_total += $r_total;
             $all_boarded += $r_boarded;
             $all_dropped += $r_dropped;
             $all_pending += $r_pending;
 
             $routes_list[] = [
-                'route_id'          => $r_id,
-                'route_title'       => $r['route_title'],
-                'total_students'    => $r_total,
-                'boarded'           => $r_boarded,
-                'pending'           => $r_pending,
-                'dropped'           => $r_dropped,
+                'route_id' => $r_id,
+                'route_title' => $r['route_title'],
+                'total_students' => $r_total,
+                'boarded' => $r_boarded,
+                'pending' => $r_pending,
+                'dropped' => $r_dropped,
                 'boarding_progress' => $r_progress
             ];
         }
@@ -305,13 +305,13 @@ class Dashboard extends CI_Controller
         if ($route_id && !empty($routes_list)) {
             $response_data = $routes_list[0];
         } else {
-            $all_progress = $all_total > 0 ? (float)number_format((($all_boarded + $all_dropped) / $all_total) * 100, 2, '.', '') : 0.00;
+            $all_progress = $all_total > 0 ? (float) number_format((($all_boarded + $all_dropped) / $all_total) * 100, 2, '.', '') : 0.00;
             $response_data = [
-                'total_routes'      => count($routes_list),
-                'total_students'    => $all_total,
-                'boarded'           => $all_boarded,
-                'pending'           => $all_pending,
-                'dropped'           => $all_dropped,
+                'total_routes' => count($routes_list),
+                'total_students' => $all_total,
+                'boarded' => $all_boarded,
+                'pending' => $all_pending,
+                'dropped' => $all_dropped,
                 'boarding_progress' => $all_progress
             ];
         }
