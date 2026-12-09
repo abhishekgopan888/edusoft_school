@@ -1020,18 +1020,18 @@ if ($sch_setting->guardian_name) {
                                     <div class="form-group col-md-12">
                                         <label><?php echo $this->lang->line('if_guardian_is'); ?><small class="req">
                                                 *</small>&nbsp;&nbsp;&nbsp;</label>
-                                        <label class="radio-inline">
-                                            <input type="radio" name="guardian_is" <?php
+                                        <label class="radio-inline" style="display: inline-flex !important; align-items: center !important; gap: 6px; padding-left: 0 !important; margin-left: 0; margin-right: 18px; margin-bottom: 0 !important; cursor: pointer;">
+                                            <input type="radio" name="guardian_is" style="position: static; margin: 0; vertical-align: middle;" <?php
 echo set_value('guardian_is') == "father" ? "checked" : "";
         ?> value="father"> <?php echo $this->lang->line('father'); ?>
                                         </label>
-                                        <label class="radio-inline">
-                                            <input type="radio" name="guardian_is" <?php
+                                        <label class="radio-inline" style="display: inline-flex !important; align-items: center !important; gap: 6px; padding-left: 0 !important; margin-left: 0; margin-right: 18px; margin-bottom: 0 !important; cursor: pointer;">
+                                            <input type="radio" name="guardian_is" style="position: static; margin: 0; vertical-align: middle;" <?php
 echo set_value('guardian_is') == "mother" ? "checked" : "";
         ?> value="mother"> <?php echo $this->lang->line('mother'); ?>
                                         </label>
-                                        <label class="radio-inline">
-                                            <input type="radio" name="guardian_is" <?php
+                                        <label class="radio-inline" style="display: inline-flex !important; align-items: center !important; gap: 6px; padding-left: 0 !important; margin-left: 0; margin-right: 18px; margin-bottom: 0 !important; cursor: pointer;">
+                                            <input type="radio" name="guardian_is" style="position: static; margin: 0; vertical-align: middle;" <?php
 echo set_value('guardian_is') == "other" ? "checked" : "";
         ?> value="other"> <?php echo $this->lang->line('other'); ?>
                                         </label>
