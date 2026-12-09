@@ -25655,6 +25655,30 @@ form[name="employeeform"] .form-group label,
     line-height: 1.4 !important;
 }
 
+form#employeeform .form-group label.radio-inline,
+form[name="employeeform"] .form-group label.radio-inline,
+.box:has(#admission_no) .form-group label.radio-inline,
+.content:has(input[name="admission_no"]) .form-group label.radio-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 18px !important;
+    margin-bottom: 0 !important;
+    font-weight: 400 !important;
+    cursor: pointer !important;
+    position: relative !important;
+}
+
+form#employeeform .form-group label.radio-inline input[type="radio"],
+form[name="employeeform"] .form-group label.radio-inline input[type="radio"],
+.box:has(#admission_no) .form-group label.radio-inline input[type="radio"],
+.content:has(input[name="admission_no"]) .form-group label.radio-inline input[type="radio"] {
+    position: static !important;
+    margin: 0 !important;
+}
+
 /* Required Asterisk */
 form#employeeform .form-group label small.req,
 form#employeeform .form-group label .req,
