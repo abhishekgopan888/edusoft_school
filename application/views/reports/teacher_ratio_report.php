@@ -89,13 +89,13 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         </div>
                         <div class="box-body table-responsive">
                             <div class="download_label"> <?php echo $this->lang->line('student_teacher_ratio_report'); ?></div>
-                            <table class="table table-striped table-bordered table-hover example"  data-export-title="<?php echo $this->lang->line('student_teacher_ratio_report');?>">
+                            <table class="table table-striped table-bordered table-hover example" style="table-layout: fixed; width: 100%;" data-export-title="<?php echo $this->lang->line('student_teacher_ratio_report');?>">
                                 <thead>
                                     <tr>
-                                        <th><?php echo $this->lang->line('class_section'); ?></th>
-                                        <th class="dt-body-left dt-head-left"><?php echo $this->lang->line('total_students'); ?></th>
-                                        <th class="dt-body-left dt-head-left"><?php echo $this->lang->line('total_assigned_teachers'); ?></th>
-                                        <th><?php echo $this->lang->line('student_teacher_ratio'); ?></th>
+                                        <th style="width: 25%;"><?php echo $this->lang->line('class_section'); ?></th>
+                                        <th style="width: 25%;" class="dt-body-left dt-head-left"><?php echo $this->lang->line('total_students'); ?></th>
+                                        <th style="width: 25%;" class="dt-body-left dt-head-left"><?php echo $this->lang->line('total_assigned_teachers'); ?></th>
+                                        <th style="width: 25%; text-align: center !important;" class="text-center dt-body-center dt-head-center"><?php echo $this->lang->line('student_teacher_ratio'); ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -108,7 +108,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <td><?php echo $value['class'] . " (" . $value['section'] . ")"; ?></td>
                                             <td class="dt-body-left dt-head-left"><?php echo $value['total_student']; ?></td>
                                             <td class="dt-body-left dt-head-left"><?php echo $value['total_teacher']; ?></td>
-                                            <td><?php echo $value['teacher_ratio'] ?></td>
+                                            <td class="text-center dt-body-center" style="text-align: center !important;"><?php echo $value['teacher_ratio'] ?></td>
                                         </tr>
                                         <?php
                                         $total_boys += $value['male'];
@@ -122,9 +122,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                 <?php if(!empty($result)){ ?>
                                     <tr>
                                         <td></td>
-                                        <td class="dt-body-left dt-head-left"><b><?php echo $total_students; ?></b></td>
-                                        <td  class="dt-body-left dt-head-left"><b><?php echo $all_teacher; ?></b></td>
-                                        <td class="text text-right"><b><?php echo $all_student_teacher_ratio; ?></b></td>
+                                        <td class="dt-body-left dt-head-left"><b style="padding-right: 0 !important; min-width: 0 !important; text-align: inherit !important;"><?php echo $total_students; ?></b></td>
+                                        <td  class="dt-body-left dt-head-left"><b style="padding-right: 0 !important; min-width: 0 !important; text-align: inherit !important;"><?php echo $all_teacher; ?></b></td>
+                                        <td class="text-center dt-body-center" style="text-align: center !important;"><b style="padding-right: 0 !important; min-width: 0 !important; text-align: inherit !important;"><?php echo $all_student_teacher_ratio; ?></b></td>
                                     </tr>
                                 <?php } ?>
                             </table>

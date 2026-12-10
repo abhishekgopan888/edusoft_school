@@ -98,10 +98,10 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             echo $this->lang->line('balance_fees_report') . "<br>";
                             $this->customlib->get_postmessage();
                             ?></div> 
-                                    <a class="btn btn-default btn-xs pull-right" id="print" data-toggle="tooltip" data-original-title="<?php echo $this->lang->line('print'); ?>" onclick="printDiv()" ><i class="fa fa-print"></i></a> 
-                                   
-                                    <button class="btn btn-default btn-xs pull-right" id="btnExport" data-toggle="tooltip"
-                                     data-original-title="<?php echo $this->lang->line('download_excel'); ?>"  onclick="fnExcelReport();"> <i class="fa fa-file-excel-o"></i></button>  
+                                    <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 12px;">
+                                        <a class="btn btn-default btn-xs" id="print" data-toggle="tooltip" data-original-title="<?php echo $this->lang->line('print'); ?>" onclick="printDiv()" ><i class="fa fa-print"></i></a>
+                                        <button class="btn btn-default btn-xs" id="btnExport" data-toggle="tooltip" data-original-title="<?php echo $this->lang->line('download_excel'); ?>" onclick="fnExcelReport();"><i class="fa fa-file-excel-o"></i></button>
+                                    </div>
                                     <table class="table table-striped table-hover" id="headerTable">
                                         <thead>
                                             <tr>

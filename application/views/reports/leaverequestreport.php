@@ -94,17 +94,29 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         </div>
                         <div class="box-body table-responsive">
                             
-                            <table class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('leave_request_report'); ?>">
+                            <style>
+                                .box-body table.example {
+                                    table-layout: fixed !important;
+                                    width: 100% !important;
+                                }
+                                .content .box-body table.example colgroup col,
+                                .content .box-body table.example thead th,
+                                .content .box-body table.example tbody td {
+                                    width: 12.5% !important;
+                                    min-width: 0 !important;
+                                }
+                            </style>
+                            <table class="table table-striped table-bordered table-hover example" style="table-layout: fixed; width: 100%;" data-export-title="<?php echo $this->lang->line('leave_request_report'); ?>">
                                 <thead>
 									<tr>
-                                        <th><?php echo $this->lang->line('staff'); ?></th>
-                                        <th><?php echo $this->lang->line('leave_type'); ?></th>
-                                        <th><?php echo $this->lang->line('half_day'); ?></th>
-                                        <th><?php echo $this->lang->line('date_of_joining'); ?></th>
-                                        <th><?php echo $this->lang->line('apply_date'); ?></th>
-                                        <th><?php echo $this->lang->line('leave_date'); ?></th>
-                                        <th><?php echo $this->lang->line('days'); ?></th>
-                                        <th><?php echo $this->lang->line('status'); ?></th>
+                                        <th style="width: 12.5%;"><?php echo $this->lang->line('staff'); ?></th>
+                                        <th style="width: 12.5%;"><?php echo $this->lang->line('leave_type'); ?></th>
+                                        <th style="width: 12.5%;"><?php echo $this->lang->line('half_day'); ?></th>
+                                        <th style="width: 12.5%;"><?php echo $this->lang->line('date_of_joining'); ?></th>
+                                        <th style="width: 12.5%;"><?php echo $this->lang->line('apply_date'); ?></th>
+                                        <th style="width: 12.5%;"><?php echo $this->lang->line('leave_date'); ?></th>
+                                        <th style="width: 12.5%;"><?php echo $this->lang->line('days'); ?></th>
+                                        <th style="width: 12.5%;"><?php echo $this->lang->line('status'); ?></th>
 									</tr>
                                         </thead>
                                         <tbody>
