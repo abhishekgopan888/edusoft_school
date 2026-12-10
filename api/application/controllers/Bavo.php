@@ -124,6 +124,7 @@ class Bavo extends Base
             ->or_where('ss.id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
             ->or_where('u.id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
         ->group_end()
+        ->order_by("CASE WHEN s.id = " . (is_numeric($student_id_input) ? (int)$student_id_input : -1) . " THEN 1 WHEN s.admission_no = " . $this->db->escape($student_id_input) . " THEN 2 ELSE 3 END", 'ASC', false)
         ->order_by('ss.id', 'DESC')
         ->limit(1)
         ->get()->row_array();
