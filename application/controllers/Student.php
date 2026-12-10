@@ -1004,6 +1004,10 @@ class Student extends Admin_Controller
 
                         $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
                         redirect('student/create');
+                    } else {
+                        $err_msg = !empty($response['message']) ? $response['message'] : 'Failed to register student. Please try again.';
+                        $this->session->set_flashdata('msg', '<div class="alert alert-danger">' . $err_msg . '</div>');
+                        redirect('student/create');
                     }
                 } else {
 
