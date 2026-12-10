@@ -244,13 +244,16 @@ class Bavo extends Base
         $min_stop_dist = null;
 
         if ($route_id && $this->db->table_exists('route_pickup_point')) {
+            $point_type_select = $this->db->field_exists('point_type', 'route_pickup_point')
+                ? 'rpp.point_type'
+                : "'stop' as point_type";
             $stops_raw = $this->db->select('
                 rpp.id as route_pickup_point_id,
                 rpp.pickup_point_id,
                 rpp.pickup_time,
                 rpp.destination_distance,
                 rpp.order_number,
-                rpp.point_type,
+                ' . $point_type_select . ',
                 pp.name as pickup_point_name,
                 pp.latitude,
                 pp.longitude
