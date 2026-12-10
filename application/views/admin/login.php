@@ -149,7 +149,7 @@
             .login-left {
                 flex: 0 0 490px;
                 max-width: 100%;
-                background: #fdedff;
+                background: #fef9ff;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;

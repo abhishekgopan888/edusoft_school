@@ -133,7 +133,51 @@
 
                         <div class="box-body">
                             <div class="form-group mb0">
-                                <div class="input-group input-group-sm">
+                                <style>
+                                    .featured-image-group {
+                                        display: flex !important;
+                                        align-items: stretch !important;
+                                        width: 100%;
+                                    }
+                                    .featured-image-group .form-control {
+                                        flex: 1 1 auto;
+                                        margin-bottom: 0 !important;
+                                        border-top-right-radius: 0 !important;
+                                        border-bottom-right-radius: 0 !important;
+                                    }
+                                    .featured-image-group .input-group-btn {
+                                        display: flex !important;
+                                        align-items: stretch !important;
+                                        width: auto !important;
+                                    }
+                                    .featured-image-group .input-group-btn > .btn.feture_image_btn {
+                                        display: flex !important;
+                                        align-items: center !important;
+                                        justify-content: center !important;
+                                        height: 100% !important;
+                                        margin: 0 !important;
+                                        border-top-left-radius: 0 !important;
+                                        border-bottom-left-radius: 0 !important;
+                                        border-top-right-radius: 6px !important;
+                                        border-bottom-right-radius: 6px !important;
+                                    }
+                                    .form-group .featured-image-group .input-group-btn:last-child > .btn.delete_media {
+                                        display: flex !important;
+                                        align-items: center !important;
+                                        justify-content: center !important;
+                                        align-self: center !important;
+                                        height: 30px !important;
+                                        margin: 0 0 0 8px !important;
+                                        border-radius: 6px !important;
+                                        background: #fee2e2 !important;
+                                        color: #dc2626 !important;
+                                        border: 1px solid #fecaca !important;
+                                    }
+                                    .form-group .featured-image-group .input-group-btn:last-child > .btn.delete_media i {
+                                        color: #dc2626 !important;
+                                    }
+                                </style>
+                                <div class="input-group input-group-sm featured-image-group">
                                     <input class="form-control iframe-btn" placeholder="<?php echo $this->lang->line('select_image'); ?>" type="text" name="image" id="image" value="<?php echo $result['feature_image']; ?>">
                                     <span class="input-group-btn">
                                         <a href="#" class="btn btn-primary feture_image_btn" id="feture_image" data-toggle="tooltip" data-title="<?php echo $this->lang->line('select_image'); ?>" type="button" ><i class="fa fa-folder-open"></i></a>
