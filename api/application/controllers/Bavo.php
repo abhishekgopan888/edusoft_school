@@ -71,6 +71,49 @@ class Bavo extends Base
         $date           = $this->input->get('date') ? date('Y-m-d', strtotime($this->input->get('date'))) : date('Y-m-d');
         $limit          = min(100, max(1, (int)($this->input->get('limit') ?: 30)));
 
+        $resolved_student_id = null;
+        if (is_numeric($student_id_input)) {
+            $sid_num = (int)$student_id_input;
+            $r = $this->db->select('id')->from('students')->where('id', $sid_num)->limit(1)->get()->row_array();
+            if ($r) {
+                $resolved_student_id = (int)$r['id'];
+            }
+        }
+        if ($resolved_student_id === null) {
+            $r = $this->db->select('id')->from('students')->where('admission_no', $student_id_input)->limit(1)->get()->row_array();
+            if ($r) {
+                $resolved_student_id = (int)$r['id'];
+            }
+        }
+        if ($resolved_student_id === null) {
+            $r = $this->db->select('id')->from('students')->where('roll_no', $student_id_input)->limit(1)->get()->row_array();
+            if ($r) {
+                $resolved_student_id = (int)$r['id'];
+            }
+        }
+        if ($resolved_student_id === null && is_numeric($student_id_input)) {
+            $sid_num = (int)$student_id_input;
+            $r = $this->db->select('id')->from('students')->where('parent_id', $sid_num)->limit(1)->get()->row_array();
+            if ($r) {
+                $resolved_student_id = (int)$r['id'];
+            } else {
+                $r = $this->db->select('student_id')->from('student_session')->where('id', $sid_num)->limit(1)->get()->row_array();
+                if ($r) {
+                    $resolved_student_id = (int)$r['student_id'];
+                } else {
+                    $r = $this->db->select('user_id')->from('users')->where('id', $sid_num)->where('role', 'student')->limit(1)->get()->row_array();
+                    if ($r) {
+                        $resolved_student_id = (int)$r['user_id'];
+                    }
+                }
+            }
+        }
+
+        if ($resolved_student_id === null) {
+            $this->_error('Student not found', 404);
+            return;
+        }
+
         // 1. Fetch Student & Assigned Route / Vehicle / Stop
         $student_row = $this->db->select('
             s.id as student_id,
@@ -116,15 +159,7 @@ class Bavo extends Base
         ->join('drivers d_v', 'd_v.id = v.driver_id', 'left')
         ->join('attenders att', 'att.id = vr.attender_id', 'left')
         ->join('users u', 'u.user_id = s.id AND u.role = "student"', 'left')
-        ->group_start()
-            ->where('s.id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
-            ->or_where('s.admission_no', $student_id_input)
-            ->or_where('s.roll_no', $student_id_input)
-            ->or_where('s.parent_id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
-            ->or_where('ss.id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
-            ->or_where('u.id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
-        ->group_end()
-        ->order_by("CASE WHEN s.id = " . (is_numeric($student_id_input) ? (int)$student_id_input : -1) . " THEN 1 WHEN s.admission_no = " . $this->db->escape($student_id_input) . " THEN 2 ELSE 3 END", 'ASC', false)
+        ->where('s.id', $resolved_student_id)
         ->order_by('ss.id', 'DESC')
         ->limit(1)
         ->get()->row_array();
