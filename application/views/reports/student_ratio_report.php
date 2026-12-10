@@ -89,14 +89,14 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         </div>
                         <div class="box-body table-responsive">
                             <div class="download_label"> <?php echo $this->lang->line('student_gender_ratio_report'); ?></div>
-                            <table class="table table-striped table-bordered table-hover example"  data-export-title="<?php echo $this->lang->line('student_gender_ratio_report');?>">
+                            <table class="table table-striped table-bordered table-hover example" style="table-layout: fixed; width: 100%;" data-export-title="<?php echo $this->lang->line('student_gender_ratio_report');?>">
                                 <thead>
                                     <tr>
-                                        <th><?php echo $this->lang->line('class_section'); ?></th>
-                                        <th class="dt-body-left dt-head-left"><?php echo $this->lang->line('total_boys'); ?></th>
-                                        <th class="dt-body-left dt-head-left"><?php echo $this->lang->line('total_girls'); ?></th>
-                                        <th class="dt-body-left dt-head-left"><?php echo $this->lang->line('total_students'); ?></th>
-                                        <th><?php echo $this->lang->line('boys_girls_ratio'); ?></th>
+                                        <th style="width: 20%;"><?php echo $this->lang->line('class_section'); ?></th>
+                                        <th style="width: 20%;" class="dt-body-left dt-head-left"><?php echo $this->lang->line('total_boys'); ?></th>
+                                        <th style="width: 20%;" class="dt-body-left dt-head-left"><?php echo $this->lang->line('total_girls'); ?></th>
+                                        <th style="width: 20%;" class="dt-body-left dt-head-left"><?php echo $this->lang->line('total_students'); ?></th>
+                                        <th style="width: 20%; text-align: center !important;" class="text-center dt-body-center dt-head-center"><?php echo $this->lang->line('boys_girls_ratio'); ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -110,7 +110,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <td class="dt-body-left dt-head-left"><?php echo $value['male']; ?></td>
                                             <td class="dt-body-left dt-head-left"><?php echo $value['female']; ?></td>
                                             <td class="dt-body-left dt-head-left"><?php echo $value['total_student']; ?></td>
-                                            <td><?php echo $value['boys_girls_ratio'] ?></td>
+                                            <td class="text-center dt-body-center" style="text-align: center !important;"><?php echo $value['boys_girls_ratio'] ?></td>
                                         </tr>
                                         <?php
                                         $total_boys += $value['male'];
@@ -123,10 +123,10 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                 <?php if(!empty($result)){ ?>
                                     <tr>
 										<td></td>
-										<td class="dt-body-left dt-head-left"><b><?php echo $total_boys; ?></b></td>
-										<td class="dt-body-left dt-head-left"><b><?php echo $total_girls; ?></b></td>
-										<td class="dt-body-left dt-head-left"><b><?php echo $total_students; ?></b></td>
-										<td class="text text-right"><b><?php echo $all_boys_girls_ratio; ?></b></td>
+										<td class="dt-body-left dt-head-left"><b style="padding-right: 0 !important; min-width: 0 !important; text-align: inherit !important;"><?php echo $total_boys; ?></b></td>
+										<td class="dt-body-left dt-head-left"><b style="padding-right: 0 !important; min-width: 0 !important; text-align: inherit !important;"><?php echo $total_girls; ?></b></td>
+										<td class="dt-body-left dt-head-left"><b style="padding-right: 0 !important; min-width: 0 !important; text-align: inherit !important;"><?php echo $total_students; ?></b></td>
+										<td class="text-center dt-body-center" style="text-align: center !important;"><b style="padding-right: 0 !important; min-width: 0 !important; text-align: inherit !important;"><?php echo $all_boys_girls_ratio; ?></b></td>
 									</tr>
                                 <?php } ?>
                             </table>

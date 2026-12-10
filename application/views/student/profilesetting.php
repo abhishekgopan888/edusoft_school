@@ -3,10 +3,11 @@
  <section class="content">
   <div class="row">
    <div class="col-md-12">
-    <div class="nav-tabs-custom theme-shadow">
+    <div class="box box-primary">
      <div class="box-header with-border">
       <h3 class="box-title titlefix"><?php echo $this->lang->line('student_profile_setting'); ?></h3>
      </div>
+     <div class="nav-tabs-custom" style="box-shadow: none; margin-bottom: 0;">
      <ul class="nav nav-tabs">
       <li class="active"><a href="#tab_1" data-toggle="tab"><?php echo $this->lang->line('student_profile_update'); ?></a></li>
       <li><a href="#tab_2" data-toggle="tab"><?php echo $this->lang->line('dashboard_setting'); ?></a></li>
@@ -19,8 +20,8 @@
             <div class="form-group row">
                  
                 <div class="col-md-12">
-                    <div class="form-group row">
-                        <label class="col-sm-3"><?php echo $this->lang->line('allow_editable_form_fields'); ?></label>
+                    <div class="form-group row" style="display: flex; align-items: center; flex-wrap: wrap;">
+                        <label class="col-sm-3" style="margin-bottom: 0;"><?php echo $this->lang->line('allow_editable_form_fields'); ?></label>
                         <div class="col-sm-1">                                                   
 
                             <div class="material-switch">
@@ -28,10 +29,10 @@
                                 <label for="student_profile_edit" class="label-info-success"></label>
                             </div>
                         </div>
-                        <div class="col-sm-1">
-                            <button type="submit" class="btn btn-primary submit_schsetting " data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> <?php echo $this->lang->line('save'); ?>"> <?php echo $this->lang->line('save'); ?></button>
+                        <div class="col-sm-2">
+                            <button type="submit" class="btn btn-primary submit_schsetting" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> <?php echo $this->lang->line('save'); ?>"> <?php echo $this->lang->line('save'); ?></button>
                         </div>
-                        <div class="col-sm-7"></div>
+                        <div class="col-sm-6"></div>
                     </div>
                 </div>         
             </div>
@@ -141,8 +142,8 @@
             ?>
             <tr>
              <td class="text-rtl-right" width="100%"><?php echo $this->lang->line("$value->name"); ?></td>
-             <td class="text-right">
-              <div class="material-switch pull-right">
+             <td class="text-left">
+              <div class="material-switch" style="display: inline-block;">
                <input id="field_<?php echo $value->name; ?>" name="<?php echo $value->name; ?>" type="checkbox" data-role="field_<?php $value->name;?>" class="chk_module"  data-type="student"
                value="" <?php echo set_checkbox($value->name, $value->name, ($value->is_student==1 ? true : false)); ?> />
                <label for="field_<?php echo $value->name; ?>" class="label-info-success"></label>
@@ -162,8 +163,8 @@
             }else{   if($this->module_lib->hasActive($value->short_code) ){ ?>
             <tr>
             <td class="text-rtl-right" width="100%"><?php echo $this->lang->line("$value->name"); ?></td>
-             <td class="text-right">
-              <div class="material-switch pull-right">
+             <td class="text-left">
+              <div class="material-switch" style="display: inline-block;">
                <input id="field_<?php echo $value->name; ?>" name="<?php echo $value->name; ?>" type="checkbox" data-role="field_<?php $value->name;?>" class="chk_module"  data-type="student"
                value="" <?php echo set_checkbox($value->name, $value->name, ($value->is_student==1 ? true : false)); ?> />
                <label for="field_<?php echo $value->name; ?>" class="label-info-success"></label>

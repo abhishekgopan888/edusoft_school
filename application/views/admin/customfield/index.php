@@ -66,9 +66,9 @@ foreach ($custom_fields_list as $custom_fields_list_key => $custom_fields_list_v
                                 </div>
                                 <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('grid_boostrap'); ?></label>
-                                    <div class="input-group">
-                                        <span class="input-group-addon">col-md-</span>
-                                        <input type="number" max="12" class="form-control" name="column" id="column" value="12" aria-invalid="false">
+                                    <div class="input-group" style="display: flex; width: 100%;">
+                                        <span class="input-group-addon" style="width: auto; white-space: nowrap; display: inline-flex; align-items: center; padding: 0 12px; height: 48px; background: #f8fafc; border: 1px solid #d1d5db; border-right: 0; border-radius: 9px 0 0 9px; color: #475569; font-size: 13px;">col-md-</span>
+                                        <input type="number" max="12" class="form-control" name="column" id="column" value="12" aria-invalid="false" style="border-radius: 0 9px 9px 0 !important; flex: 1;">
                                     </div>
                                     <span class="text-danger"><?php echo form_error('column'); ?></span>
                                 </div>
@@ -79,18 +79,18 @@ foreach ($custom_fields_list as $custom_fields_list_key => $custom_fields_list_v
                                 </div>
                                 <div class="form-group"> <!-- Radio group !-->
                                     <label class="control-label"><?php echo $this->lang->line('validation'); ?></label>
-                                    <div class="checkbox">
-                                        <label>
-                                            <input type="checkbox" class="content_available" name="validation" value="1" <?php echo set_checkbox('display_tbl', '1', (set_value('validation') == 1) ? true : false); ?>>
+                                    <div class="checkbox" style="margin-top: 6px; margin-bottom: 0;">
+                                        <label style="display: inline-flex !important; align-items: center !important; gap: 8px; padding-left: 0 !important; margin-bottom: 0 !important; cursor: pointer; position: static !important;">
+                                            <input type="checkbox" class="content_available" name="validation" value="1" style="position: static !important; margin: 0 !important; vertical-align: middle;" <?php echo set_checkbox('display_tbl', '1', (set_value('validation') == 1) ? true : false); ?>>
                                             <?php echo $this->lang->line('required'); ?>
                                         </label>
                                     </div>
                                 </div>
                                 <div class="form-group"> <!-- Radio group !-->
                                     <label class="control-label"><?php echo $this->lang->line('visiblility') ?></label>
-                                    <div class="checkbox">
-                                        <label>
-                                            <input type="checkbox" class="content_available" name="display_tbl" value="1" <?php echo set_checkbox('display_tbl', '1', (set_value('display_tbl') == 1) ? true : false); ?>>
+                                    <div class="checkbox" style="margin-top: 6px; margin-bottom: 0;">
+                                        <label style="display: inline-flex !important; align-items: center !important; gap: 8px; padding-left: 0 !important; margin-bottom: 0 !important; cursor: pointer; position: static !important;">
+                                            <input type="checkbox" class="content_available" name="display_tbl" value="1" style="position: static !important; margin: 0 !important; vertical-align: middle;" <?php echo set_checkbox('display_tbl', '1', (set_value('display_tbl') == 1) ? true : false); ?>>
                                             <?php echo $this->lang->line('on_table'); ?>
                                         </label>
                                     </div>

@@ -9,10 +9,11 @@ $currency_symbol = $admin_session['currency_symbol'];
     <section class="content">
         <div class="row">
             <div class="col-md-12">
-                <div class="nav-tabs-custom theme-shadow">
+                <div class="box box-primary">
                     <div class="box-header with-border">
                        <h3 class="box-title titlefix"><?php echo $this->lang->line('online_admission'); ?></h3>
                     </div>
+                    <div class="nav-tabs-custom" style="box-shadow: none; margin-bottom: 0;">
                     <ul class="nav nav-tabs">
                         <li class="active"><a href="#tab_1" data-toggle="tab"><?php echo $this->lang->line('online_admission_form_setting'); ?></a></li>
                         <li><a href="#tab_2" data-toggle="tab"><?php echo $this->lang->line('online_admission_fields_setting'); ?></a></li>
@@ -109,7 +110,6 @@ echo $this->session->flashdata('msg');
                                 <div class="">
                                     <div class="row">
                                             <div class="col-sm-10">
-                                              <h4 class="box-title"><?php echo $this->lang->line('online_admission_form_fields'); ?></h4>
                                             </div>
                                             <div class="col-sm-12">
                                                  <div class="download_label"><?php echo $this->lang->line('online_admission_form_fields'); ?></div>
@@ -133,7 +133,7 @@ if (!empty($fields)) {
                                                                 <tr>
                                                                     <td class="text-rtl-right" width="100%"><?php echo $fields_value; ?></td>
                                                                     <td class="text-right">
-                                                                        <div class="material-switch pull-right">
+                                                                        <div class="material-switch" style="display: inline-block;">
                                                                     <input id="field_<?php echo $fields_key ?>" name="<?php echo $fields_key; ?>" type="checkbox" data-role="field_<?php $fields_key?>" class="chk"  value="" <?php echo set_checkbox($fields_key, $fields_key, findSelected($inserted_fields, $fields_key)); ?>/>
                                                                             <label for="field_<?php echo $fields_key ?>" class="label-info-success"></label>
                                                                         </div>
@@ -146,7 +146,7 @@ if (!empty($fields)) {
                                                                     <tr>
                                                                         <td><?php echo $fields_value; ?></td>
                                                                         <td  class="text-right">
-                                                                        <div class="material-switch pull-right">
+                                                                        <div class="material-switch" style="display: inline-block;">
                                                                         <input id="field_<?php echo $fields_key ?>" name="<?php echo $fields_key; ?>" type="checkbox" data-role="field_<?php $fields_key?>" class="chk"  value="" <?php echo set_checkbox($fields_key, $fields_key, findSelected($inserted_fields, $fields_key)); ?>/>
                                                                         <label for="field_<?php echo $fields_key ?>" class="label-info-success"></label>
                                                                         </div>
@@ -171,7 +171,7 @@ if (!empty($custom_fields)) {
                                                  <tr>
                                                     <td><?php echo $custom_fields['name']; ?></td>
                                                     <td  class="text-right">
-                                                    <div class="material-switch pull-right">
+                                                    <div class="material-switch" style="display: inline-block;">
                                                     <input id="field_<?php echo $custom_fields['name']; ?>" name="<?php echo $custom_fields['name']; ?>" type="checkbox" data-role="field_<?php $custom_fields['name'];?>" class="chk"  value="<?php echo $value; ?>" <?php if ($value == 1) {echo 'checked';}?> />
                                                     <label for="field_<?php echo $custom_fields['name']; ?>" class="label-info-success"></label>
                                                     </div>

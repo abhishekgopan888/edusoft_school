@@ -9,13 +9,13 @@
             <div class="col-md-12">
                 <div class="box box-info" id="attendencelist">
                     <div class="box-header with-border" >
-                        <div class="row">
-                            <div class="col-md-4 col-sm-4">
-                                <h3 class="box-title"><i class="fa fa-users"></i> <?php echo $this->lang->line('audit_trail_report_list'); ?></h3>
+                        <div class="row" style="width: 100%; display: flex; align-items: center; justify-content: space-between; margin: 0;">
+                            <div class="col-md-6 col-sm-6" style="padding-left: 0;">
+                                <h3 class="box-title"><?php echo $this->lang->line('audit_trail_report_list'); ?></h3>
                             </div>
-                            <div class="col-md-8 col-sm-8">
+                            <div class="col-md-6 col-sm-6" style="padding-right: 0; text-align: right;">
                                 <div class="">							
-									<a class="btn btn-primary btn-sm pull-right checkbox-toggle clear_audit_trail" ><?php echo $this->lang->line('clear_audit_trail_record'); ?></a>						
+									<a class="btn btn-primary btn-sm checkbox-toggle clear_audit_trail" ><?php echo $this->lang->line('clear_audit_trail_record'); ?></a>						
                                 </div>
                             </div>
                         </div></div>

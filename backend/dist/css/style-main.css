@@ -25655,6 +25655,30 @@ form[name="employeeform"] .form-group label,
     line-height: 1.4 !important;
 }
 
+form#employeeform .form-group label.radio-inline,
+form[name="employeeform"] .form-group label.radio-inline,
+.box:has(#admission_no) .form-group label.radio-inline,
+.content:has(input[name="admission_no"]) .form-group label.radio-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 18px !important;
+    margin-bottom: 0 !important;
+    font-weight: 400 !important;
+    cursor: pointer !important;
+    position: relative !important;
+}
+
+form#employeeform .form-group label.radio-inline input[type="radio"],
+form[name="employeeform"] .form-group label.radio-inline input[type="radio"],
+.box:has(#admission_no) .form-group label.radio-inline input[type="radio"],
+.content:has(input[name="admission_no"]) .form-group label.radio-inline input[type="radio"] {
+    position: static !important;
+    margin: 0 !important;
+}
+
 /* Required Asterisk */
 form#employeeform .form-group label small.req,
 form#employeeform .form-group label .req,
@@ -47096,4 +47120,179 @@ body:not(.dark) .content-wrapper table.example[data-export-title*="Fees Type" i]
     text-align: center !important;
     white-space: nowrap !important;
     vertical-align: middle !important;
+}
+
+
+/* Modern Report Lists Card Design */
+ul.reportlists {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    padding: 16px 14px 20px !important;
+    margin: 0 !important;
+    list-style: none !important;
+    row-gap: 12px !important;
+}
+
+ul.reportlists > li {
+    padding: 0 8px !important;
+    margin: 0 !important;
+}
+
+ul.reportlists > li > a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 11px 14px !important;
+    border-radius: 10px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #334155 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+}
+
+ul.reportlists > li > a > i {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 8px !important;
+    background: rgba(96, 60, 216, 0.08) !important;
+    color: rgb(96, 60, 216) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    transition: all 0.2s ease !important;
+}
+
+ul.reportlists > li > a:hover,
+ul.reportlists > li.active > a {
+    background: #ffffff !important;
+    border-color: rgba(96, 60, 216, 0.35) !important;
+    color: rgb(96, 60, 216) !important;
+    box-shadow: 0 4px 12px rgba(96, 60, 216, 0.08) !important;
+    transform: translateY(-1px);
+}
+
+ul.reportlists > li > a:hover > i,
+ul.reportlists > li.active > a > i {
+    background: rgb(96, 60, 216) !important;
+    color: #ffffff !important;
+}
+
+/* Modal DataTable Padding (Student List modal) */
+.modal .table-responsive:has(#ViewData_wrapper) {
+    padding: 16px 20px !important;
+}
+
+/* Equal column width for all Report submenu pages */
+.content:has(.reportlists) .box-body table.example,
+.content:has(.reportlists) .box-body table.dataTable {
+    width: 100% !important;
+}
+
+.content:has(.reportlists) .box-body table.example thead th,
+.content:has(.reportlists) .box-body table.dataTable thead th,
+.content:has(.reportlists) .box-body table.example tbody td,
+.content:has(.reportlists) .box-body table.dataTable tbody td {
+    min-width: 110px !important;
+    width: auto !important;
+    white-space: normal !important;
+}
+
+.content:has(.reportlists) .box-body table.dataTable thead th .dt-column-title {
+    white-space: normal !important;
+}
+
+/* Clean FullCalendar Design (Alumni Events & Calendar) */
+body .content-wrapper .content .box .fc:not(#x):not(#y):not(#z) .fc-head,
+body .content-wrapper .content .box .fc:not(#x):not(#y):not(#z) .fc-head-container,
+body .content-wrapper .content .box .fc:not(#x):not(#y):not(#z) .fc-head table,
+body .content-wrapper .content .box .fc:not(#x):not(#y):not(#z) .fc-head thead tr,
+body .content-wrapper .content .box .fc:not(#x):not(#y):not(#z) .fc-head thead th.fc-day-header,
+body .content-wrapper .content .box .fc:not(#x):not(#y):not(#z) .fc-head thead th.fc-day-header:first-child,
+body .content-wrapper .content .box .fc:not(#x):not(#y):not(#z) .fc-head thead th.fc-day-header:nth-child(2),
+body .content-wrapper .content .box .fc:not(#x):not(#y):not(#z) .fc-head thead th.fc-day-header span {
+    background: #f5f3ff !important;
+    background-image: none !important;
+    color: #5b3ce6 !important;
+    font-weight: 600 !important;
+    padding: 10px 6px !important;
+    border-color: #e2e8f0 !important;
+    text-align: center !important;
+}
+
+body .content-wrapper .content .box .fc:not(#x):not(#y):not(#z) .fc-head table {
+    table-layout: fixed !important;
+    width: 100% !important;
+}
+
+body .content-wrapper .content .box .fc:not(#x):not(#y):not(#z) .fc-head thead th.fc-day-header {
+    width: 14.28% !important;
+    min-width: 0 !important;
+}
+
+body .content-wrapper .content .box .fc:not(#x):not(#y) .fc-content-skeleton table,
+body .content-wrapper .content .box .fc:not(#x):not(#y) .fc-content-skeleton thead,
+body .content-wrapper .content .box .fc:not(#x):not(#y) .fc-content-skeleton tbody,
+body .content-wrapper .content .box .fc:not(#x):not(#y) .fc-content-skeleton tr,
+body .content-wrapper .content .box .fc:not(#x):not(#y) .fc-content-skeleton td,
+body .content-wrapper .content .box .fc:not(#x):not(#y) .fc-content-skeleton th {
+    border: none !important;
+}
+
+body .content-wrapper .content .box .fc .fc-body table,
+body .content-wrapper .content .box .fc .fc-body thead,
+body .content-wrapper .content .box .fc .fc-body tbody,
+body .content-wrapper .content .box .fc .fc-body thead tr,
+body .content-wrapper .content .box .fc .fc-body tbody tr,
+body .content-wrapper .content .box .fc .fc-body td,
+body .content-wrapper .content .box .fc .fc-body th,
+body .content-wrapper .content .box .fc .fc-bg table,
+body .content-wrapper .content .box .fc .fc-bg tr,
+body .content-wrapper .content .box .fc .fc-bg td,
+body .content-wrapper .content .box .fc .fc-content-skeleton table,
+body .content-wrapper .content .box .fc .fc-content-skeleton thead,
+body .content-wrapper .content .box .fc .fc-content-skeleton tbody,
+body .content-wrapper .content .box .fc .fc-content-skeleton thead tr,
+body .content-wrapper .content .box .fc .fc-content-skeleton tbody tr,
+body .content-wrapper .content .box .fc .fc-content-skeleton td,
+body .content-wrapper .content .box .fc .fc-content-skeleton th {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+body .content-wrapper .content .box .fc .fc-bg td.fc-day {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+body .content-wrapper .content .box .fc .fc-bg td.fc-today {
+    background: #f5f3ff !important;
+}
+
+.content .fc .fc-day-number {
+    color: #1e293b !important;
+    font-weight: 500 !important;
+    padding: 6px 8px !important;
+}
+
+.content .fc .fc-other-month .fc-day-number,
+.content .fc td.fc-other-month {
+    color: #94a3b8 !important;
+    opacity: 0.65 !important;
+}
+
+.content .fc .fc-event {
+    border-radius: 6px !important;
+    padding: 2px 6px !important;
+    border: none !important;
+    font-size: 12px !important;
 }

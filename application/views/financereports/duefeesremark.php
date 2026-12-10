@@ -80,16 +80,16 @@ $month_list= $this->customlib->getMonthDropdown($start_month);
                     <div class="clearfix"></div>
 
       <div class="table-responsive">
-                                                   <table class="table table-striped table-bordered table-hover mt10">
+                                                   <table class="table table-striped table-bordered table-hover mt10" style="table-layout: fixed; width: 100%;">
                                     <thead>
                                         <tr>                                         
-                                            <th><?php echo $this->lang->line('student_name')."<br/>". "(".$this->lang->line('admission_no').")"; ?></th>
-                                            <th><?php echo $this->lang->line('class'); ?></th>                                
-                                            <th width="30%"><?php echo $this->lang->line('fees'); ?></th>                     
-                                            <th class="text text-right"><?php echo $this->lang->line('amount'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
-                                            <th class="text text-right"><?php echo $this->lang->line('paid'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
-                                            <th class="text text-right"><?php echo $this->lang->line('balance'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
-                                          <th class="text text-right"><?php echo $this->lang->line('remark'); ?></th>
+                                            <th style="width: 14.28%; text-align: left !important;"><?php echo $this->lang->line('student_name')."<br/>". "(".$this->lang->line('admission_no').")"; ?></th>
+                                            <th style="width: 14.28%;"><?php echo $this->lang->line('class'); ?></th>                                
+                                            <th style="width: 14.28%;"><?php echo $this->lang->line('fees'); ?></th>                     
+                                            <th style="width: 14.28%;" class="text text-center"><?php echo $this->lang->line('amount'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
+                                            <th style="width: 14.28%;" class="text text-center"><?php echo $this->lang->line('paid'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
+                                            <th style="width: 14.28%;" class="text text-center"><?php echo $this->lang->line('balance'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
+                                          <th style="width: 14.28%;" class="text text-center"><?php echo $this->lang->line('remark'); ?></th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -119,7 +119,7 @@ $month_list= $this->customlib->getMonthDropdown($start_month);
                                                         }                                              
                                                 ?>
                                                 <tr>
-                                                    <td><a href="<?php echo base_url("student/view/".$student['id']);?>"><?php echo $this->customlib->getFullName($student['firstname'],$student['middlename'],$student['lastname'],$sch_setting->middlename,$sch_setting->lastname) ."<br/>"."(".$student['admission_no'].")";?></a></td>                                         
+                                                    <td style="text-align: left !important;"><a href="<?php echo base_url("student/view/".$student['id']);?>"><?php echo $this->customlib->getFullName($student['firstname'],$student['middlename'],$student['lastname'],$sch_setting->middlename,$sch_setting->lastname) ."<br/>"."(".$student['admission_no'].")";?></a></td>                                         
                                                     <td><?php echo $student['class']."-".$student['section']; ?></td>                             
                                                     <td>
                                                         <?php   
@@ -136,13 +136,13 @@ $month_list= $this->customlib->getMonthDropdown($start_month);
                                                        
                                                     ?>
                                                     </td>
-                                                    <td class="text text-right"><?php echo amountFormat($amount); ?></td>
-                                                    <td class="text text-right"><?php echo amountFormat($amount_deposite+$amount_discount); ?></td>                                                    
-                                                    <td class="text text-right"><?php
+                                                    <td class="text text-center"><?php echo amountFormat($amount); ?></td>
+                                                    <td class="text text-center"><?php echo amountFormat($amount_deposite+$amount_discount); ?></td>                                                    
+                                                    <td class="text text-center"><?php
                                             echo amountFormat(($amount - ($amount_deposite + $amount_discount)));
                                                 ?></td> 
                                                    
-                                                  <td class="text text-right">
+                                                  <td class="text text-center">
                                                       <div style="height: 100px; overflow:hidden;">
    
   </div>
@@ -161,12 +161,12 @@ $month_list= $this->customlib->getMonthDropdown($start_month);
                                         }
                                         ?>
 										<tr>
-											<th class="text text-right" colspan="2"></th>
-											<th class="text text-right"><?php echo $this->lang->line('grand_total'); ?></th>
-											<th class="text text-right"><?php echo amountFormat($totalamount); ?></th>
-											<th class="text text-right"><?php echo amountFormat($totalpaid); ?></th>
-											<th class="text text-right"><?php echo amountFormat($totalbalance); ?></th>
-											<th class="text text-right"></th>
+											<th class="text text-center" colspan="2"></th>
+											<th class="text text-center"><?php echo $this->lang->line('grand_total'); ?></th>
+											<th class="text text-center"><?php echo amountFormat($totalamount); ?></th>
+											<th class="text text-center"><?php echo amountFormat($totalpaid); ?></th>
+											<th class="text text-center"><?php echo amountFormat($totalbalance); ?></th>
+											<th class="text text-center"></th>
 										</tr>										
 										
                                     </tbody>

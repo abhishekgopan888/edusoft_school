@@ -115,12 +115,12 @@
                             <div class="" id="attendencelist">
                                 <div class="box-header ptbnull"></div>  
                                 <div class="box-header with-border" >
-                                    <div class="row">
-                                        <div class="col-md-4 col-sm-4">
+                                    <div class="row" style="width: 100%; display: flex; align-items: center; justify-content: space-between; margin: 0;">
+                                        <div class="col-md-4 col-sm-4" style="padding-left: 0;">
                                             <h3 class="box-title"><i class="fa fa-users"></i> <?php echo $this->lang->line('student_attendance_report'); ?></h3>
                                         </div>
-                                        <div class="col-md-8 col-sm-8">
-                                            <div class="lateday">
+                                        <div class="col-md-8 col-sm-8" style="padding-right: 0; text-align: right;">
+                                            <div class="lateday" style="text-align: right;">
                                                 <?php
                                                 foreach ($attendencetypeslist as $key_type => $value_type) {
                                                     ?>
@@ -151,13 +151,27 @@
                                         <div class="download_label"><?php echo $this->lang->line('student_attendance_report').' '.
                             $this->customlib->get_postmessage();
                                         ?></div>
+                                        <style>
+                                            .box-body table.example th:first-child,
+                                            .box-body table.example td:first-child {
+                                                text-align: left !important;
+                                            }
+                                            .box-body table.example th:not(:first-child),
+                                            .box-body table.example td:not(:first-child) {
+                                                text-align: center !important;
+                                                min-width: 48px !important;
+                                            }
+                                            .box-body table.example th.tdcls a {
+                                                color: #ffffff !important;
+                                            }
+                                        </style>
                                         <table class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('student_attendance_report');?>">
                                             <thead>
                                                 <tr>
                                                     <th>
             <?php echo $this->lang->line('student_date'); ?>
                                                     </th>
-                                                    <th><br/><span data-toggle="tooltip" title="<?php echo $this->lang->line("gross_present_percentage"); ?>"> (%)</span></th>
+                                                    <th style="text-align: center !important; vertical-align: middle !important;"><span data-toggle="tooltip" title="<?php echo $this->lang->line("gross_present_percentage"); ?>">(%)</span></th>
 
                                                     <?php
                                                     foreach ($attendencetypeslist as $key => $value) {                                                       
@@ -176,7 +190,7 @@
                                                         if (date('D', $this->customlib->dateyyyymmddTodateformat($at_value)) == "Sun") {
                                                             ?>
                                                             <th class="tdcls text text-center">
-                                                                <a href="#"><?php
+                                                                <a href="#" style="color: #ffffff !important;"><?php
                                                                 echo date('d', $this->customlib->dateyyyymmddTodateformat($at_value)) . "<br/>" .
                                                                 $this->lang->line(strtolower(date('D', $this->customlib->dateyyyymmddTodateformat($at_value))))
                                                                 ;

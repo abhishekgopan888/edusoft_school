@@ -79,6 +79,18 @@
                         <div class="box-body table-responsive overflow-visible">
                             <div class="download_label"><?php echo $this->lang->line('homework_report') ;
                                         ?></div>
+                            <style>
+                                .content .box-body table.example {
+                                    table-layout: fixed !important;
+                                    width: 100% !important;
+                                }
+                                .content .box-body table.example colgroup col,
+                                .content .box-body table.example thead th,
+                                .content .box-body table.example tbody td {
+                                    width: 11.11% !important;
+                                    min-width: 0 !important;
+                                }
+                            </style>
                             <table class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('homework_report');?>">
                                 <thead>
                                             <tr>
