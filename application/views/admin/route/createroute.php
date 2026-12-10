@@ -131,18 +131,30 @@ if ($this->rbac->hasPrivilege('routes', 'can_add')) {
                         <div class="mailbox-messages">
                             <div class="download_label"><?php echo $this->lang->line('route_list'); ?></div>
                             <div class="table-responsive overflow-visible">
-                                <table class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('route_list');?>">
-                                    <thead>
+                                <style>
+                                    #route-list-table #route-list-head th:nth-child(3),
+                                    #route-list-table #route-list-head th:nth-child(4),
+                                    #route-list-table #route-list-body td:nth-child(3),
+                                    #route-list-table #route-list-body td:nth-child(4) {
+                                        text-align: left !important;
+                                    }
+                                    #route-list-table #route-list-head th:last-child,
+                                    #route-list-table #route-list-body td:last-child {
+                                        text-align: center !important;
+                                    }
+                                </style>
+                                <table id="route-list-table" class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('route_list');?>">
+                                    <thead id="route-list-head">
                                         <tr>
                                             <th><?php echo $this->lang->line('route_title'); ?></th>
                                             <th><i class="fa fa-map-marker text-success"></i> Pickup Point (Start)</th>
-                                            <th><i class="fa fa-road text-primary"></i> Between Stops</th>
-                                            <th><i class="fa fa-flag-checkered text-danger"></i> Drop Point (End)</th>
+                                            <th style="text-align: left !important;"><i class="fa fa-road text-primary"></i> Between Stops</th>
+                                            <th style="text-align: left !important;"><i class="fa fa-flag-checkered text-danger"></i> Drop Point (End)</th>
                                             <th><?php echo $this->lang->line('vehicle'); ?></th>
-                                            <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
+                                            <th class="text-center noExport" style="text-align: center !important;"><?php echo $this->lang->line('action'); ?></th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    <tbody id="route-list-body">
                                         <?php if (empty($listroute)) {
     ?>
 
