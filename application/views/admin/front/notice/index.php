@@ -39,12 +39,18 @@
                         </div>
                         <div class="mailbox-messages">
                             <div class="table-responsive overflow-visible-lg">
-                                <table class="table table-striped table-bordered table-hover example"  data-export-title="<?php echo $this->lang->line('news_list');?>">
+                                <style>
+                                    #holist #notice-list-table thead th:last-child,
+                                    #holist #notice-list-table tbody td:last-child {
+                                        text-align: center !important;
+                                    }
+                                </style>
+                                <table id="notice-list-table" class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('news_list');?>">
                                     <thead>
                                         <tr>
                                             <th><?php echo $this->lang->line('title'); ?></th>
                                             <th><?php echo $this->lang->line('url'); ?></th>
-                                            <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
+                                            <th class="text-center noExport"><?php echo $this->lang->line('action'); ?></th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -64,7 +70,7 @@
                                                     </td>
                                                     <td class="mailbox-name"> <a href="<?php echo base_url() . $page['url'] ?>" target="_blank"><?php echo base_url() . $page['url'] ?></a></td>
 
-                                                    <td class="mailbox-date pull-right no-print">
+                                                    <td class="mailbox-date text-center no-print">
                                                         <?php
                                                         if ($this->rbac->hasPrivilege('notice', 'can_edit')) {
                                                             ?>

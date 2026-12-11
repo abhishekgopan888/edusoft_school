@@ -96,8 +96,8 @@ if (!empty($custom_fields)) {
                                             </div>
                                         </div><!--./col-md-6-->
                                         <div class="col-md-6 col-sm-6 img_div_modal minh45">
-                                            <div class="form-group switch-inline">
-                                                <label><?php echo $this->lang->line('student_photo'); ?></label>
+                                            <div class="form-group switch-inline" style="display: flex !important; align-items: center !important; justify-content: space-between !important; height: 42px !important; margin-top: 0 !important; margin-bottom: 20px !important;">
+                                                <label style="color: #999 !important; font-weight: 400 !important; margin: 0 !important;"><?php echo $this->lang->line('student_photo'); ?></label>
                                                 <div class="material-switch switchcheck">
                                                     <input id="enable_student_img" name="is_active_student_img" type="checkbox" class="chk" value="1" onclick="valueChanged()">
                                                     <label for="enable_student_img" class="label-info-success"></label>
@@ -105,8 +105,8 @@ if (!empty($custom_fields)) {
                                             </div>
                                         </div><!--./col-md-6-->
                                         <div class="col-md-6 col-sm-6 img_div_modal">
-                                            <div class="form-group" id="enableImageDiv" hidden>
-                                                <input id="image_height" name="image_height" placeholder="<?php echo $this->lang->line('photo_height'); ?>" type="text" class="form-control" min="0" />
+                                            <div class="form-group" id="enableImageDiv" style="margin-top: 0 !important; margin-bottom: 20px !important; padding-top: 0 !important;" hidden>
+                                                <input id="image_height" name="image_height" placeholder="<?php echo $this->lang->line('photo_height'); ?>" type="text" class="form-control" min="0" style="height: 42px !important; margin-top: 0 !important;" />
                                             </div>
                                         </div>
                                     </div><!--./row-->
@@ -214,6 +214,29 @@ if ($this->rbac->hasPrivilege('student_certificate', 'can_edit')) {
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h4 class="modal-title"><?php echo $this->lang->line('view_certificate'); ?></h4>
             </div>
+            <style>
+                #myModal #certificate_detail table:not(.denifittable) {
+                    position: static !important;
+                    margin-top: 15px !important;
+                    margin-left: auto !important;
+                    margin-right: auto !important;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+                #myModal #certificate_detail table:not(.denifittable) tr,
+                #myModal #certificate_detail table:not(.denifittable) td {
+                    position: static !important;
+                    top: auto !important;
+                    background: transparent !important;
+                    border: none !important;
+                    padding: 8px 12px !important;
+                }
+                #myModal #certificate_detail table:not(.denifittable) img {
+                    position: static !important;
+                    display: block !important;
+                    margin: 0 auto !important;
+                }
+            </style>
             <div class="modal-body" id="certificate_detail">
 
             </div>

@@ -79,7 +79,7 @@ $currency_symbol = $admin_session['currency_symbol'];
                                 <div class="box-body">
 									<div class="row">
                                     <div class="col-md-12">                                        
-                                        <h4 class="session-head"><?php echo $this->lang->line('transfer_certificate_serial_number'); ?></h4>
+                                        <h4 class="session-head" style="font-weight: 600; color: #8543d4; background: rgba(99, 102, 241, 0.08); padding: 18px 12px; border-left: 4px solid #6366f1; border-radius: 4px; margin-bottom: 30px;"><?php echo $this->lang->line('transfer_certificate_serial_number'); ?></h4>
                                     </div><!--./col-md-12-->
                                     <div class="col-md-12">
                                         <div class="form-group row">
@@ -101,7 +101,7 @@ $currency_symbol = $admin_session['currency_symbol'];
                                                 <input type="text" class="form-control" name="affiliation_no" id="affiliation_no" value="<?php echo $value['affiliation_no'];?>">
                                                 <span class="text-danger"><?php echo form_error('affiliation_no'); ?></span>
                                             </div>
-											<div class="col-sm-2">
+											<div class="col-sm-7 text-right">
 											  <button type="button" class="btn btn-primary affiliation_no" onclick="save_generation_id()" autocomplete="off"> <?php echo $this->lang->line('save');?></button>
 											</div>
                                         </div>
@@ -217,15 +217,36 @@ $currency_symbol = $admin_session['currency_symbol'];
                         <div class="tab-pane" id="tab_2">
                                 <div class="" id="transfee">
                                     <div class="row">
-                                            <div class="col-sm-10">
-                                              <h4 class="box-title"><?php echo $this->lang->line('transfer_certificate_settings'); ?></h4>
-                                            </div>
                                             <div class="col-sm-12">
                                                 <div class="download_label">
                                                     <?php echo $this->lang->line('transfer_certificate_settings'); ?>
                                                 </div>
-												<a class="btn btn-default btn-xs pull-right" id="print" data-toggle="tooltip" data-original-title="<?php echo $this->lang->line('print'); ?>" onclick="printDiv()" ><i class="fa fa-print"></i></a> 
-												<button class="btn btn-default btn-xs pull-right" id="btnExport" data-toggle="tooltip" data-original-title="<?php echo $this->lang->line('download_excel'); ?>"  onclick="fnExcelReport();"> <i class="fa fa-file-excel-o"></i></button>
+                                                <style>
+                                                    #tab_2 #headerTable {
+                                                        table-layout: fixed !important;
+                                                        width: 100% !important;
+                                                    }
+                                                    #tab_2 #headerTable th,
+                                                    #tab_2 #headerTable td {
+                                                        width: 50% !important;
+                                                    }
+                                                    #tab_2 #headerTable th:last-child,
+                                                    #tab_2 #headerTable td:last-child {
+                                                        text-align: center !important;
+                                                    }
+                                                    #tab_2 #headerTable tbody td:nth-child(2) > div.material-switch {
+                                                        background: transparent !important;
+                                                        border: none !important;
+                                                        padding: 0 !important;
+                                                        margin: 0 !important;
+                                                        float: none !important;
+                                                        display: inline-block !important;
+                                                    }
+                                                </style>
+                                                <div style="display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-bottom: 10px;">
+												    <button class="btn btn-default btn-xs" id="btnExport" data-toggle="tooltip" data-original-title="<?php echo $this->lang->line('download_excel'); ?>"  onclick="fnExcelReport();"> <i class="fa fa-file-excel-o"></i></button>
+												    <a class="btn btn-default btn-xs" id="print" data-toggle="tooltip" data-original-title="<?php echo $this->lang->line('print'); ?>" onclick="printDiv()" ><i class="fa fa-print"></i></a>
+                                                </div>
                                                 <table class="table table-striped table-bordered table-hover tableswitch grabbable" id="headerTable"  cellspacing="0" width="100%" data-export-title="<?php echo $this->lang->line('transfer_certificate_settings'); ?>" >
                                                     <thead>
                                                         <tr>

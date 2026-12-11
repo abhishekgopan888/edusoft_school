@@ -38,13 +38,33 @@
                                     <?php echo $this->session->flashdata('msg'); $this->session->unset_userdata('msg'); ?>
                                 <?php } ?>
 
-                                <table class="table table-striped table-bordered table-hover example"  data-export-title="<?php echo $this->lang->line('event_list');?>">
+                                <style>
+                                    #holist #event-list-table {
+                                        display: table !important;
+                                        table-layout: fixed !important;
+                                        width: 100% !important;
+                                    }
+                                    #holist #event-list-table colgroup col {
+                                        width: 25% !important;
+                                    }
+                                    #holist #event-list-table thead th,
+                                    #holist #event-list-table tbody td {
+                                        width: 25% !important;
+                                        min-width: 0 !important;
+                                        box-sizing: border-box !important;
+                                    }
+                                    #holist #event-list-table thead th:last-child,
+                                    #holist #event-list-table tbody td:last-child {
+                                        text-align: center !important;
+                                    }
+                                </style>
+                                <table id="event-list-table" class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('event_list');?>">
                                     <thead>
                                         <tr>
-                                            <th><?php echo $this->lang->line('title'); ?></th>
-                                            <th><?php echo $this->lang->line('date'); ?></th>
-                                            <th><?php echo $this->lang->line('venue'); ?></th>
-                                            <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
+                                            <th style="width: 25%;"><?php echo $this->lang->line('title'); ?></th>
+                                            <th style="width: 25%;"><?php echo $this->lang->line('date'); ?></th>
+                                            <th style="width: 25%;"><?php echo $this->lang->line('venue'); ?></th>
+                                            <th class="text-center noExport" style="width: 25%;"><?php echo $this->lang->line('action'); ?></th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -93,7 +113,7 @@
 
                                                     <td class="mailbox-name"> <?php echo $event['event_venue'] ?></td>
 
-                                                    <td class="mailbox-date pull-right no-print">
+                                                    <td class="mailbox-date text-center no-print">
                                                         <?php
                                                         if ($this->rbac->hasPrivilege('event', 'can_edit')) {
                                                             ?>
