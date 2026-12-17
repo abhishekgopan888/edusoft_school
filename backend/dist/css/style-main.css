@@ -47468,3 +47468,46 @@ html body:not(.dark) .content-wrapper .box:has(#questionsearchform) table.all-li
     max-width: none !important;
     float: none !important;
 }
+
+@media (min-width: 768px) {
+    body:not(.dark) .main-header .logo {
+        border-top-right-radius: 20px !important;
+    }
+
+    body:not(.dark) .main-sidebar,
+    body:not(.dark) #alert2,
+    body:not(.dark) #alert2.main-sidebar,
+    body:not(.dark) .left-side {
+        min-height: 0 !important;
+        height: calc(100vh - 60px) !important;
+        border-bottom-right-radius: 20px !important;
+    }
+}
+
+/* Flowing Top Wave on Logo Bar & Bottom Wave on Sidebar */
+body:not(.dark) .main-header .logo {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 60' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L260,0 L260,34 C205,54 135,14 68,38 C35,49 15,44 0,36 Z' fill='white' fill-opacity='0.11'/%3E%3Cpath d='M0,0 L260,0 L260,22 C195,40 145,6 75,26 C38,36 16,30 0,24 Z' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #C44ECC 0%, #BD4AC7 100%) !important;
+    background-repeat: no-repeat, no-repeat !important;
+    background-size: 100% 60px, 100% 100% !important;
+    background-position: top center, center !important;
+}
+
+body:not(.dark) .main-header .logo .logo-lg,
+body:not(.dark) .main-header .logo .logo-mini {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+body:not(.dark) .main-sidebar,
+body:not(.dark) #alert2,
+body:not(.dark) #alert2.main-sidebar,
+body:not(.dark) .left-side {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L260,120 L260,42 C205,12 140,76 72,44 C38,28 16,38 0,56 Z' fill='white' fill-opacity='0.09'/%3E%3Cpath d='M0,120 L260,120 L260,64 C198,38 148,94 82,68 C42,52 18,64 0,78 Z' fill='white' fill-opacity='0.06'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #C44ECC 0%, #A33BBE 18%, #8334B8 38%, #6D2CB1 58%, #5621A2 80%, #6825AB 100%) !important;
+    background-repeat: no-repeat, no-repeat !important;
+    background-size: 100% 120px, 100% 100% !important;
+    background-position: bottom center, center !important;
+}
