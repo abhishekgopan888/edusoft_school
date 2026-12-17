@@ -1052,6 +1052,9 @@
             };
             var bar_chart = "<?php echo $bar_chart ?>";
             var line_chart = "<?php echo $line_chart ?>";
+            if (window.innerWidth <= 767) {
+                $("#barChart, #lineChart").attr("height", 190);
+            }
             function formatChartAmount(value) {
                 var num = Number(value);
                 if (isNaN(num)) return value;
