@@ -16,6 +16,26 @@
     .tooltip-inner {
         max-width: 135px;
     }
+
+    .row:has(> .col60) {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .row:has(> .col60) > [class*="col-"] {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .row:has(> .col60) .box {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .row:has(> .col60) .box-body {
+        flex: 1;
+    }
 </style>
 <div class="content-wrapper">
     <section class="content">
@@ -160,7 +180,7 @@
                 <div class="<?php echo $std_graphclass; ?>">
                     <div class="topprograssstart shadow">
                         <p class="mt5 font14"><i
-                                class="fa fa-ioxhost ftlayer"></i><?php echo $this->lang->line('staff_approved_leave'); ?><span
+                                class="fa fa-ioxhost ftlayer"></i>Approved Staff Leave<span
                                 class="pull-right"><?php echo ($getStaffApproveMonthlyLeave) + 0; ?>/<?php echo ($getStaffMonthlyLeave); ?></span>
                         </p>
                         <div class="progress-group">
@@ -181,7 +201,7 @@
                 <div class="<?php echo $std_graphclass; ?>">
                     <div class="topprograssstart shadow">
                         <p class="mt5 font14"><i
-                                class="fa fa-ioxhost ftlayer"></i><?php echo $this->lang->line('student_approved_leave'); ?><span
+                                class="fa fa-ioxhost ftlayer"></i>Approved Student Leave<span
                                 class="pull-right"><?php echo ($getStudentApproveMonthlyLeave) + 0; ?>/<?php echo ($getStudentMonthlyLeave); ?></span>
                         </p>
                         <div class="progress-group">
@@ -245,7 +265,7 @@
                     <div class="<?php echo $std_graphclass; ?>">
                         <div class="topprograssstart">
                             <p class="mt5 clearfix font14"><i
-                                    class="fa fa-calendar-check-o ftlayer"></i><?php echo $this->lang->line('student_present_today'); ?><span
+                                    class="fa fa-calendar-check-o ftlayer"></i>Students Present Today<span
                                     class="pull-right">
                                     <?php echo 0 + $attendence_data['total_half_day'] + $attendence_data['total_late'] + $attendence_data['total_present']; ?>/<?php echo $total_students; ?></span>
                             </p>
@@ -288,6 +308,7 @@
 
                             </div>
                             <div class="box-body">
+                                <div id="barChartLegend" style="display:flex; justify-content:center; gap:20px; margin-bottom:10px; font-size:13px;"></div>
                                 <div class="chart">
                                     <canvas id="barChart" height="103"></canvas>
                                 </div>
@@ -332,12 +353,9 @@
                             <div class="box-header with-border">
                                 <h3 class="box-title"><?php echo $this->lang->line('fees_collection_expenses_for_session'); ?>
                                     <?php echo $this->setting_model->getCurrentSessionName(); ?></h3>
-                                <div class="box-tools pull-right">
-                                    <button class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
-                                    <button class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
-                                </div>
                             </div>
                             <div class="box-body">
+                                <div id="lineChartLegend" style="display:flex; justify-content:center; gap:20px; margin-bottom:10px; font-size:13px;"></div>
                                 <div class="chart">
                                     <canvas id="lineChart" height="103"></canvas>
                                 </div>
@@ -529,7 +547,7 @@
                     ?>
                     <div class="col-lg-3 col-md-6 col-sm-6 mb10">
                         <div class="topprograssstart flex-card">
-                            <h5 class="pro-border"> <?php echo $this->lang->line('student_today_attendance'); ?></h5>
+                            <h5 class="pro-border"> Todays Student Attendance</h5>
                             <p class="text-uppercase mt10 clearfix"><?php echo $attendence_data['total_present']; ?>
                                 <?php echo $this->lang->line('present'); ?><span
                                     class="pull-right"><?php echo $attendence_data['present']; ?></span>
@@ -643,7 +661,16 @@
                                     <span class="info-box-text"><?php echo $this->lang->line('monthly_expenses'); ?></span>
                                     <span
                                         class="info-box-number"><?php if ($month_expense) {
-                                            echo $currency_symbol . amountFormat($month_expense);
+                                            $expParts = explode('.', number_format((float)$month_expense, 2, '.', ''));
+                                            $expInt = $expParts[0];
+                                            $expDec = (isset($expParts[1]) && $expParts[1] !== '00') ? '.' . $expParts[1] : '';
+                                            if (strlen($expInt) > 3) {
+                                                $expLast3 = substr($expInt, -3);
+                                                $expRest = preg_replace('/\B(?=(\d{2})+(?!\d))/', ',', substr($expInt, 0, -3));
+                                                echo $currency_symbol . $expRest . ',' . $expLast3 . $expDec;
+                                            } else {
+                                                echo $currency_symbol . $expInt . $expDec;
+                                            }
                                         } ?></span>
                                 </div>
                             </a>
@@ -660,7 +687,7 @@
                         <a href="<?php echo site_url('student/search') ?>">
                             <span class="info-box-icon"><i class="fa fa-user"></i></span>
                             <div class="info-box-content">
-                                <span class="info-box-text"><?php echo $this->lang->line('student'); ?></span>
+                                <span class="info-box-text"><?php echo $this->lang->line('student') . ($total_students > 1 ? 's' : ''); ?></span>
                                 <span class="info-box-number"><?php echo $total_students; ?></span>
                             </div>
                         </a>
@@ -668,20 +695,6 @@
                 </div>
             <?php } ?>
 
-            <!-- added new features -->
-            <?php if ($this->rbac->hasPrivilege('student_head_count_widget', 'can_view')) { ?>
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="info-box">
-                        <a href="<?php echo site_url('student/search') ?>">
-                            <span class="info-box-icon"><i class="fa fa-user"></i></span>
-                            <div class="info-box-content">
-                                <span class="info-box-text"><?php echo $this->lang->line('student_head_count'); ?></span>
-                                <span class="info-box-number"><?php echo $total_students_heads; ?></span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            <?php } ?>
 
             <?php
             if ($this->rbac->hasPrivilege('staff_role_count_widget', 'can_view')) {
@@ -694,7 +707,7 @@
                             <a href="#">
                                 <span class="info-box-icon"><i class="fa fa-user-secret"></i></span>
                                 <div class="info-box-content">
-                                    <span class="info-box-text"><?php echo $key; ?></span>
+                                    <span class="info-box-text"><?php echo $key . ($value > 1 ? 's' : ''); ?></span>
                                     <span class="info-box-number"><?php echo $value; ?></span>
                                 </div>
                             </a>
@@ -1039,6 +1052,20 @@
             };
             var bar_chart = "<?php echo $bar_chart ?>";
             var line_chart = "<?php echo $line_chart ?>";
+            function formatChartAmount(value) {
+                var num = Number(value);
+                if (isNaN(num)) return value;
+                if (num >= 100000) {
+                    var l = num / 100000;
+                    return (l % 1 === 0 ? l : l.toFixed(1)) + 'L';
+                }
+                if (num >= 1000) {
+                    var k = num / 1000;
+                    return (k % 1 === 0 ? k : k.toFixed(1)) + 'K';
+                }
+                return num;
+            }
+            window.formatChartAmount = formatChartAmount;
             <?php
             if ($this->rbac->hasPrivilege('fees_collection_and_expense_yearly_chart', 'can_view')) {
                 ?>
@@ -1048,6 +1075,7 @@
                     var lineChart = new Chart(lineChartCanvas);
                     var lineChartOptions = areaChartOptions;
                     lineChartOptions.datasetFill = false;
+                    lineChartOptions.scaleLabel = "<%= formatChartAmount(value) %>";
                     var yearly_collection_array = <?php echo json_encode($yearly_collection) ?>;
                     var yearly_expense_array = <?php echo json_encode($yearly_expense) ?>;
 
@@ -1083,6 +1111,13 @@
                         ]
                     };
                     lineChart.Line(areaChartData_expense_Income, lineChartOptions);
+                    var lineLegendHtml = '';
+                    for (var i = 0; i < areaChartData_expense_Income.datasets.length; i++) {
+                        var ds = areaChartData_expense_Income.datasets[i];
+                        var color = ds.strokeColor || ds.fillColor || '#ccc';
+                        lineLegendHtml += '<span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:2px; display:inline-block; background:' + color + ';"></span>' + ds.label + '</span>';
+                    }
+                    $('#lineChartLegend').html(lineLegendHtml);
                 }
 
                 var current_month_days = <?php echo json_encode($current_month_days) ?>;
@@ -1167,6 +1202,7 @@
                         scaleGridLineWidth: 1,
                         scaleShowHorizontalLines: false,
                         scaleShowVerticalLines: false,
+                        scaleLabel: "<%= formatChartAmount(value) %>",
                         barShowStroke: true,
                         barStrokeWidth: 2,
                         barValueSpacing: 5,
@@ -1176,6 +1212,13 @@
                     };
                     barChartOptions.datasetFill = false;
                     barChart.Bar(barChartData, barChartOptions);
+                    var legendHtml = '';
+                    for (var i = 0; i < barChartData.datasets.length; i++) {
+                        var ds = barChartData.datasets[i];
+                        var color = ds.fillColor || ds.strokeColor || '#ccc';
+                        legendHtml += '<span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:2px; display:inline-block; background:' + color + ';"></span>' + ds.label + '</span>';
+                    }
+                    $('#barChartLegend').html(legendHtml);
                 }
             <?php } ?>
         });

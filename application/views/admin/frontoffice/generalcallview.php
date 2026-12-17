@@ -51,8 +51,7 @@
                                     <span class="text-danger"><?php echo form_error('note'); ?></span>
                                 </div>
                                 <div class="form-group">
-                                    <label for="pwd"><?php echo $this->lang->line('call_type'); ?></label>
-                                    <small class="req"> *</small>  
+                                    <label for="pwd"><?php echo $this->lang->line('call_type'); ?><small class="req"> *</small></label><br>
                                     <?php foreach ($call_type as $key => $value) { ?>
                                         <label class="radio-inline"><input type="radio" name="call_type" value="<?php echo $key; ?>" <?php if (set_value('call_type') == $key) { ?> checked=""<?php } ?>> <?php echo $value; ?></label>
                                     <?php } ?>
@@ -77,7 +76,7 @@
                 <!-- general form elements -->
                 <div class="box box-primary">
                     <div class="box-header ptbnull">
-                        <h3 class="box-title titlefix"><?php echo $this->lang->line('phone_call_log_list'); ?></h3>
+                        <h3 class="box-title titlefix">Phone Call Log</h3>
                         <div class="box-tools pull-right">
                         </div><!-- /.box-tools -->
                     </div><!-- /.box-header -->
