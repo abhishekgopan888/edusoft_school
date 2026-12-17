@@ -17,10 +17,10 @@
                                 <button class="btn btn-primary question-btn" data-recordid="0" data-loading-text="<i class='fa fa-spinner fa-spin '></i> <?php echo $this->lang->line('please_wait'); ?>"><i class="fa fa-plus"></i> <?php echo $this->lang->line('add_question'); ?></button>
                             <?php }?>
                             <?php if ($this->rbac->hasPrivilege('import_question', 'can_view')) {?>
-                                <button class="btn btn-primary import-question" data-toggle="modal" data-target="#myQuesImportModal" ><i class="fa fa-plus"></i> <?php echo $this->lang->line('import'); ?></button>
+                                <button class="btn btn-info import-question" data-toggle="modal" data-target="#myQuesImportModal" ><i class="fa fa-plus"></i> <?php echo $this->lang->line('import'); ?></button>
                             <?php }?>
                             <?php if ($this->rbac->hasPrivilege('question_bank', 'can_delete')) {?>
-                                <button class="btn btn-primary deleteSelected" data-loading-text="<i class='fa fa-spinner fa-spin '></i> <?php echo $this->lang->line('please_wait'); ?>"><i class="fa fa-trash"></i> <?php echo $this->lang->line('bulk_delete'); ?></button>
+                                <button class="btn btn-danger deleteSelected" data-loading-text="<i class='fa fa-spinner fa-spin '></i> <?php echo $this->lang->line('please_wait'); ?>"><i class="fa fa-trash"></i> <?php echo $this->lang->line('bulk_delete'); ?></button>
                             <?Php }?>
                         </div>
                     </div>
@@ -142,7 +142,7 @@ foreach ($staff_list as $staff_list_key => $staff_list_value) {
                                     <th><?php echo $this->lang->line('level'); ?></th>
                                     <th><?php echo $this->lang->line('question') ?></th>
                                     <th><?php echo $this->lang->line('created_by') ?></th>
-                                    <th class="pull-right noExport" width="15%"><?php echo $this->lang->line('action'); ?></th>
+                                    <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
                                 </tr>
                             </thead>
                         </table>
