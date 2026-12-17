@@ -3634,7 +3634,7 @@ class Student extends Admin_Controller
                 }
                 if ($this->module_lib->hasActive('fees_collection') && $this->rbac->hasPrivilege('collect_fees', 'can_add')) {
 
-                    $collectbtn = "<a href='" . base_url() . "studentfee/addfee/" . $student->student_session_id . "'   class='btn btn-primary btn-xs'  data-toggle='tooltip' title='" . $this->lang->line('add_fees') . "'><span >" . $currency_symbol . "</a>";
+                    $collectbtn = "<a href='" . base_url() . "studentfee/addfee/" . $student->student_session_id . "'   class='btn btn-primary btn-xs'  data-toggle='tooltip' title='Collect Fees'><span >" . $currency_symbol . "</a>";
                 }
 
                 $loading = "<i class='fa fa-circle-o-notch fa-spin'></i>";

@@ -66,12 +66,12 @@
                 <!-- general form elements -->
                 <div class="box box-primary">
                     <div class="box-header ptbnull">
-                        <h3 class="box-title titlefix"><?php echo $this->lang->line('postal_dispatch_list'); ?> <?php echo $this->lang->line('list'); ?></h3>
+                        <h3 class="box-title titlefix"><?php echo $this->lang->line('postal_dispatch_list'); ?></h3>
                         <div class="box-tools pull-right">
                         </div><!-- /.box-tools -->
                     </div><!-- /.box-header -->
                     <div class="box-body">
-                        <div class="download_label"><?php echo $this->lang->line('postal_dispatch_list'); ?> <?php echo $this->lang->line('list'); ?></div>
+                        <div class="download_label"><?php echo $this->lang->line('postal_dispatch_list'); ?></div>
                         <div class="mailbox-messages table-responsive overflow-visible-lg">
                             <table class="table table-hover table-striped table-bordered example"  data-export-title="<?php echo $this->lang->line('postal_dispatch_list');?>">
                                 <thead>
@@ -94,15 +94,15 @@
                                             ?>
                                             <tr>
                                                 <td class="mailbox-name"><?php echo $value->to_title; ?></td>
-                                                <td class="mailbox-name"><?php echo $value->reference_no; ?></td>
+                                                <td class="mailbox-name" style="word-break: break-all !important; white-space: normal !important;"><?php echo $value->reference_no; ?></td>
                                                 <td class="mailbox-name"> <?php echo $value->from_title; ?></td>
                                                 <td class="mailbox-name"> <?php if($value->date){ echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($value->date)); } ?></td>
                                                 <td class="mailbox-date pull-right white-space-nowrap">
-                                                    <a onclick="getRecord(<?php echo $value->id; ?>)" class="btn btn-primary btn-xs" data-target="#receviedetails" data-toggle="modal"  title="<?php echo $this->lang->line('view')?>"><i class="fa fa-reorder"></i></a>
                                                     <?php if ($value->image !="") { ?>
                                                         <a href="<?php echo base_url(); ?>admin/dispatch/download/<?php echo $value->id; ?>" class="btn btn-primary btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('download'); ?>">
                                                             <i class="fa fa-download"></i>
                                                         </a>                                                     <?php } ?>
+                                                    <a onclick="getRecord(<?php echo $value->id; ?>)" class="btn btn-primary btn-xs" data-target="#receviedetails" data-toggle="modal"  title="<?php echo $this->lang->line('view')?>"><i class="fa fa-reorder"></i></a>
                                                     <?php if ($this->rbac->hasPrivilege('postal_dispatch', 'can_edit')) { ?>
                                                     <a href="<?php echo base_url(); ?>admin/dispatch/editdispatch/<?php echo $value->id; ?>"  class="btn btn-primary btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('edit'); ?>">
                                                         <i class="fa fa-pencil"></i>

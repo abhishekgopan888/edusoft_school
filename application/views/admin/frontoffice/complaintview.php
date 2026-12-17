@@ -9,7 +9,7 @@
                     <!-- Horizontal Form -->
                     <div class="box box-primary">
                         <div class="box-header with-border">
-                            <h3 class="box-title"><?php echo $this->lang->line('add_complain'); ?></h3>
+                            <h3 class="box-title">Add Complaint</h3>
                         </div><!-- /.box-header -->
                         <form id="form1" action="<?php echo site_url('admin/complaint') ?>" method="post" accept-charset="utf-8" enctype="multipart/form-data">
                             <div class="box-body">
@@ -149,11 +149,10 @@
                                                                                                     echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($value['date']));
                                                                                                 } ?></td>
                                                 <td class="mailbox-date pull-right white-space-nowrap">
-                                                    <a onclick="getRecord(<?php echo $value['id']; ?>)" class="btn btn-primary btn-xs" data-target="#complaintdetails" title="<?php echo $this->lang->line('view') ?>" data-toggle="modal" data-original-title="<?php echo $this->lang->line('view') ?>"><i class="fa fa-reorder"></i></a>
-
                                                     <?php if ($value['image'] != "") { ?><a href="<?php echo base_url(); ?>admin/complaint/download/<?php echo $value['id']; ?>" class="btn btn-primary btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('download') ?>">
                                                             <i class="fa fa-download"></i>
                                                         </a> <?php } ?>
+                                                    <a onclick="getRecord(<?php echo $value['id']; ?>)" class="btn btn-primary btn-xs" data-target="#complaintdetails" title="<?php echo $this->lang->line('view') ?>" data-toggle="modal" data-original-title="<?php echo $this->lang->line('view') ?>"><i class="fa fa-reorder"></i></a>
 
                                                     <?php if ($this->rbac->hasPrivilege('complaint', 'can_edit')) { ?>
                                                         <a href="<?php echo base_url(); ?>admin/complaint/edit/<?php echo $value['id']; ?>" class="btn btn-primary btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('edit') ?>" data-original-title="<?php echo $this->lang->line('edit') ?>">
