@@ -101,6 +101,8 @@ class Student extends Admin_Controller
         $data['sch_setting'] = $this->sch_setting_detail;
 
         $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        $data['next_admission_no'] = $this->student_model->generate_unique_admission_no($this->sch_setting_detail);
+        $data['filetype'] = $this->filetype_model->get();
         $data['student_timeline'] = $this->sch_setting_detail->student_timeline;
         $data["session"] = $studentSession["session"];
         $student_due_fee = $this->studentfeemaster_model->getStudentFees($student['student_session_id']);
@@ -248,6 +250,8 @@ class Student extends Admin_Controller
         $data['student_doc_id'] = $id;
         $data['category_list'] = $this->category_model->get();
 
+        $student_syllabus = !empty($student['syllabus']) ? $student['syllabus'] : $this->subjectgroup_model->getSyllabusByClassSection($student['class_id'], $student['section_id']);
+        $data['student_syllabus'] = $student_syllabus;
         $data['student'] = $student;
 
         $data["class_section"] = $this->student_model->getClassSection($student["class_id"]);
@@ -381,6 +385,8 @@ class Student extends Admin_Controller
         $data['title'] = 'Add Student';
         $data['title_list'] = 'Recently Added Student';
         $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        $data['next_admission_no'] = $this->student_model->generate_unique_admission_no($this->sch_setting_detail);
+        $data['filetype'] = $this->filetype_model->get();
         $data["student_categorize"] = 'class';
         $session = $this->setting_model->getCurrentSession();
         $data['feesessiongroup_model'] = $this->feesessiongroup_model->getFeesByGroup();
@@ -424,24 +430,40 @@ class Student extends Admin_Controller
         $this->form_validation->set_rules('second_doc', $this->lang->line('image'), 'callback_handle_uploadfordoc[second_doc]');
         $this->form_validation->set_rules('fourth_doc', $this->lang->line('image'), 'callback_handle_uploadfordoc[fourth_doc]');
         $this->form_validation->set_rules('fifth_doc', $this->lang->line('image'), 'callback_handle_uploadfordoc[fifth_doc]');
-        $this->form_validation->set_rules('firstname', $this->lang->line('first_name'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('firstname', $this->lang->line('first_name'), 'trim|required|callback_validate_capital_name|xss_clean');
+        if ($this->sch_setting_detail->lastname) {
+            $this->form_validation->set_rules('lastname', $this->lang->line('last_name'), 'trim|required|callback_validate_capital_name|xss_clean');
+        }
+        $this->form_validation->set_rules('syllabus', $this->lang->line('syllabus') ? $this->lang->line('syllabus') : 'Syllabus', 'trim|required|xss_clean');
         $this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|callback_validate_past_dob|xss_clean');
         $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+        if ($this->sch_setting_detail->roll_no) {
+            $this->form_validation->set_rules('roll_no', $this->lang->line('roll_number'), 'trim|required|callback_validate_unique_class_roll_no|xss_clean');
+        }
+        if ($this->sch_setting_detail->current_address) {
+            $this->form_validation->set_rules('current_address', $this->lang->line('current_address'), 'trim|required|min_length[5]|xss_clean');
+        }
 
         if ($this->sch_setting_detail->guardian_name) {
             $this->form_validation->set_rules('guardian_name', $this->lang->line('guardian_name'), 'trim|required|xss_clean');
             $this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
         }
 
+        $email_rules = array(
+            'trim',
+            'valid_email',
+            'callback_validate_gmail_email',
+            array('check_student_email_exists', array($this->student_model, 'check_student_email_exists')),
+        );
+        if ($this->sch_setting_detail->student_email) {
+            array_unshift($email_rules, 'required');
+        }
         $this->form_validation->set_rules(
             'email',
             $this->lang->line('email'),
-            array(
-                'valid_email',
-                array('check_student_email_exists', array($this->student_model, 'check_student_email_exists')),
-            )
+            $email_rules
         );
 
         $student_login = json_decode($this->sch_setting_detail->student_login);
@@ -453,10 +475,12 @@ class Student extends Admin_Controller
                     array('trim', 'required', 'numeric', 'exact_length[10]', 'xss_clean', array('check_student_mobile_exists', array($this->student_model, 'check_student_mobile_no_exists')), )
                 );
             } else {
-                $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|numeric|exact_length[10]|xss_clean');
+                $mob_rules = $this->sch_setting_detail->mobile_no ? 'trim|required|numeric|exact_length[10]|xss_clean' : 'trim|numeric|exact_length[10]|xss_clean';
+                $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), $mob_rules);
             }
         } else {
-            $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|numeric|exact_length[10]|xss_clean');
+            $mob_rules = $this->sch_setting_detail->mobile_no ? 'trim|required|numeric|exact_length[10]|xss_clean' : 'trim|numeric|exact_length[10]|xss_clean';
+            $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), $mob_rules);
         }
 
         if ($this->sch_setting_detail->parent_login != "null" && $this->sch_setting_detail->student_login != "") {
@@ -500,7 +524,10 @@ class Student extends Admin_Controller
         }
 
         if (!$this->sch_setting_detail->adm_auto_insert) {
-            $this->form_validation->set_rules('admission_no', $this->lang->line('admission_no'), 'trim|required|xss_clean|is_unique[students.admission_no]');
+            $posted_adm = trim((string) $this->input->post('admission_no'));
+            if ($posted_adm !== '') {
+                $this->form_validation->set_rules('admission_no', $this->lang->line('admission_no'), 'trim|required|xss_clean|is_unique[students.admission_no]');
+            }
         }
 
         //mulit class validation and enable disabled consition
@@ -574,6 +601,10 @@ class Student extends Admin_Controller
 
                 $class_id = $this->input->post('class_id');
                 $section_id = $this->input->post('section_id');
+                $syllabus = trim((string) $this->input->post('syllabus'));
+                if ($syllabus === '' && !empty($class_id) && !empty($section_id)) {
+                    $syllabus = $this->subjectgroup_model->getSyllabusByClassSection($class_id, $section_id);
+                }
                 $fees_discount = $this->input->post('fees_discount');
                 $route_pickup_point_id = $this->input->post('route_pickup_point_id');
                 $vehroute_id = $this->input->post('vehroute_id');
@@ -614,6 +645,7 @@ class Student extends Admin_Controller
                     'guardian_phone' => $this->input->post('guardian_phone'),
                     'guardian_address' => $this->input->post('guardian_address'),
                     'hostel_room_id' => $hostel_room_id,
+                    'syllabus' => $syllabus,
                     'note' => $this->input->post('note'),
                     'is_active' => 'yes',
                 );
@@ -712,33 +744,16 @@ class Student extends Admin_Controller
                 $data_setting['adm_update_status'] = $this->sch_setting_detail->adm_update_status;
                 $admission_no = 0;
 
-                if ($this->sch_setting_detail->adm_auto_insert) {
-                    if ($this->sch_setting_detail->adm_update_status) {
-
-                        $admission_no = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
-
-                        $last_student = $this->student_model->lastRecord();
-                        if (!empty($last_student)) {
-
-                            $last_admission_digit = str_replace($this->sch_setting_detail->adm_prefix, "", $last_student->admission_no);
-
-                            $admission_no = $this->sch_setting_detail->adm_prefix . sprintf("%0" . $this->sch_setting_detail->adm_no_digit . "d", $last_admission_digit + 1);
-                            $data_insert['admission_no'] = $admission_no;
-                        } else {
-                            $admission_no = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
-                            $data_insert['admission_no'] = $admission_no;
-                        }
-                    } else {
-                        $admission_no = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
-                        $data_insert['admission_no'] = $admission_no;
-                    }
-
-                    $admission_no_exists = $this->student_model->check_adm_exists($admission_no);
-                    if ($admission_no_exists) {
-                        $insert = false;
-                    }
+                if ($this->sch_setting_detail->adm_auto_insert || trim((string) $this->input->post('admission_no')) === '') {
+                    $admission_no = $this->student_model->generate_unique_admission_no($this->sch_setting_detail);
+                    $data_insert['admission_no'] = $admission_no;
                 } else {
-                    $data_insert['admission_no'] = $this->input->post('admission_no');
+                    $posted_adm = trim((string) $this->input->post('admission_no'));
+                    if ($this->student_model->check_adm_exists($posted_adm)) {
+                        $posted_adm = $this->student_model->generate_unique_admission_no($this->sch_setting_detail);
+                    }
+                    $admission_no = $posted_adm;
+                    $data_insert['admission_no'] = $admission_no;
                 }
 
                 if (empty($_FILES["image"])) {
@@ -853,6 +868,7 @@ class Student extends Admin_Controller
                             'admission_no' => $admission_no,
                             'student_class' => $student_class_name,
                             'division' => $division_name,
+                            'syllabus' => $syllabus,
                             'address' => !empty($student_data['permanent_address'])
                                 ? $student_data['permanent_address']
                                 : $student_data['current_address'],
@@ -866,7 +882,8 @@ class Student extends Admin_Controller
                         ], $base_url, [
                             'username' => $this->student_login_prefix . $student_id,
                             'password' => $user_password,
-                            'admission_no' => $admission_no
+                            'admission_no' => $admission_no,
+                            'syllabus' => $syllabus
                         ]);
 
 
@@ -986,6 +1003,10 @@ class Student extends Admin_Controller
 
 
                         $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
+                        redirect('student/create');
+                    } else {
+                        $err_msg = !empty($response['message']) ? $response['message'] : 'Failed to register student. Please try again.';
+                        $this->session->set_flashdata('msg', '<div class="alert alert-danger">' . $err_msg . '</div>');
                         redirect('student/create');
                     }
                 } else {
@@ -1898,7 +1919,10 @@ class Student extends Admin_Controller
                 'password'     => isset($credentials['password']) ? $credentials['password'] : '',
                 'admission_no' => !empty($credentials['admission_no'])
                     ? $credentials['admission_no']
-                    : (!empty($payload['admission_no']) ? $payload['admission_no'] : '')
+                    : (!empty($payload['admission_no']) ? $payload['admission_no'] : ''),
+                'syllabus'     => !empty($credentials['syllabus'])
+                    ? $credentials['syllabus']
+                    : (!empty($payload['syllabus']) ? $payload['syllabus'] : '')
             ];
 
             $ch2 = curl_init($store_credentials_url);
@@ -1943,6 +1967,58 @@ class Student extends Admin_Controller
         return array('success' => true, 'message' => '');
     }
 
+    private function send_external_student_update($payload, $base_url = 'http://43.205.138.36:8000')
+    {
+        if (!function_exists('curl_init')) {
+            return array('success' => false, 'message' => 'cURL is not enabled');
+        }
+
+        $endpoints = [
+            [
+                'url' => rtrim($base_url, '/') . '/api/v1/edusoft/update-student',
+                'key' => 'edusoft-external-secret-key-2024',
+            ],
+            [
+                'url' => rtrim($base_url, '/') . '/api/v1/update-student',
+                'key' => 'miki-external-secret-key-2024',
+            ],
+        ];
+
+        $last_error = '';
+        foreach ($endpoints as $ep) {
+            $ch = curl_init($ep['url']);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                'X-API-Key: ' . $ep['key'],
+                'Content-Type: application/json'
+            ]);
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 12);
+            curl_setopt($ch, CURLOPT_FAILONERROR, false);
+
+            $body = curl_exec($ch);
+            $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $errno = curl_errno($ch);
+            $err = curl_error($ch);
+            curl_close($ch);
+
+            if (!$errno && $body !== false && $code >= 200 && $code < 300) {
+                log_message('debug', 'External student update synced (' . $ep['url'] . '): ' . $body);
+                return array('success' => true, 'message' => '');
+            }
+
+            $last_error = $errno ? $err : ('HTTP ' . $code . ' - ' . $body);
+            if ($code !== 404 && $code !== 405) {
+                break;
+            }
+        }
+
+        log_message('error', 'External student update failed: ' . $last_error);
+        return array('success' => false, 'message' => $last_error);
+    }
+
     public function import()
     {
 
@@ -1966,6 +2042,9 @@ class Student extends Admin_Controller
         $data['categorylist'] = $category;
         $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+        if ($this->sch_setting_detail->roll_no) {
+            $this->form_validation->set_rules('roll_no', $this->lang->line('roll_number'), 'trim|required|callback_validate_unique_class_roll_no|xss_clean');
+        }
         $this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_csv_upload');
 
 
@@ -2259,11 +2338,16 @@ class Student extends Admin_Controller
                                     }
                                 }
 
+                                $import_syllabus = !empty($student_data[$i]['syllabus'])
+                                    ? $student_data[$i]['syllabus']
+                                    : $this->subjectgroup_model->getSyllabusByClassSection($class_id, $section_id);
+
                                 $external_registration_result = $this->send_external_student_registration([
                                     'name' => trim($student_data[$i]['firstname'] . ' ' . $student_data[$i]['lastname']),
                                     'admission_no' => $import_adm_no,
                                     'student_class' => $student_class_name,
                                     'division' => $division_name,
+                                    'syllabus' => $import_syllabus,
                                     'address' => !empty($student_data[$i]['permanent_address']) ? $student_data[$i]['permanent_address'] : $student_data[$i]['current_address'],
                                     'dob' => $student_data[$i]['dob'],
                                     'student_phone' => $student_phone,
@@ -2275,7 +2359,8 @@ class Student extends Admin_Controller
                                 ], 'http://43.205.138.36:8000', [
                                     'username' => $this->student_login_prefix . $insert_id,
                                     'password' => $user_password,
-                                    'admission_no' => $import_adm_no
+                                    'admission_no' => $import_adm_no,
+                                    'syllabus' => $import_syllabus
                                 ]);
 
                                 if (!$external_registration_result['success']) {
@@ -2378,6 +2463,9 @@ class Student extends Admin_Controller
         $data['title'] = $this->lang->line('edit_student');
         $data['id'] = $id;
         $student = $this->student_model->get($id);
+        if (empty($student['syllabus']) && !empty($student['class_id']) && !empty($student['section_id'])) {
+            $student['syllabus'] = $this->subjectgroup_model->getSyllabusByClassSection($student['class_id'], $student['section_id']);
+        }
         $genderList = $this->customlib->getGender();
         $data['student'] = $student;
         $data["month"] = $this->customlib->getMonthDropdown();
@@ -2386,6 +2474,8 @@ class Student extends Admin_Controller
         $data['feesessiongroup_model'] = $this->feesessiongroup_model->getFeesByGroupByStudent($student['student_session_id']);
 
         $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        $data['next_admission_no'] = $this->student_model->generate_unique_admission_no($this->sch_setting_detail);
+        $data['filetype'] = $this->filetype_model->get();
         $data['genderList'] = $genderList;
         $session = $this->setting_model->getCurrentSession();
         $data['transport_fees'] = $this->studenttransportfee_model->getTransportFeeByStudentSession($student['student_session_id'], $student['route_pickup_point_id']);
@@ -2424,9 +2514,12 @@ class Student extends Admin_Controller
         }
 
         $this->form_validation->set_rules('firstname', $this->lang->line('first_name'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|callback_validate_past_dob|xss_clean');
         $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+        if ($this->sch_setting_detail->roll_no) {
+            $this->form_validation->set_rules('roll_no', $this->lang->line('roll_number'), 'trim|required|callback_validate_unique_class_roll_no|xss_clean');
+        }
         $this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
 
         if ($this->sch_setting_detail->guardian_name) {
@@ -2435,13 +2528,19 @@ class Student extends Admin_Controller
         }
 
 
+        $email_rules = array(
+            'trim',
+            'valid_email',
+            'callback_validate_gmail_email',
+            array('check_student_email_exists', array($this->student_model, 'check_student_email_exists')),
+        );
+        if ($this->sch_setting_detail->student_email) {
+            array_unshift($email_rules, 'required');
+        }
         $this->form_validation->set_rules(
             'email',
             $this->lang->line('email'),
-            array(
-                'valid_email',
-                array('check_student_email_exists', array($this->student_model, 'check_student_email_exists')),
-            )
+            $email_rules
         );
 
 
@@ -2454,10 +2553,12 @@ class Student extends Admin_Controller
                     array('trim', 'required', 'numeric', 'exact_length[10]', 'xss_clean', array('check_student_mobile_exists', array($this->student_model, 'check_student_mobile_no_exists')), )
                 );
             } else {
-                $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|numeric|exact_length[10]|xss_clean');
+                $mob_rules = $this->sch_setting_detail->mobile_no ? 'trim|required|numeric|exact_length[10]|xss_clean' : 'trim|numeric|exact_length[10]|xss_clean';
+                $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), $mob_rules);
             }
         } else {
-            $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|numeric|exact_length[10]|xss_clean');
+            $mob_rules = $this->sch_setting_detail->mobile_no ? 'trim|required|numeric|exact_length[10]|xss_clean' : 'trim|numeric|exact_length[10]|xss_clean';
+            $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), $mob_rules);
         }
 
         if ($this->sch_setting_detail->parent_login != "null" && $this->sch_setting_detail->student_login != "") {
@@ -2587,6 +2688,10 @@ class Student extends Admin_Controller
                 $total_siblings = count($siblings);
                 $class_id = $this->input->post('class_id');
                 $section_id = $this->input->post('section_id');
+                $syllabus = trim((string) $this->input->post('syllabus'));
+                if ($syllabus === '' && !empty($class_id) && !empty($section_id)) {
+                    $syllabus = $this->subjectgroup_model->getSyllabusByClassSection($class_id, $section_id);
+                }
                 $hostel_room_id = $this->input->post('hostel_room_id');
                 $fees_discount = $this->input->post('fees_discount');
                 $route_pickup_point_id = $this->input->post('route_pickup_point_id');
@@ -2626,6 +2731,7 @@ class Student extends Admin_Controller
                     'guardian_phone' => $this->input->post('guardian_phone'),
                     'guardian_address' => $this->input->post('guardian_address'),
                     'hostel_room_id' => $hostel_room_id,
+                    'syllabus' => $syllabus,
                     'note' => $this->input->post('note'),
                     'is_active' => 'yes',
                 );
@@ -2907,6 +3013,54 @@ class Student extends Admin_Controller
 
                 $this->student_model->UpdateNewMethod($data, $update_session, $add_fee_session_group, $student_session_id, $delete_fee_session_group, $trns_data_insert, $delete_discount_id, $add_discount_id);
 
+                // Sync updated student details to Miki (Python)
+                $sync_class_name = '';
+                $sync_division_name = '';
+                if (!empty($class_id)) {
+                    $c_row = $this->db->select('class')->from('classes')->where('id', $class_id)->get()->row();
+                    if ($c_row) {
+                        $sync_class_name = $c_row->class;
+                    }
+                }
+                if (!empty($section_id)) {
+                    $s_row = $this->db->select('section')->from('sections')->where('id', $section_id)->get()->row();
+                    if ($s_row) {
+                        $sync_division_name = $s_row->section;
+                    }
+                }
+                $sync_admission_no = trim((string)$this->input->post('admission_no'));
+                if ($sync_admission_no === '' && !empty($student['admission_no'])) {
+                    $sync_admission_no = (string)$student['admission_no'];
+                }
+                $sync_phone = (string)$this->input->post('mobileno');
+                $sync_guardian_phone = (string)$this->input->post('guardian_phone');
+                $sync_address = !empty($data['permanent_address']) ? $data['permanent_address'] : $data['current_address'];
+                $sync_name = trim($this->input->post('firstname') . ' ' . $this->input->post('lastname'));
+                $sync_base_url = $this->input->get('base_url')
+                    ? $this->input->get('base_url')
+                    : ($this->input->post('base_url') ? $this->input->post('base_url') : 'http://43.205.138.36:8000');
+
+                $this->send_external_student_update([
+                    'edusoft_student_id' => (string)$id,
+                    'student_id'         => (string)$id,
+                    'username'           => $this->student_login_prefix . $id,
+                    'name'               => $sync_name,
+                    'firstname'          => (string)$this->input->post('firstname'),
+                    'lastname'           => (string)$this->input->post('lastname'),
+                    'admission_no'       => $sync_admission_no,
+                    'admission_number'   => $sync_admission_no,
+                    'student_class'      => $sync_class_name,
+                    'division'           => $sync_division_name,
+                    'syllabus'           => $syllabus,
+                    'address'            => $sync_address,
+                    'dob'                => $data['dob'],
+                    'student_phone'      => $sync_phone,
+                    'phone_number'       => $sync_phone,
+                    'mobileno'           => $sync_phone,
+                    'guardian_name'      => (string)$this->input->post('guardian_name'),
+                    'guardian_phone'     => $sync_guardian_phone,
+                ], $sync_base_url);
+
                 $this->session->set_flashdata('msg', '<div student="alert alert-success text-left">' . $this->lang->line('update_message') . '</div>');
                 redirect('student/search');
             } catch (Exception $e) {
@@ -2924,6 +3078,8 @@ class Student extends Admin_Controller
         $class = $this->class_model->get();
         $data['classlist'] = $class;
         $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        $data['next_admission_no'] = $this->student_model->generate_unique_admission_no($this->sch_setting_detail);
+        $data['filetype'] = $this->filetype_model->get();
         $data['sch_setting'] = $this->sch_setting_detail;
         $data['fields'] = $this->customfield_model->get_custom_fields('students', 1);
         if ($this->input->server('REQUEST_METHOD') == 'POST') {
@@ -2953,6 +3109,8 @@ class Student extends Admin_Controller
         $this->session->set_userdata('sub_menu', 'student/search');
         $data['title'] = 'Student Search';
         $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        $data['next_admission_no'] = $this->student_model->generate_unique_admission_no($this->sch_setting_detail);
+        $data['filetype'] = $this->filetype_model->get();
         $data['sch_setting'] = $this->sch_setting_detail;
         $data['fields'] = $this->customfield_model->get_custom_fields('students', 1);
         $class = $this->class_model->get();
@@ -3094,6 +3252,8 @@ class Student extends Admin_Controller
         $data['classlist'] = $class;
         $data["resultlist"] = array();
         $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        $data['next_admission_no'] = $this->student_model->generate_unique_admission_no($this->sch_setting_detail);
+        $data['filetype'] = $this->filetype_model->get();
         $data['sch_setting'] = $this->sch_setting_detail;
         $userdata = $this->customlib->getUserData();
         $carray = array();
@@ -4673,5 +4833,67 @@ class Student extends Admin_Controller
         if ($percentage >= 40)
             return 'D';
         return 'F';
+    }
+
+    public function validate_capital_name($str)
+    {
+        $val = trim((string) $str);
+        if ($val === '') {
+            return true;
+        }
+        if (!preg_match("/^[A-Z][a-zA-Z\s.']*$/", $val)) {
+            $this->form_validation->set_message('validate_capital_name', 'The {field} field must start with a capital letter and contain only letters.');
+            return false;
+        }
+        return true;
+    }
+
+    public function validate_gmail_email($str)
+    {
+        $val = trim((string) $str);
+        if ($val === '') {
+            return true;
+        }
+        if (!preg_match('/^[a-zA-Z0-9._%+-]+@gmail\.com$/i', $val)) {
+            $this->form_validation->set_message('validate_gmail_email', 'The {field} field must be a valid @gmail.com address.');
+            return false;
+        }
+        return true;
+    }
+
+    public function validate_unique_class_roll_no($str)
+    {
+        $val = trim((string) $str);
+        if ($val === '') {
+            return true;
+        }
+        $class_id = $this->input->post('class_id');
+        if (!empty($class_id) && $this->student_model->check_class_roll_exists($val, $class_id)) {
+            $this->form_validation->set_message('validate_unique_class_roll_no', 'This Roll Number already exists in the selected Class.');
+            return false;
+        }
+        return true;
+    }
+
+    public function validate_past_dob($str)
+    {
+        $val = trim((string) $str);
+        if ($val === '') {
+            return true;
+        }
+        $ymd = $this->customlib->dateFormatToYYYYMMDD($val);
+        if (empty($ymd) || strtotime($ymd) === false || strtotime($ymd) >= strtotime(date('Y-m-d'))) {
+            $this->form_validation->set_message('validate_past_dob', 'The {field} field must be a date before today.');
+            return false;
+        }
+        return true;
+    }
+
+    public function getSyllabusByClassSection()
+    {
+        $class_id = $this->input->get('class_id');
+        $section_id = $this->input->get('section_id');
+        $syllabus = $this->subjectgroup_model->getSyllabusByClassSection($class_id, $section_id);
+        echo json_encode(array('syllabus' => $syllabus));
     }
 }

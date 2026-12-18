@@ -69,13 +69,6 @@ class Studentdetails extends CI_Controller
         $section_id = $this->input->get('section_id');
         $limit = $this->input->get('limit') ? (int) $this->input->get('limit') : 100;
 
-        $summary = [
-            'total' => (int) $this->db->where('is_active', 'yes')->count_all_results('students'),
-            'boarded' => (int) $this->db->where('is_active', 'yes')->where('boarding_status', 'Boarded')->count_all_results('students'),
-            'dropped' => (int) $this->db->where('is_active', 'yes')->where('boarding_status', 'Dropped')->count_all_results('students'),
-            'pending' => (int) $this->db->where('is_active', 'yes')->group_start()->where('boarding_status', 'Pending')->or_where('boarding_status IS NULL')->or_where("boarding_status = ''")->group_end()->count_all_results('students')
-        ];
-
         $this->db->select('students.id, students.admission_no, students.roll_no, students.firstname, students.lastname, students.gender, students.dob, students.mobileno, students.email, students.current_address, students.guardian_name, students.guardian_phone, COALESCE(NULLIF(students.boarding_status, ""), "Pending") as boarding_status, classes.class, sections.section')
             ->from('students')
             ->join('student_session', 'student_session.student_id = students.id', 'left')
@@ -86,16 +79,70 @@ class Studentdetails extends CI_Controller
             $this->db->where('student_session.class_id', $class_id);
         if (!empty($section_id))
             $this->db->where('student_session.section_id', $section_id);
+        $this->db->group_by('students.id');
 
         $students = $this->db->limit($limit)->get()->result_array();
 
+        // Sync today's latest boarding_point status so Boarded -> Dropped always reflects immediately
+        $bp_today = [];
+        if ($this->db->table_exists('boarding_point')) {
+            $bp_rows = $this->db->select('studentid, status, timestamp')
+                ->from('boarding_point')
+                ->where('DATE(timestamp)', date('Y-m-d'))
+                ->order_by('id', 'DESC')
+                ->get()->result_array();
+            foreach ($bp_rows as $bp) {
+                $bp_sid = (int)$bp['studentid'];
+                if (!isset($bp_today[$bp_sid]) && !empty($bp['status'])) {
+                    $st_l = strtolower(trim($bp['status']));
+                    if (in_array($st_l, ['dropped', 'deboarded', 'drop'], true)) {
+                        $bp_today[$bp_sid] = 'Dropped';
+                    } elseif (in_array($st_l, ['boarded', 'board'], true)) {
+                        $bp_today[$bp_sid] = 'Boarded';
+                    } elseif ($st_l === 'pending') {
+                        $bp_today[$bp_sid] = 'Pending';
+                    }
+                }
+            }
+        }
+
+        $summary = [
+            'total'   => count($students),
+            'boarded' => 0,
+            'dropped' => 0,
+            'pending' => 0,
+        ];
+
         foreach ($students as &$s) {
+            $sid = (int)$s['id'];
+            if (isset($bp_today[$sid])) {
+                $s['boarding_status'] = $bp_today[$sid];
+            } else {
+                $st_l = strtolower(trim((string)$s['boarding_status']));
+                if (in_array($st_l, ['dropped', 'deboarded', 'drop'], true)) {
+                    $s['boarding_status'] = 'Dropped';
+                } elseif (in_array($st_l, ['boarded', 'board'], true)) {
+                    $s['boarding_status'] = 'Boarded';
+                } else {
+                    $s['boarding_status'] = 'Pending';
+                }
+            }
+
+            if ($s['boarding_status'] === 'Boarded') {
+                $summary['boarded']++;
+            } elseif ($s['boarding_status'] === 'Dropped') {
+                $summary['dropped']++;
+            } else {
+                $summary['pending']++;
+            }
+
             $s['full_name'] = trim($s['firstname'] . ' ' . $s['lastname']);
             $s['phone_number'] = !empty($s['mobileno']) ? $s['mobileno'] : '';
             $s['address'] = $s['current_address'];
             $s['grade'] = !empty($s['class']) ? ('Grade ' . $s['class'] . ($s['section'] ? ' ' . $s['section'] : '')) : '';
             unset($s['status']);
         }
+        unset($s);
 
         $payload = [
             'message' => 'Students list retrieved successfully',
@@ -172,25 +219,33 @@ class Studentdetails extends CI_Controller
     public function status()
     {
         $this->_check_auth();
-        $input = json_decode(file_get_contents('php://input'), true) ?: $this->input->post();
-        $student_id = isset($input['student_id']) ? trim($input['student_id']) : (isset($input['id']) ? trim($input['id']) : '');
-        $action = isset($input['action']) ? trim($input['action']) : '';
-        $boarding_status = isset($input['boarding_status']) ? trim($input['boarding_status']) : (isset($input['status']) ? trim($input['status']) : '');
+        $json_input = json_decode(file_get_contents('php://input'), true);
+        $input = is_array($json_input) && !empty($json_input) ? $json_input : ($this->input->post() ?: $this->input->get());
+        if (!is_array($input)) {
+            $input = [];
+        }
+
+        $student_id = trim((string)($input['student_id'] ?? $this->input->get('student_id') ?? $input['id'] ?? $this->input->get('id') ?? ''));
+        $action = trim((string)($input['action'] ?? $this->input->get('action') ?? ''));
+        $boarding_status = trim((string)($input['boarding_status'] ?? $this->input->get('boarding_status') ?? $input['status'] ?? $this->input->get('status') ?? ''));
 
         if (empty($student_id)) {
             $this->_error('student_id parameter is required', 400);
             return;
         }
 
+        $action_norm = strtolower(preg_replace('/[\s_-]+/', ' ', $action));
+        $status_norm = strtolower(preg_replace('/[\s_-]+/', ' ', $boarding_status));
+
         $new_status = '';
-        if (strcasecmp($action, 'Mark Boarded') === 0 || strcasecmp($action, 'Boarded') === 0 || strcasecmp($boarding_status, 'Boarded') === 0) {
+        if (in_array($action_norm, ['mark boarded', 'mark as boarded', 'boarded', 'board'], true) || in_array($status_norm, ['boarded', 'board'], true)) {
             $new_status = 'Boarded';
-        } elseif (strcasecmp($action, 'Mark Dropped') === 0 || strcasecmp($action, 'Dropped') === 0 || strcasecmp($boarding_status, 'Dropped') === 0) {
+        } elseif (in_array($action_norm, ['mark dropped', 'mark as drop', 'mark as dropped', 'mark drop', 'dropped', 'drop', 'deboarded'], true) || in_array($status_norm, ['dropped', 'drop', 'deboarded'], true)) {
             $new_status = 'Dropped';
-        } elseif (strcasecmp($action, 'Mark Pending') === 0 || strcasecmp($action, 'Pending') === 0 || strcasecmp($boarding_status, 'Pending') === 0) {
+        } elseif (in_array($action_norm, ['mark pending', 'mark as pending', 'pending'], true) || in_array($status_norm, ['pending'], true)) {
             $new_status = 'Pending';
         } else {
-            $this->_error('Invalid action or status. Allowed values for action are "Mark Boarded", "Mark Dropped", "Mark Pending" or status "Boarded", "Dropped", "Pending"', 400);
+            $this->_error('Invalid action or status. Allowed values: Boarded, Dropped (Mark as Drop), Pending', 400);
             return;
         }
 
@@ -206,7 +261,12 @@ class Studentdetails extends CI_Controller
             return;
         }
 
-        $this->db->where('id', $student['id'])->update('students', ['boarding_status' => $new_status]);
+        if (!$this->db->field_exists('boarding_status', 'students')) {
+            @$this->db->query("ALTER TABLE `students` ADD `boarding_status` VARCHAR(30) NULL DEFAULT 'Pending'");
+        }
+        if ($this->db->field_exists('boarding_status', 'students')) {
+            $this->db->where('id', $student['id'])->update('students', ['boarding_status' => $new_status]);
+        }
 
         // Also record event in boarding_point so timelines, boardingpoint, and dashboard stay in sync
         if ($this->db->table_exists('boarding_point')) {

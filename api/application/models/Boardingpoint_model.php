@@ -168,6 +168,12 @@ class Boardingpoint_model extends CI_Model
             LEFT JOIN pickup_point pp ON pp.id = rpp.pickup_point_id
             LEFT JOIN transport_route tr ON tr.id = COALESCE(vr.route_id, rpp.transport_route_id)
             WHERE DATE(bp.timestamp) = $escaped_date
+              AND bp.id = (
+                  SELECT MAX(bp_latest.id)
+                  FROM boarding_point bp_latest
+                  WHERE bp_latest.studentid = bp.studentid
+                    AND DATE(bp_latest.timestamp) = $escaped_date
+              )
 
             UNION ALL
 

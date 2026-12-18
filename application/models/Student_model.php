@@ -239,9 +239,20 @@ class Student_model extends MY_Model
         return $query->result_array();
     }
 
+    public function ensure_syllabus_schema()
+    {
+        try {
+            if (!$this->db->field_exists('syllabus', 'students')) {
+                @$this->db->query("ALTER TABLE `students` ADD `syllabus` VARCHAR(100) NULL");
+            }
+        } catch (\Throwable $e) {}
+    }
+
     public function get($id = null)
     {
-        $this->db->select('pickup_point.name as pickup_point_name,student_session.route_pickup_point_id,student_session.transport_fees,students.app_key,students.parent_app_key,student_session.vehroute_id,vehicle_routes.route_id,vehicle_routes.vehicle_id,transport_route.route_title,vehicles.vehicle_no,hostel_rooms.room_no,,,vehicles.vehicle_model,vehicles.manufacture_year,,vehicles.vehicle_photo,hostel.id as `hostel_id`,hostel.hostel_name,room_types.id as `room_type_id`,room_types.room_type ,students.hostel_room_id,student_session.id as `student_session_id`,student_session.fees_discount,classes.id AS `class_id`,classes.class,sections.id AS `section_id`,sections.section,students.id,students.admission_no,students.roll_no,students.admission_no,students.admission_date,students.firstname,students.middlename, students.lastname,students.image,students.mobileno, students.email ,students.state,students.city,students.pincode,students.note,students.religion,students.cast, school_houses.house_name,students.dob,students.current_address,students.previous_school,students.guardian_is,students.parent_id,  students.permanent_address,students.category_id,students.adhar_no,students.samagra_id,students.bank_account_no,students.bank_name, students.ifsc_code,students.guardian_name,students.father_pic ,students.height,students.weight,students.measurement_date, students.mother_pic,students.guardian_pic,students.guardian_relation,students.guardian_phone,students.guardian_address,students.is_active ,students.created_at ,students.updated_at,students.father_name,students.father_phone,students.blood_group,students.school_house_id,students.father_occupation,students.mother_name,students.mother_phone,students.mother_occupation,students.guardian_occupation,students.gender,students.guardian_is,students.rte,students.guardian_email, users.username,users.password,users.id as user_id,students.dis_reason,students.dis_note,students.disable_at,students.about,students.designation,class_sections.id as `class_section_id`')->from('students');
+        $this->ensure_syllabus_schema();
+        $syllabus_select = $this->db->field_exists('syllabus', 'students') ? ',students.syllabus' : '';
+        $this->db->select('pickup_point.name as pickup_point_name,student_session.route_pickup_point_id,student_session.transport_fees,students.app_key,students.parent_app_key,student_session.vehroute_id,vehicle_routes.route_id,vehicle_routes.vehicle_id,transport_route.route_title,vehicles.vehicle_no,hostel_rooms.room_no,,,vehicles.vehicle_model,vehicles.manufacture_year,,vehicles.vehicle_photo,hostel.id as `hostel_id`,hostel.hostel_name,room_types.id as `room_type_id`,room_types.room_type ,students.hostel_room_id,student_session.id as `student_session_id`,student_session.fees_discount,classes.id AS `class_id`,classes.class,sections.id AS `section_id`,sections.section,students.id,students.admission_no,students.roll_no,students.admission_no,students.admission_date,students.firstname,students.middlename, students.lastname,students.image,students.mobileno, students.email ,students.state,students.city,students.pincode,students.note,students.religion,students.cast, school_houses.house_name,students.dob,students.current_address,students.previous_school,students.guardian_is,students.parent_id,  students.permanent_address,students.category_id,students.adhar_no,students.samagra_id,students.bank_account_no,students.bank_name, students.ifsc_code,students.guardian_name,students.father_pic ,students.height,students.weight,students.measurement_date, students.mother_pic,students.guardian_pic,students.guardian_relation,students.guardian_phone,students.guardian_address,students.is_active ,students.created_at ,students.updated_at,students.father_name,students.father_phone,students.blood_group,students.school_house_id,students.father_occupation,students.mother_name,students.mother_phone,students.mother_occupation,students.guardian_occupation,students.gender,students.guardian_is,students.rte,students.guardian_email, users.username,users.password,users.id as user_id,students.dis_reason,students.dis_note,students.disable_at,students.about,students.designation,class_sections.id as `class_section_id`' . $syllabus_select)->from('students');
         $this->db->join('student_session', 'student_session.id = (SELECT MIN(s2.id)  FROM student_session s2  WHERE s2.student_id = students.id and s2.session_id=' . $this->current_session . ')', 'inner', false);
         $this->db->join('classes', 'student_session.class_id = classes.id');
         $this->db->join('sections', 'sections.id = student_session.section_id');
@@ -1415,7 +1426,10 @@ class Student_model extends MY_Model
 
     public function add($data)
     {
-
+        $this->ensure_syllabus_schema();
+        if (isset($data['syllabus']) && !$this->db->field_exists('syllabus', 'students')) {
+            unset($data['syllabus']);
+        }
 
         // $userdata = $this->customlib->getLoggedInUserData();
         // $centre_id = $userdata['centre_id'];
@@ -2096,6 +2110,54 @@ class Student_model extends MY_Model
         } else {
             return false;
         }
+    }
+
+    public function generate_unique_admission_no($sch_setting = null)
+    {
+        if (empty($sch_setting)) {
+            $sch_setting = $this->setting_model->getSetting();
+        }
+        $prefix     = !empty($sch_setting->adm_prefix) ? (string) $sch_setting->adm_prefix : '';
+        $digits     = !empty($sch_setting->adm_no_digit) ? (int) $sch_setting->adm_no_digit : 4;
+        $start_from = !empty($sch_setting->adm_start_from) ? (int) preg_replace('/\D/', '', (string) $sch_setting->adm_start_from) : 1;
+        if ($start_from < 1) {
+            $start_from = 1;
+        }
+
+        $num = $start_from;
+        $last_student = $this->lastRecord();
+        if (!empty($last_student) && !empty($last_student->admission_no)) {
+            $stripped = $prefix !== '' ? str_replace($prefix, '', (string) $last_student->admission_no) : (string) $last_student->admission_no;
+            $numeric  = (int) preg_replace('/\D/', '', $stripped);
+            if ($numeric >= $start_from) {
+                $num = $numeric + 1;
+            }
+        }
+
+        $candidate = $prefix . sprintf("%0" . $digits . "d", $num);
+        while ($this->check_adm_exists($candidate)) {
+            $num++;
+            $candidate = $prefix . sprintf("%0" . $digits . "d", $num);
+        }
+        return $candidate;
+    }
+
+    public function check_class_roll_exists($roll_no, $class_id, $exclude_student_id = null)
+    {
+        $roll_no = trim((string) $roll_no);
+        if ($roll_no === '' || empty($class_id)) {
+            return false;
+        }
+        $this->db->select('s.id')
+            ->from('students s')
+            ->join('student_session ss', 'ss.student_id = s.id', 'inner')
+            ->where('ss.class_id', (int) $class_id)
+            ->where('ss.session_id', $this->current_session)
+            ->where('s.roll_no', $roll_no);
+        if (!empty($exclude_student_id)) {
+            $this->db->where('s.id !=', (int) $exclude_student_id);
+        }
+        return $this->db->limit(1)->get()->num_rows() > 0;
     }
 
     public function lastRecord()

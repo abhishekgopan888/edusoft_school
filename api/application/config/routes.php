@@ -59,6 +59,16 @@ $route['api/v1/register-student'] = 'students/register';
 $route['api/v1/register_student'] = 'students/register';
 $route['api/students/register'] = 'students/register';
 $route['students/register'] = 'students/register';
+$route['v1/update-student'] = 'students/update';
+$route['v1/update_student'] = 'students/update';
+$route['api/v1/update-student'] = 'students/update';
+$route['api/v1/update_student'] = 'students/update';
+$route['v1/edusoft/update-student'] = 'students/update';
+$route['api/v1/edusoft/update-student'] = 'students/update';
+$route['miki/update-student'] = 'students/update';
+$route['api/miki/update-student'] = 'students/update';
+$route['api/students/update'] = 'students/update';
+$route['students/update'] = 'students/update';
 $route['api/health/ping'] = 'api/health/ping';
 $route['api/health/status'] = 'api/health/status';
 $route['api/users'] = 'api/users/list_users';
@@ -136,6 +146,7 @@ $route['routes'] = 'routes/index';
 $route['routes/timeline'] = 'routes/timeline';
 $route['routes/student_timeline'] = 'routes/student_timeline';
 $route['routes/students'] = 'routes/students';
+$route['routes/students/(:num)'] = 'routes/students/$1';
 $route['routes/history'] = 'routes/history';
 $route['routes/by_bus/(:num)'] = 'routes/by_bus/$1';
 $route['routes/details'] = 'routes/details';
@@ -144,6 +155,7 @@ $route['api/routes'] = 'routes/index';
 $route['api/routes/timeline'] = 'routes/timeline';
 $route['api/routes/student_timeline'] = 'routes/student_timeline';
 $route['api/routes/students'] = 'routes/students';
+$route['api/routes/students/(:num)'] = 'routes/students/$1';
 $route['api/routes/history'] = 'routes/history';
 $route['api/routes/by_bus/(:num)'] = 'routes/by_bus/$1';
 $route['api/routes/details'] = 'routes/details';
@@ -152,6 +164,7 @@ $route['route'] = 'routes/index';
 $route['route/timeline'] = 'routes/timeline';
 $route['route/student_timeline'] = 'routes/student_timeline';
 $route['route/students'] = 'routes/students';
+$route['route/students/(:num)'] = 'routes/students/$1';
 $route['route/history'] = 'routes/history';
 $route['route/by_bus/(:num)'] = 'routes/by_bus/$1';
 $route['route/details'] = 'routes/details';
@@ -160,6 +173,7 @@ $route['api/route'] = 'routes/index';
 $route['api/route/timeline'] = 'routes/timeline';
 $route['api/route/student_timeline'] = 'routes/student_timeline';
 $route['api/route/students'] = 'routes/students';
+$route['api/route/students/(:num)'] = 'routes/students/$1';
 $route['api/route/history'] = 'routes/history';
 $route['api/route/by_bus/(:num)'] = 'routes/by_bus/$1';
 $route['api/route/details'] = 'routes/details';
@@ -238,6 +252,38 @@ $route['live_class'] = 'liveclass/index';
 $route['live_class/details'] = 'liveclass/details';
 $route['api/live_class'] = 'liveclass/index';
 $route['api/live_class/details'] = 'liveclass/details';
+
+// Lesson Plan routes
+$route['lesson-plan'] = 'lessonplan/index';
+$route['lesson_plan'] = 'lessonplan/index';
+$route['api/lesson-plan'] = 'lessonplan/index';
+$route['api/lesson_plan'] = 'lessonplan/index';
+
+// Class Timetable routes
+$route['class-timetable'] = 'classtimetable/index';
+$route['class_timetable'] = 'classtimetable/index';
+$route['api/class-timetable'] = 'classtimetable/index';
+$route['api/class_timetable'] = 'classtimetable/index';
+
+// Examination routes
+$route['examination'] = 'examination/index';
+$route['api/examination'] = 'examination/index';
+
+// Noticeboard routes
+$route['noticeboard'] = 'noticeboard/index';
+$route['api/noticeboard'] = 'noticeboard/index';
+
+// Visitor Book routes
+$route['visitor-book'] = 'visitorbook/index';
+$route['visitor_book'] = 'visitorbook/index';
+$route['api/visitor-book'] = 'visitorbook/index';
+$route['api/visitor_book'] = 'visitorbook/index';
+
+// Library routes
+$route['library'] = 'library/index';
+$route['library/issued'] = 'library/issued';
+$route['api/library'] = 'library/index';
+$route['api/library/issued'] = 'library/issued';
 
 
 

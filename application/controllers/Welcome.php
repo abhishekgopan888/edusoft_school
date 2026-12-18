@@ -50,6 +50,13 @@ class Welcome extends Front_Controller
 
     public function index()
     {
+        $setting = $this->frontcms_setting_model->get();
+        if (empty($setting) || empty($setting->is_active_front_cms)) {
+            $this->data['sch_setting'] = $this->sch_setting_detail;
+            $this->load->view('landing_page', $this->data);
+            return;
+        }
+
         $menu_list                = $this->cms_menu_model->getBySlug('main-menu');
         $this->data['main_menus'] = $this->cms_menuitems_model->getMenus($menu_list['id']);
 

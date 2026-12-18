@@ -204,6 +204,9 @@ $currency_symbol = $admin_session['currency_symbol'];
                             <li class="list-group-item listnoback">
                                 <b><?php echo $this->lang->line('section'); ?></b> <a class="pull-right text-aqua"><?php echo $student['section']; ?></a>
                             </li>
+                            <li class="list-group-item listnoback">
+                                <b><?php echo $this->lang->line('syllabus') ? $this->lang->line('syllabus') : 'Syllabus'; ?></b> <a class="pull-right text-aqua"><?php echo !empty($student_syllabus) ? htmlspecialchars($student_syllabus) : '-'; ?></a>
+                            </li>
 							<li class="list-group-item listnoback">
                                 <b><?php echo $this->lang->line('gender'); ?></b> <a class="pull-right text-aqua"><?php echo $this->lang->line(strtolower((string) $student['gender'])); ?></a>
                             </li>

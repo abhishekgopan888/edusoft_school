@@ -71,6 +71,49 @@ class Bavo extends Base
         $date           = $this->input->get('date') ? date('Y-m-d', strtotime($this->input->get('date'))) : date('Y-m-d');
         $limit          = min(100, max(1, (int)($this->input->get('limit') ?: 30)));
 
+        $resolved_student_id = null;
+        if (is_numeric($student_id_input)) {
+            $sid_num = (int)$student_id_input;
+            $r = $this->db->select('id')->from('students')->where('id', $sid_num)->limit(1)->get()->row_array();
+            if ($r) {
+                $resolved_student_id = (int)$r['id'];
+            }
+        }
+        if ($resolved_student_id === null) {
+            $r = $this->db->select('id')->from('students')->where('admission_no', $student_id_input)->limit(1)->get()->row_array();
+            if ($r) {
+                $resolved_student_id = (int)$r['id'];
+            }
+        }
+        if ($resolved_student_id === null) {
+            $r = $this->db->select('id')->from('students')->where('roll_no', $student_id_input)->limit(1)->get()->row_array();
+            if ($r) {
+                $resolved_student_id = (int)$r['id'];
+            }
+        }
+        if ($resolved_student_id === null && is_numeric($student_id_input)) {
+            $sid_num = (int)$student_id_input;
+            $r = $this->db->select('id')->from('students')->where('parent_id', $sid_num)->limit(1)->get()->row_array();
+            if ($r) {
+                $resolved_student_id = (int)$r['id'];
+            } else {
+                $r = $this->db->select('student_id')->from('student_session')->where('id', $sid_num)->limit(1)->get()->row_array();
+                if ($r) {
+                    $resolved_student_id = (int)$r['student_id'];
+                } else {
+                    $r = $this->db->select('user_id')->from('users')->where('id', $sid_num)->where('role', 'student')->limit(1)->get()->row_array();
+                    if ($r) {
+                        $resolved_student_id = (int)$r['user_id'];
+                    }
+                }
+            }
+        }
+
+        if ($resolved_student_id === null) {
+            $this->_error('Student not found', 404);
+            return;
+        }
+
         // 1. Fetch Student & Assigned Route / Vehicle / Stop
         $student_row = $this->db->select('
             s.id as student_id,
@@ -116,14 +159,7 @@ class Bavo extends Base
         ->join('drivers d_v', 'd_v.id = v.driver_id', 'left')
         ->join('attenders att', 'att.id = vr.attender_id', 'left')
         ->join('users u', 'u.user_id = s.id AND u.role = "student"', 'left')
-        ->group_start()
-            ->where('s.id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
-            ->or_where('s.admission_no', $student_id_input)
-            ->or_where('s.roll_no', $student_id_input)
-            ->or_where('s.parent_id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
-            ->or_where('ss.id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
-            ->or_where('u.id', is_numeric($student_id_input) ? (int)$student_id_input : -1)
-        ->group_end()
+        ->where('s.id', $resolved_student_id)
         ->order_by('ss.id', 'DESC')
         ->limit(1)
         ->get()->row_array();
@@ -149,7 +185,8 @@ class Bavo extends Base
             } elseif ($vehicle_id) {
                 $this->db->where('t.bus_id', $vehicle_id);
             }
-            $this->db->where('DATE(t.start_time)', $date);
+            $this->db->where('t.start_time >=', $date . ' 00:00:00');
+            $this->db->where('t.start_time <=', $date . ' 23:59:59');
             $this->db->order_by('t.id', 'DESC')->limit(1);
             $active_trip = $this->db->get()->row_array();
         }
@@ -160,7 +197,8 @@ class Bavo extends Base
             $bp_today = $this->db->select('*')
                 ->from('boarding_point')
                 ->where('studentid', $student_id)
-                ->where('DATE(timestamp)', $date)
+                ->where('timestamp >=', $date . ' 00:00:00')
+                ->where('timestamp <=', $date . ' 23:59:59')
                 ->order_by('id', 'DESC')
                 ->get()->result_array();
         }
@@ -241,13 +279,16 @@ class Bavo extends Base
         $min_stop_dist = null;
 
         if ($route_id && $this->db->table_exists('route_pickup_point')) {
+            $point_type_select = $this->db->field_exists('point_type', 'route_pickup_point')
+                ? 'rpp.point_type'
+                : "'stop' as point_type";
             $stops_raw = $this->db->select('
                 rpp.id as route_pickup_point_id,
                 rpp.pickup_point_id,
                 rpp.pickup_time,
                 rpp.destination_distance,
                 rpp.order_number,
-                rpp.point_type,
+                ' . $point_type_select . ',
                 pp.name as pickup_point_name,
                 pp.latitude,
                 pp.longitude
@@ -343,7 +384,7 @@ class Bavo extends Base
             ->join('vehicles v', 'v.id = bp.busid', 'left')
             ->join('attenders att', 'att.id = bp.attenderid', 'left')
             ->where('bp.studentid', $student_id)
-            ->order_by('bp.timestamp', 'DESC')
+            ->order_by('bp.id', 'DESC')
             ->limit($limit)
             ->get()->result_array();
 

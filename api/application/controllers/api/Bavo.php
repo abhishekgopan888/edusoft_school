@@ -149,7 +149,8 @@ class Bavo extends Base
             } elseif ($vehicle_id) {
                 $this->db->where('t.bus_id', $vehicle_id);
             }
-            $this->db->where('DATE(t.start_time)', $date);
+            $this->db->where('t.start_time >=', $date . ' 00:00:00');
+            $this->db->where('t.start_time <=', $date . ' 23:59:59');
             $this->db->order_by('t.id', 'DESC')->limit(1);
             $active_trip = $this->db->get()->row_array();
         }
@@ -160,7 +161,8 @@ class Bavo extends Base
             $bp_today = $this->db->select('*')
                 ->from('boarding_point')
                 ->where('studentid', $student_id)
-                ->where('DATE(timestamp)', $date)
+                ->where('timestamp >=', $date . ' 00:00:00')
+                ->where('timestamp <=', $date . ' 23:59:59')
                 ->order_by('id', 'DESC')
                 ->get()->result_array();
         }
@@ -343,7 +345,7 @@ class Bavo extends Base
             ->join('vehicles v', 'v.id = bp.busid', 'left')
             ->join('attenders att', 'att.id = bp.attenderid', 'left')
             ->where('bp.studentid', $student_id)
-            ->order_by('bp.timestamp', 'DESC')
+            ->order_by('bp.id', 'DESC')
             ->limit($limit)
             ->get()->result_array();
 
