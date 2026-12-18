@@ -19,7 +19,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     <div class="box-body">
                         <div class="table-responsive mailbox-messages">
                          
-                            <table class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('book'); ?>">
+                            <table class="table table-striped table-bordered table-hover example user-book-table" data-export-title="<?php echo $this->lang->line('book'); ?>">
                                 <thead>
                                     <tr>
                                         <th><?php echo $this->lang->line('book_title'); ?></th>

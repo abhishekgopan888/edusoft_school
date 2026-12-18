@@ -51,7 +51,7 @@
                                     </div>
                         <table class="table table-bordered topicstaus" id="headerTable">
                             <tr class="hide" id="visible">
-                                <td colspan="2"><center><b><?php echo $this->lang->line('syllabus_status'); ?></b></center></td>
+                                <td><center><b><?php echo $this->lang->line('syllabus_status'); ?></b></center></td>
                             </tr>
                             <tr>
                                 <th width="100%"><?php echo $this->lang->line('subject_lesson_topic'); ?>
@@ -104,9 +104,6 @@ $l++;
         ?>
                                             </li>
                                         </ul>
-                                    </td>
-                                    <td class="pull-right">
-
                                     </td>
                                 </tr>
                     <?php $s++;

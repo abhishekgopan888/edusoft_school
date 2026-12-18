@@ -368,7 +368,8 @@ class User extends Student_Controller
         $data['student_id'] = $login_id;
 
         // ------------- CBSE Exam Start ---------------------
-        if ($this->module_lib->hasModule('cbseexam')) {
+        $data['exams'] = [];
+        if ($this->module_lib->hasModule('cbseexam') && file_exists(APPPATH . 'models/cbseexam/Cbseexam_exam_model.php')) {
 
             $this->load->model("cbseexam/cbseexam_exam_model");
             $this->load->model("cbseexam/cbseexam_grade_model");
@@ -2420,7 +2421,7 @@ class User extends Student_Controller
         }
 
         // 3B. CBSE Exams
-        if ($this->module_lib->hasModule('cbseexam')) {
+        if ($this->module_lib->hasModule('cbseexam') && file_exists(APPPATH . 'models/cbseexam/Cbseexam_exam_model.php')) {
             $this->load->model("cbseexam/cbseexam_exam_model");
             $this->load->model("cbseexam/cbseexam_grade_model");
             $this->load->model("cbseexam/cbseexam_assessment_model");
