@@ -1,6 +1,53 @@
 <style type="text/css">
     .checkbox-inline+.checkbox-inline, .radio-inline+.radio-inline {
     margin-left: 8px;}
+
+    .admin-fees-actions {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    html body:not(.dark) .admin-fees-actions .btn.printSelected {
+        background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%) !important;
+        border: none !important;
+        color: #ffffff !important;
+        border-radius: 10px !important;
+        padding: 7px 14px !important;
+        font-weight: 600 !important;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26) !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+
+    html body:not(.dark) .admin-fees-actions .btn.printSelected:hover,
+    html body:not(.dark) .admin-fees-actions .btn.printSelected:focus {
+        transform: translateY(-1px) !important;
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.36) !important;
+        color: #ffffff !important;
+    }
+
+    html body:not(.dark) .admin-fees-actions .btn.collectSelected {
+        background: linear-gradient(135deg, #603cd8 0%, #c44ecc 100%) !important;
+        border: none !important;
+        color: #ffffff !important;
+        border-radius: 10px !important;
+        padding: 7px 14px !important;
+        font-weight: 600 !important;
+        box-shadow: 0 4px 12px rgba(96, 60, 216, 0.26) !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+
+    html body:not(.dark) .admin-fees-actions .btn.getProcessingfees {
+        background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%) !important;
+        border: none !important;
+        color: #ffffff !important;
+        border-radius: 10px !important;
+        padding: 7px 14px !important;
+        font-weight: 600 !important;
+        box-shadow: 0 4px 12px rgba(217, 119, 6, 0.26) !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
 </style>
 <?php
 $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
@@ -83,14 +130,8 @@ foreach ($studentlistbysection as $stkey => $stvalue) {
                 <div class="box box-primary">
                     <div class="box-header">
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-12">
                                 <h3 class="box-title"><?php echo $this->lang->line('student_fees'); ?></h3>
-                            </div>
-                            <div class="col-md-8">
-                                <div class="btn-group pull-right">
-                                    <a href="<?php echo base_url() ?>studentfee" type="button" class="btn btn-primary btn-xs">
-                                        <i class="fa fa-arrow-left"></i> <?php echo $this->lang->line('back'); ?></a>
-                                </div>
                             </div>
                         </div>
                     </div><!--./box-header-->
@@ -164,7 +205,7 @@ foreach ($categorylist as $value) {
                         </div>
                         <div class="row no-print mb10">
                             <div class="col-md-12 mDMb10">
-                                <div class="float-rtl-right float-left">
+                                <div class="float-rtl-right float-left admin-fees-actions">
                                 <button type="button" class="btn btn-sm btn-primary printSelected" id="load" data-loading-text="<i class='fa fa-spinner fa-spin '></i> <?php echo $this->lang->line('please_wait') ?>"><i class="fa fa-print"></i> <?php echo $this->lang->line('print_selected'); ?></button>
                                 <?php if ($this->rbac->hasPrivilege('collect_fees', 'can_add')) { ?>
                                 <button type="button" class="btn btn-sm btn-warning collectSelected" id="load" data-loading-text="<i class='fa fa-spinner fa-spin '></i> <?php echo $this->lang->line('please_wait') ?>"><i class="fa fa-money"></i> <?php echo $this->lang->line('collect_selected'); ?></button><?php } ?>
