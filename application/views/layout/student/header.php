@@ -226,11 +226,9 @@ if ($role == 'guest') {
                     
                 </a>
                 <nav class="navbar navbar-static-top" role="navigation">
-                    <a onclick="collapseSidebar()" href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+                    <a onclick="collapseSidebar()" class="sidebar-toggle" data-toggle="offcanvas" role="button">
                         <span class="sr-only"><?php echo $this->lang->line('toggle_navigation'); ?></span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
+                        <i class="fa fa-angle-left"></i>
                     </a>
                     <div class="col-lg-4 col-md-3 col-sm-2 col-xs-4">
                         <span href="#" class="sidebar-session">
@@ -241,47 +239,63 @@ if ($role == 'guest') {
                         <div class="pull-right">
 
                             <div class="navbar-custom-menu">
-                                <?php  $language_count    = $this->customlib->get_active_language_count();
-                                    if ($language_count > 1) { ?>
-
-                                    <div class="langdiv">
-                                        <select class="languageselectpicker" onchange="set_languages(this.value)"  type="text" id="languageSwitcher" class="form-control search-form search-form3 langselect" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('language') ?>"  >
-
-                                           <?php $this->load->view('student/languageSwitcher')?>
-
-                                        </select>
-                                    </div>
-                                <?php } ?>
-                                   <?php  $currency_count    = $this->customlib->get_active_currency_count();
-                                    if ($currency_count > 1) {?>
-
+                                <?php $currency_count = $this->customlib->get_active_currency_count();
+                                if ($currency_count > 1) { ?>
                                     <div class="currency-icon-list" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('currency') ?>">
-                                        <select class="languageselectpicker" type="text" id="currencySwitcher" >
-
-                                           <?php $this->load->view('student/currencySwitcher')?>
-
+                                        <select class="languageselectpicker" type="text" id="currencySwitcher">
+                                            <?php $this->load->view('student/currencySwitcher') ?>
                                         </select>
                                     </div>
-
                                 <?php } ?>
 
-                                    <ul class="nav navbar-nav headertopmenu">
-                                   <?php
+                                <?php $language_count = $this->customlib->get_active_language_count();
+                                if ($language_count > 1) { ?>
+                                    <div class="langdiv" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('language') ?>">
+                                        <select class="languageselectpicker" onchange="set_languages(this.value)" type="text" id="languageSwitcher">
+                                            <?php $this->load->view('student/languageSwitcher') ?>
+                                        </select>
+                                    </div>
+                                <?php } ?>
 
+                                <ul class="nav navbar-nav headertopmenu">
+                                   <?php
 if ($this->studentmodule_lib->hasActive('multi_class')) {
     ?>
-       <li class="cal15"><a href="#" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('switch_class') ?>"><span data-toggle="modal" data-target="#classSwitchModal"><i class="fa fa-exchange" aria-hidden="true"></i></span></a></li>
+                                    <li class="cal15" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('switch_class'); ?>">
+                                        <a href="#" data-toggle="modal" data-target="#classSwitchModal">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="6" cy="6" r="3" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8"/>
+                                                <circle cx="18" cy="18" r="3" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8"/>
+                                                <circle cx="18" cy="6" r="3" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.8"/>
+                                                <path d="M6 9V15C6 16.6569 7.34315 18 9 18H15" stroke="#0891B2" stroke-width="1.8" stroke-linecap="round"/>
+                                                <path d="M9 6H15" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round"/>
+                                            </svg>
+                                        </a>
+                                    </li>
    <?php
-
 }
 ?>
                                      <?php if ($this->studentmodule_lib->hasActive('calendar_to_do_list')) {
     ?>
-                                    <li class="cal15 d-sm-none <?php echo ($is_lock_panel) ? "disable-link" : "" ?>"><a data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('calendar') ?>" href="<?php echo base_url() ?>user/calendar/"><i class="fa fa fa-calendar"></i></a></li>
+                                    <li class="cal15 d-sm-none <?php echo ($is_lock_panel) ? "disable-link" : "" ?>" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('calendar') ?>">
+                                        <a href="<?php echo base_url() ?>user/calendar/">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <rect x="3" y="4" width="18" height="17" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+                                                <path d="M3 9.5H21" stroke="#059669" stroke-width="1.8"/>
+                                                <path d="M8 2.5V5.5M16 2.5V5.5" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+                                                <circle cx="8.5" cy="14" r="1.2" fill="#059669"/>
+                                                <circle cx="12" cy="14" r="1.2" fill="#059669"/>
+                                                <circle cx="15.5" cy="14" r="1.2" fill="#059669"/>
+                                            </svg>
+                                        </a>
+                                    </li>
 
                                     <li data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('task') ?>" class="dropdown <?php echo ($is_lock_panel) ? "disable-link" : "" ?>">
                                         <a href="#" class="dropdown-toggle todoicon" data-toggle="dropdown">
-                                            <i class="fa fa-check-square-o"></i>
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <rect x="3" y="3" width="18" height="18" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+                                                <path d="M8 12.2L10.8 15L16.5 9.2" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
                                             <?php
 $userdata = $this->customlib->getLoggedInUserData();
     $count    = $this->customlib->countincompleteTask($userdata["id"]);
@@ -298,12 +312,20 @@ $userdata = $this->customlib->getLoggedInUserData();
                                                 <ul class="todolist">
                                                     <?php
 $tasklist = $this->customlib->getincompleteTask($userdata["id"]);
-    foreach ($tasklist as $key => $value) {
+    if (empty($tasklist)) {
+        ?>
+                                                        <li class="todolist-empty" style="text-align:center; padding: 20px 16px; color: #7c7596; font-size: 12.5px;">
+                                                            <i class="fa fa-check-circle-o" style="display:block; font-size: 24px; color: #a78bfa; margin-bottom: 6px;"></i>
+                                                            All caught up! No pending tasks.
+                                                        </li>
+                                                    <?php
+    } else {
+        foreach ($tasklist as $key => $value) {
         ?>
                                                         <li><div class="checkbox">
                                                                 <label><input type="checkbox" id="newcheck<?php echo $value["id"] ?>" onclick="markc('<?php echo $value["id"] ?>')" name="eventcheck"  value="<?php echo $value["id"]; ?>"><?php echo $value["event_title"] ?></label>
                                                             </div></li>
-                                                    <?php }?>
+                                                    <?php } } ?>
 
                                                 </ul>
                                             </li>
@@ -311,12 +333,33 @@ $tasklist = $this->customlib->getincompleteTask($userdata["id"]);
                                     </li>
 
                                 <li class="dropdown d-lg-none d-sm-block ellipsis-px-3">
-                                    <a class="dropdown-toggle" data-toggle="dropdown" href="#"><i class="fa fa-ellipsis-v"></i>
+                                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="12" cy="5.5" r="2" fill="#EDE9FE" stroke="#603CD8" stroke-width="1.6"/>
+                                            <circle cx="12" cy="12" r="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+                                            <circle cx="12" cy="18.5" r="2" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.6"/>
+                                        </svg>
                                     </a>
                                     <ul class="dropdown-menu min-w-full sm-drop-down">
-                                        <li><a href="<?php echo base_url() ?>user/calendar/"><i class="fa fa-calendar"></i></a></li>
+                                        <li>
+                                            <a href="<?php echo base_url() ?>user/calendar/">
+                                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <rect x="3" y="4" width="18" height="17" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+                                                    <path d="M3 9.5H21" stroke="#059669" stroke-width="1.8"/>
+                                                    <path d="M8 2.5V5.5M16 2.5V5.5" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+                                                </svg>
+                                                <span><?php echo $this->lang->line('calendar'); ?></span>
+                                            </a>
+                                        </li>
                                         <?php if ($this->module_lib->hasActive('chat') && $this->studentmodule_lib->hasActive('chat')) { ?>
-                                        <li><a href="<?php echo base_url() ?>user/chat"><i class="fa fa-comment-o"></i></a></li>
+                                        <li>
+                                            <a href="<?php echo base_url() ?>user/chat">
+                                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M4 6.5C4 4.84315 5.34315 3.5 7 3.5H17C18.6569 3.5 20 4.84315 20 6.5V14.5C20 16.1569 18.6569 17.5 17 17.5H9L4.8 20.5C4.4 20.8 4 20.5 4 20V6.5Z" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.8" stroke-linejoin="round"/>
+                                                </svg>
+                                                <span><?php echo $this->lang->line('chat'); ?></span>
+                                            </a>
+                                        </li>
                                         <?php } ?>										
 										
 <?php 
@@ -365,7 +408,15 @@ $tasklist = $this->customlib->getincompleteTask($userdata["id"]);
                                 <?php }
 
                                 if($this->module_lib->hasActive('chat') && $this->studentmodule_lib->hasActive('chat')){ ?>
-                                    <li class="cal15 d-sm-none <?php echo ($is_lock_panel) ? "disable-link" : "" ?>"><a data-placement="bottom" data-toggle="tooltip" title="" href="<?php echo base_url() ?>user/chat" data-original-title="<?php echo $this->lang->line('chat'); ?>" class="todoicon"><i class="fa fa-comment-o"></i> <span class="total_chat_msg text-white badge bg-red topbadges"><?php
+                                    <li class="cal15 d-sm-none <?php echo ($is_lock_panel) ? "disable-link" : "" ?>" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('chat'); ?>">
+                                        <a href="<?php echo base_url() ?>user/chat" class="todoicon header-chat-btn">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M4 6.5C4 4.84315 5.34315 3.5 7 3.5H17C18.6569 3.5 20 4.84315 20 6.5V14.5C20 16.1569 18.6569 17.5 17 17.5H9L4.8 20.5C4.4 20.8 4 20.5 4 20V6.5Z" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.8" stroke-linejoin="round"/>
+                                                <circle cx="9" cy="10.5" r="1.2" fill="#DB2777"/>
+                                                <circle cx="12" cy="10.5" r="1.2" fill="#DB2777"/>
+                                                <circle cx="15" cy="10.5" r="1.2" fill="#DB2777"/>
+                                            </svg>
+                                            <span class="total_chat_msg text-white badge bg-red topbadges"><?php
                                     $msg_count=$this->customlib->get_student_parent_chat_msg_count();
                                    echo  count($msg_count);
                                 ?></span></a></li>
@@ -431,12 +482,25 @@ if (!empty($student_data["image"])) {
 <?php } } ?> 
    
                                     <li class="dropdown user-menu">
-                                        <a class="dropdown-toggle" style="padding: 15px 13px;" data-toggle="dropdown" href="#" aria-expanded="false">
+                                        <a class="dropdown-toggle header-profile-trigger" data-toggle="dropdown" href="#" aria-expanded="false">
                                             <?php if ($sch_setting->student_photo) {
     ?>
                                                 <img src="<?php echo $file . img_time(); ?>" class="topuser-image" alt="User Image">
                                                 <?php
 }?>
+                                            <div class="header-profile-info hidden-xs">
+                                                <span class="header-profile-name"><?php echo $this->customlib->getStudentSessionUserName(); ?></span>
+                                                <span class="header-profile-role"><?php
+if ($role == 'student') {
+    echo $this->lang->line("student");
+} elseif ($role == 'parent') {
+    echo $this->lang->line("parent");
+} elseif ($role == 'guest') {
+    echo $this->lang->line("guest");
+}
+?></span>
+                                            </div>
+                                            <i class="fa fa-angle-down header-profile-caret hidden-xs"></i>
                                         </a>
                                         <ul class="dropdown-menu dropdown-user menuboxshadow">
 
@@ -504,18 +568,18 @@ if ($this->module_lib->hasModule('google_authenticator') && $this->module_lib->h
                 </nav>
             </header>
             <aside class="main-sidebar" id="alert2">
+                <div class="sidebar-mobile-close hidden-sm hidden-md hidden-lg">
+                    <button type="button" class="sidebar-close-btn" onclick="event.stopPropagation(); document.body.classList.remove('sidebar-open');" aria-label="Close Sidebar">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
 
                 <?php
 if ($role == 'student' || $role == 'parent') {
     ?>
                 <section class="sidebar <?php echo ($is_lock_panel) ? "disable-sidebar" : "" ?>">
 
-                    <ul class="sessionul fixedmenu">
-                        <li class="removehover accurrent">
-                            <a data-toggle="modal" data-target="#user_sessionModal"><span><?php echo $this->lang->line('current_session') . ": " . $this->setting_model->getCurrentSessionName(); ?></span><i class="fa fa-pencil pull-right"></i></a>
-                        </li>
-                    </ul>
-                    <ul class="sidebar-menu verttop38" id="sibe-box">
+                    <ul class="sidebar-menu verttop" id="sibe-box">
                         <li class="treeview <?php echo set_Topmenu('dashboard'); ?>">
                             <a href="<?php echo base_url(); ?>user/user/dashboard">
                                 <i class="fa fa-television"></i> <span> <?php echo $this->lang->line('dashboard'); ?></span>

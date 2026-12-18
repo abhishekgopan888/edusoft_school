@@ -41969,11 +41969,13 @@ body:not(.dark) .content-wrapper .nav-tabs-custom #fee.tab-pane table.table.tabl
 body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header {
     display: flex !important;
     flex-direction: row !important;
+    flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 16px !important;
+    gap: 12px 16px !important;
     padding: 16px 22px !important;
-    flex-direction: row-reverse !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(96, 60, 216, 0.12) !important;
 }
 
 body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header::before,
@@ -41982,7 +41984,13 @@ body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header::aft
     content: none !important;
 }
 
+body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header .modal-title::before {
+    display: none !important;
+    content: none !important;
+}
+
 body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header .modal-title {
+    order: 1 !important;
     margin: 0 auto 0 0 !important;
     font-size: 16px !important;
     font-weight: 700 !important;
@@ -41992,7 +42000,22 @@ body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header .mod
     gap: 10px !important;
 }
 
+body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header .modal-title > i {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: 9px !important;
+    background: rgba(96, 60, 216, 0.1) !important;
+    border: 1px solid rgba(96, 60, 216, 0.2) !important;
+    color: #603cd8 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 14px !important;
+}
+
 body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header .analysis-header-actions {
+    order: 2 !important;
     display: inline-flex !important;
     align-items: center !important;
     gap: 10px !important;
@@ -42012,6 +42035,7 @@ body:not(.dark) #modal_student_analysis .modal-header.analysis-modal-header butt
     position: static !important;
     float: none !important;
     margin: 0 !important;
+    order: 0 !important;
 }
 
 body:not(.dark) .content-wrapper .nav-tabs-custom .tab-pane img.img-thumbnail {
