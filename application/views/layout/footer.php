@@ -1025,30 +1025,129 @@ if (isset($_POST['date_from']) && $_POST['date_from'] != '' && isset($_POST['dat
     .global-back-bar {
         padding: 12px 15px 0 15px;
     }
+
+    @keyframes globalBackEnter {
+        0% {
+            opacity: 0;
+            transform: translateX(-12px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes globalBackArrowNudge {
+        0%, 100% {
+            transform: translateX(0);
+        }
+        50% {
+            transform: translateX(-4px);
+        }
+    }
+
     .btn-global-back {
+        position: relative;
         display: inline-flex;
         align-items: center;
-        gap: 7px;
-        padding: 7px 15px;
-        border-radius: 10px;
-        border: 1px solid #e2d9f3;
+        gap: 9px;
+        padding: 5px 18px 5px 5px;
+        border-radius: 50px;
+        border: 1px solid #e4d7fa;
         background: #ffffff;
-        color: #7c3aed;
+        color: #6d28d9;
         font-size: 13px;
         font-weight: 600;
+        letter-spacing: 0.2px;
         cursor: pointer;
-        box-shadow: 0 2px 8px rgba(109, 40, 217, 0.08);
-        transition: all 0.2s ease;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(109, 40, 217, 0.10), 0 1px 2px rgba(109, 40, 217, 0.06);
+        transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        animation: globalBackEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        z-index: 0;
     }
+
+    /* Animated gradient sweep background */
+    .btn-global-back::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #9c27b0 0%, #7c3aed 55%, #6d28d9 100%);
+        transform: translateX(-101%);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 0;
+        border-radius: inherit;
+    }
+
+    /* Subtle glossy sheen across button on hover */
+    .btn-global-back::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -60%;
+        width: 45%;
+        height: 100%;
+        background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+        transform: skewX(-20deg);
+        transition: left 0.6s ease;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .btn-global-back i,
+    .btn-global-back span {
+        position: relative;
+        z-index: 2;
+        transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-global-back i {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f3e8ff, #ede9fe);
+        color: #7c3aed;
+        font-size: 12px;
+        box-shadow: inset 0 1px 2px rgba(109, 40, 217, 0.12);
+    }
+
     .btn-global-back:hover {
-        background: linear-gradient(135deg, #9c27b0, #6d28d9);
-        border-color: transparent;
         color: #ffffff;
-        box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
-        transform: translateY(-1px);
+        border-color: transparent;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(109, 40, 217, 0.32), 0 2px 6px rgba(156, 39, 176, 0.18);
     }
+
+    .btn-global-back:hover::before {
+        transform: translateX(0);
+    }
+
+    .btn-global-back:hover::after {
+        left: 120%;
+    }
+
+    .btn-global-back:hover i {
+        background: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        box-shadow: none;
+        animation: globalBackArrowNudge 0.8s ease-in-out infinite;
+    }
+
+    .btn-global-back:hover span {
+        transform: translateX(-1px);
+    }
+
+    .btn-global-back:active {
+        transform: translateY(0) scale(0.96);
+        box-shadow: 0 3px 8px rgba(109, 40, 217, 0.25);
+    }
+
     .btn-global-back:focus {
         outline: none;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25), 0 4px 12px rgba(109, 40, 217, 0.2);
     }
 </style>
 <script>
