@@ -89,7 +89,7 @@
                     <div class="box-body">
                         <div class="download_label"><?php echo $this->lang->line('phone_call_log_list'); ?></div>
                         <div class="table-responsive mailbox-messages no-padding overflow-visible-lg">
-                            <table class="table table-hover table-striped table-bordered example">
+                            <table class="table table-hover table-striped table-bordered example call-list">
                                 <thead>
                                     <tr>
                                         <th><?php echo $this->lang->line('name'); ?></th>
@@ -158,6 +158,24 @@
     </div>
 </div>
 </div><!-- /.content-wrapper -->
+<style>
+    table.call-list {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    table.call-list colgroup col,
+    table.call-list thead th,
+    table.call-list tbody td {
+        width: 16.6667% !important;
+        box-sizing: border-box;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    table.call-list thead th {
+        white-space: normal !important;
+        vertical-align: middle;
+    }
+</style>
 <script type="text/javascript">
     function getRecord(id) {       
         $.ajax({
