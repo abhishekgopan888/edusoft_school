@@ -15,11 +15,11 @@
 	 
 		<div class="row">
                             <div class="col-md-12">
-                                <form role="form" action="<?php echo site_url('admin/transfercertificate/verify_tc') ?>" method="post" class="form-inline">
+                                <form role="form" action="<?php echo site_url('admin/transfercertificate/verify_tc') ?>" method="post" class="form-inline" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
                                     <?php echo $this->customlib->getCSRF(); ?>                                   
 									<div class="form-group">
                                         <div class="col-sm-12">
-                                            <label><?php echo $this->lang->line('enter_tc_no'); ?>                                          </label><small class="req"> *</small>
+                                            <label><?php echo $this->lang->line('enter_tc_no'); ?>                                          </label><small class="req" style="margin-right: 12px;"> *</small>
                                             <input id="student_tc_no" name="student_tc_no" class="form-control" value="<?php echo $student_tc_no;?>">
                                             <span class="text-danger"><?php echo form_error('student_tc_no'); ?></span>
                                         </div>

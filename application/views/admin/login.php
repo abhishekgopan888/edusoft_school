@@ -149,7 +149,7 @@
             .login-left {
                 flex: 0 0 490px;
                 max-width: 100%;
-                background: #fdedff;
+                background: #fef9ff;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
@@ -430,7 +430,7 @@
                     <div class="login-badge">
                         <i class="fa fa-shield"></i> Staff &amp; Admin Portal
                     </div>
-                    <h1 class="login-heading"><?php echo $this->lang->line('admin_login'); ?></h1>
+                    <h1 class="login-heading">Admin &amp; Staff Login</h1>
                     <p class="login-subheading">Sign in to access your school administration dashboard.</p>
 
                     <?php
@@ -450,7 +450,7 @@
                     <form action="<?php echo site_url('site/login') ?>" method="post" class="login-form">
                         <?php echo $this->customlib->getCSRF(); ?>
                         <div class="form-group has-feedback">
-                            <input type="text" name="username" placeholder="<?php echo $this->lang->line('username'); ?>" value="<?php echo set_value('username') ?>" class="form-username form-control" id="form-username">
+                            <input type="text" name="username" placeholder="Email Address" value="<?php echo set_value('username') ?>" class="form-username form-control" id="form-username">
                             <span class="fa fa-envelope form-control-feedback"></span>
                             <span class="text-danger"><?php echo form_error('username'); ?></span>
                         </div>

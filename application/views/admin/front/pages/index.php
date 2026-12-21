@@ -39,13 +39,19 @@
                         <div class="mailbox-messages">
                             <div class="table-responsive overflow-visible-lg"> 
                                 <div class="download_label"><?php echo $this->lang->line('page_list'); ?></div>
-                                <table class="table table-striped table-bordered table-hover example"  data-export-title="<?php echo $this->lang->line('page_list');?>">
+                                <style>
+                                    #holist #page-list-table thead th:last-child,
+                                    #holist #page-list-table tbody td:last-child {
+                                        text-align: center !important;
+                                    }
+                                </style>
+                                <table id="page-list-table" class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('page_list');?>">
                                     <thead>
                                         <tr>
                                             <th><?php echo $this->lang->line('title'); ?></th>
                                             <th><?php echo $this->lang->line('url'); ?></th>
                                             <th><?php echo $this->lang->line('page_type'); ?></th>
-                                            <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
+                                            <th class="text-center noExport"><?php echo $this->lang->line('action'); ?></th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -85,7 +91,7 @@
                                                         <?php } ?>
 
                                                     </td>
-                                                    <td class="mailbox-date pull-right no-print">
+                                                    <td class="mailbox-date text-center no-print">
                                                         <?php
                                                         if ($this->rbac->hasPrivilege('pages', 'can_edit')) {
                                                             ?>

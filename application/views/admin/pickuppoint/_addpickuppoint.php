@@ -22,18 +22,18 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         <div class="col-md-3">
             <div class="form-group">
                 <label for="exampleInputEmail1"><?php echo $this->lang->line('distance'); ?></label>
-                <div class="input-group">
-                  <input type="text" value="<?php echo $result['destination_distance']?>" name="destination_distance[]"  class="form-control">
-                  <span class="input-group-addon"><?php echo $this->lang->line('km');?></span>
+                <div class="input-group" style="display: flex !important; align-items: stretch !important; width: 100%;">
+                  <input type="text" value="<?php echo $result['destination_distance']?>" name="destination_distance[]" class="form-control" style="flex: 1 1 auto; margin-bottom: 0 !important;">
+                  <span class="input-group-addon" style="display: flex !important; align-items: center !important; justify-content: center !important; height: auto !important; width: auto !important;"><?php echo $this->lang->line('km');?></span>
                 </div>
             </div>
         </div>
         <div class="col-md-2">
             <div class="form-group">
                 <label for="exampleInputEmail1"><?php echo $this->lang->line('pickup_time'); ?></label> <small class="req"> *</small>
-                <div class="input-group">
-                    <input value="<?php echo $this->customlib->timeFormat($result['pickup_time'],$this->customlib->getSchoolTimeFormat());?>" class="form-control time" name="time[]" />
-                    <div class="input-group-addon"><span class="fa fa-clock-o"></span></div>
+                <div class="input-group" style="display: flex !important; align-items: stretch !important; width: 100%;">
+                    <input value="<?php echo $this->customlib->timeFormat($result['pickup_time'],$this->customlib->getSchoolTimeFormat());?>" class="form-control time" name="time[]" style="flex: 1 1 auto; margin-bottom: 0 !important;" />
+                    <div class="input-group-addon" style="display: flex !important; align-items: center !important; justify-content: center !important; height: auto !important; width: auto !important;"><span class="fa fa-clock-o"></span></div>
                 </div>
             </div>
         </div>

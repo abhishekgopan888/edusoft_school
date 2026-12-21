@@ -149,7 +149,7 @@
             .login-left {
                 flex: 0 0 490px;
                 max-width: 100%;
-                background: #fdedff;
+                background: #fef9ff;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
@@ -447,7 +447,7 @@
                         <?php echo $this->customlib->getCSRF(); ?>
                         <div class="form-group has-feedback">
                             <label class="sr-only" for="email"><?php echo $this->lang->line('username'); ?></label>
-                            <input type="text" name="username" value="<?php echo set_value("username"); ?>" placeholder="<?php echo $this->lang->line('username'); ?>" class="form-username form-control" id="email">
+                            <input type="text" name="username" value="<?php echo set_value("username"); ?>" placeholder="Email Address" class="form-username form-control" id="email">
                             <span class="fa fa-envelope form-control-feedback"></span>
                             <span class="text-danger"><?php echo form_error('username'); ?></span>
                         </div>

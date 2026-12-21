@@ -44,12 +44,18 @@
                                 </div>
                                 <div class="mailbox-messages">
                                     <div class="download_label"><?php ?> <?php echo $this->lang->line('gallery_list'); ?></div>
-                                    <table class="table table-striped table-bordered table-hover example"  data-export-title="<?php echo $this->lang->line('gallery_list');?>">
+                                    <style>
+                                        #holist #gallery-list-table thead th:last-child,
+                                        #holist #gallery-list-table tbody td:last-child {
+                                            text-align: center !important;
+                                        }
+                                    </style>
+                                    <table id="gallery-list-table" class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('gallery_list');?>">
                                         <thead>
                                             <tr>
                                                 <th><?php echo $this->lang->line('title'); ?></th>
                                                 <th><?php echo $this->lang->line('url'); ?></th>
-                                                <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
+                                                <th class="text-center noExport"><?php echo $this->lang->line('action'); ?></th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -70,7 +76,7 @@
                                                         </td>
                                                         <td class="mailbox-name"> <a href="<?php echo base_url() . $page['url'] ?>" target="_blank"><?php echo base_url() . $page['url'] ?></a></td>
 
-                                                        <td class="mailbox-date pull-right no-print">
+                                                        <td class="mailbox-date text-center no-print">
                                                             <?php
                                                             if ($this->rbac->hasPrivilege('gallery', 'can_edit')) {
                                                                 ?>

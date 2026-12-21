@@ -87,7 +87,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <div class="box-header ptbnull"></div>
                         <ul class="nav nav-tabs">
                             <li class="active"><a href="#tab_1" data-toggle="tab" aria-expanded="true"><i class="fa fa-list"></i> <?php echo $this->lang->line('list_view'); ?></a></li>
-                            <li class=""><a href="#tab_2" data-toggle="tab" aria-expanded="false"><i class="fa fa-newspaper-o"></i> <?php echo $this->lang->line('details_view'); ?></a></li>
+                            <li class=""><a href="#tab_2" data-toggle="tab" aria-expanded="false"><i class="fa fa-newspaper-o"></i> Detailed View</a></li>
                         </ul>
                         <div class="tab-content">
                             <div class="tab-pane active table-responsive no-padding overflow-scroll-lg" id="tab_1">
@@ -101,17 +101,17 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <?php } ?>
                                             <th width="15%"><?php echo $this->lang->line('class'); ?></th>
                                             <?php if ($sch_setting->father_name) { ?>
-                                                <th><?php echo $this->lang->line('father_name'); ?></th>
+                                                <th data-orderable="false"><?php echo $this->lang->line('father_name'); ?></th>
                                             <?php } ?>
-                                            <th><?php echo $this->lang->line('date_of_birth'); ?></th>
-                                            <th><?php echo $this->lang->line('gender'); ?></th>
+                                            <th data-orderable="false"><?php echo $this->lang->line('date_of_birth'); ?></th>
+                                            <th data-orderable="false"><?php echo $this->lang->line('gender'); ?></th>
                                             <?php if ($sch_setting->category) {  ?>
                                                 <?php if ($sch_setting->category) { ?>
                                                     <th><?php echo $this->lang->line('category'); ?></th>
                                                 <?php }
                                             }
                                             if ($sch_setting->mobile_no) {  ?>
-                                                <th><?php echo $this->lang->line('mobile_number'); ?></th>
+                                                <th data-orderable="false"><?php echo $this->lang->line('mobile_number'); ?></th>
                                                 <?php }
                                             if (!empty($fields)) {
                                                 foreach ($fields as $fields_key => $fields_value) {    ?>
@@ -194,7 +194,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                         }
                                                         if ($this->module_lib->hasActive('fees_collection') && $this->rbac->hasPrivilege('collect_fees', 'can_add')) {
                                                         ?>
-                                                            <a href="<?php echo base_url(); ?>studentfee/addfee/<?php echo $student['id'] ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('add_fees'); ?>">
+                                                            <a href="<?php echo base_url(); ?>studentfee/addfee/<?php echo $student['id'] ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="Collect Fees">
                                                                 <?php echo $currency_symbol; ?>
                                                             </a>
                                                         <?php } ?>

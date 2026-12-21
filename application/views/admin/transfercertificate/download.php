@@ -49,9 +49,29 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
       <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
 	  
 			<div class="box-tools pull-right">
-                <div class="btn-group">
-                    <a href="<?php echo site_url('admin/transfercertificate/verify_tc') ?>" style="border-radius:2px 0px 0px 2px" class="btn btn-primary btn-sm btnMDb2"><?php echo $this->lang->line('verify_tc');?></a>
-                    <button type="button" style="border-left: 1px solid #2e6da4;" class="btn btn-primary dropdown-toggle btn-sm" data-toggle="dropdown">
+                <style>
+                    .verify-tc-group {
+                        display: inline-flex !important;
+                        align-items: stretch !important;
+                        gap: 6px !important;
+                    }
+                    .verify-tc-group > .btn {
+                        display: inline-flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        height: 34px !important;
+                        line-height: 1 !important;
+                        margin: 0 !important;
+                        border-radius: 6px !important;
+                        box-sizing: border-box !important;
+                    }
+                    .verify-tc-group > button.dropdown-toggle {
+                        padding: 0 10px !important;
+                    }
+                </style>
+                <div class="btn-group verify-tc-group">
+                    <a href="<?php echo site_url('admin/transfercertificate/verify_tc') ?>" class="btn btn-primary btn-sm btnMDb2"><?php echo $this->lang->line('verify_tc');?></a>
+                    <button type="button" class="btn btn-primary dropdown-toggle btn-sm" data-toggle="dropdown">
                     <span class="caret"></span></button>
                     <ul class="dropdown-menu" role="menu">
 						<?php if ($this->rbac->hasPrivilege('prepare_tc', 'can_view')) { ?>
@@ -146,7 +166,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
             <td><?php echo $student['mobileno']; ?></td>
             <td class="dt-type-numeric"><input type="checkbox" name="is_regenerte_<?php echo $student['student_session_id']; ?>" id="is_regenerte_<?php echo $student['student_session_id']; ?>" value="1" data-toggle="tooltip"  autocomplete="off" ></td>
             <td>
-            <button type="button" class="btn btn-primary btn-xs download_pdf" data-student_session_id="<?php echo $student['student_session_id']; ?>" data-action="download" data-toggle="tooltip" data-original-title="<?php echo $this->lang->line('download'); ?>" data-student_id="<?php echo $student['id'] ?>" data-student_name="<?php echo $student_name; ?>" data-admission_no="<?php echo $student['admission_no']; ?>" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i>" autocomplete="off"><i class="fa fa-download"></i></button>
+            <button type="button" class="btn btn-primary btn-xs download_pdf" style="padding: 6px 10px !important;" data-student_session_id="<?php echo $student['student_session_id']; ?>" data-action="download" data-toggle="tooltip" data-original-title="<?php echo $this->lang->line('download'); ?>" data-student_id="<?php echo $student['id'] ?>" data-student_name="<?php echo $student_name; ?>" data-admission_no="<?php echo $student['admission_no']; ?>" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i>" autocomplete="off"><i class="fa fa-download"></i></button>
             </td>
            </tr>
            <?php

@@ -40,14 +40,19 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <div class="mailbox-messages">
                             <div class="table-responsive">      
 
-                                <table class="table table-striped table-bordered table-hover list" data-export-title="<?php echo $this->lang->line('pickup_point_list'); ?>">
+                                <style>
+                                    #route #pickup-point-table #pickup-point-body td:first-child {
+                                        text-align: left !important;
+                                    }
+                                </style>
+                                <table id="pickup-point-table" class="table table-striped table-bordered table-hover list" data-export-title="<?php echo $this->lang->line('pickup_point_list'); ?>">
                                     <thead>
                                         <tr>
-                                            <th><?php echo $this->lang->line('name'); ?></th>
+                                            <th style="text-align: left !important;"><?php echo $this->lang->line('name'); ?></th>
                                             <th class="text-right noExport"><?php echo $this->lang->line('action'); ?></th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    <tbody id="pickup-point-body">
 
                                     </tbody>
                                 </table>

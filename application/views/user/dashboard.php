@@ -1,5 +1,657 @@
+<style type="text/css">
+    @media (min-width: 992px) {
+        .welcome-notice-row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .welcome-notice-row > [class*="col-"] {
+            display: flex;
+            flex-direction: column;
+        }
+        .welcome-notice-row > [class*="col-"] > .box,
+        .welcome-notice-row > [class*="col-"] > .student-welcome-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .welcome-notice-row > [class*="col-"] > .box > .box-body {
+            flex: 1;
+        }
+    }
+
+    .student-welcome-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px !important;
+        background: linear-gradient(135deg, #4e1d9c 0%, #6d28d9 48%, #c44ecc 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+        box-shadow: 0 14px 32px -8px rgba(96, 60, 216, 0.38), 0 4px 12px rgba(196, 78, 204, 0.18) !important;
+        color: #ffffff;
+        padding: 22px 24px;
+        margin-bottom: 20px;
+        justify-content: space-between;
+    }
+
+    .student-welcome-card::before {
+        content: '';
+        position: absolute;
+        top: -55px;
+        right: -45px;
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+        pointer-events: none;
+    }
+
+    .student-welcome-card::after {
+        content: '';
+        position: absolute;
+        bottom: -70px;
+        left: 35%;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(236, 106, 216, 0.26) 0%, rgba(236, 106, 216, 0) 72%);
+        pointer-events: none;
+    }
+
+    .student-welcome-top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .student-welcome-avatar-wrap {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .student-welcome-avatar {
+        width: 82px;
+        height: 82px;
+        border-radius: 18px;
+        object-fit: cover;
+        border: 3px solid rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 8px 20px rgba(24, 6, 56, 0.28);
+        display: block;
+    }
+
+    .student-welcome-status-dot {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #22c55e;
+        border: 2.5px solid #6d28d9;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .student-welcome-heading {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .student-welcome-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 999px;
+        padding: 3px 10px;
+        margin-bottom: 8px;
+    }
+
+    .student-welcome-name {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #ffffff;
+        word-break: break-word;
+    }
+
+    .student-welcome-subtext {
+        margin: 5px 0 0;
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.88);
+    }
+
+    .student-welcome-subtext.is-warning {
+        color: #fde68a;
+        font-weight: 600;
+    }
+
+    .student-welcome-subtext.is-good {
+        color: #bbf7d0;
+        font-weight: 600;
+    }
+
+    .student-welcome-chips {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .student-welcome-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        font-size: 12px;
+        font-weight: 600;
+        color: #ffffff;
+    }
+
+    .student-welcome-chip i {
+        font-size: 12px;
+        opacity: 0.9;
+    }
+
+    .student-welcome-footer {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .student-welcome-codes {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .student-welcome-code-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        border-radius: 9px;
+        padding: 4px 8px;
+        box-shadow: 0 3px 10px rgba(24, 6, 56, 0.18);
+        transition: transform 0.2s ease;
+    }
+
+    .student-welcome-code-pill:hover {
+        transform: translateY(-1px);
+    }
+
+    .student-welcome-code-pill img {
+        display: block;
+        max-height: 36px;
+        width: auto;
+    }
+
+    body.dark .student-welcome-code-pill img.qrcodeimg,
+    .student-welcome-code-pill img.qrcodeimg {
+        filter: none !important;
+        width: 36px;
+        height: 36px;
+    }
+
+    .student-welcome-card .btn_student_analysis {
+        margin-left: auto !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #5b21b6 !important;
+        border: 1px solid rgba(255, 255, 255, 0.9) !important;
+        border-radius: 11px !important;
+        padding: 9px 16px !important;
+        font-size: 12.5px !important;
+        font-weight: 700 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 7px !important;
+        box-shadow: 0 6px 16px rgba(24, 6, 56, 0.22) !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+    }
+
+    .student-welcome-card .btn_student_analysis:hover,
+    .student-welcome-card .btn_student_analysis:focus {
+        background: #f5f3ff !important;
+        color: #4c1d95 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px rgba(24, 6, 56, 0.28) !important;
+    }
+
+    @media (max-width: 575px) {
+        .student-welcome-card {
+            padding: 18px 16px;
+        }
+        .student-welcome-top {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .student-welcome-avatar {
+            width: 68px;
+            height: 68px;
+        }
+        .student-welcome-name {
+            font-size: 18px;
+        }
+        .student-welcome-card .btn_student_analysis {
+            width: 100%;
+            justify-content: center !important;
+            margin-left: 0 !important;
+        }
+    }
+
+    /* Clean Scoped Styling for Dashboard Tables & Widget Lists */
+    .user-dashboard-content .box.borderwhite .direct-chat-messages {
+        height: 250px;
+        padding: 14px 16px !important;
+    }
+
+    .user-dashboard-content .box.borderwhite .direct-chat-messages::-webkit-scrollbar,
+    .user-dashboard-content .box.borderwhite .table-responsive::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+    }
+
+    .user-dashboard-content .box.borderwhite .direct-chat-messages::-webkit-scrollbar-track,
+    .user-dashboard-content .box.borderwhite .table-responsive::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .user-dashboard-content .box.borderwhite .direct-chat-messages::-webkit-scrollbar-thumb,
+    .user-dashboard-content .box.borderwhite .table-responsive::-webkit-scrollbar-thumb {
+        background: rgba(96, 60, 216, 0.24);
+        border-radius: 999px;
+    }
+
+    .user-dashboard-content .box.borderwhite .table-responsive {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content table.user-dash-table {
+        width: 100% !important;
+        margin-bottom: 0 !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+        border: 1px solid rgba(96, 60, 216, 0.11) !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content table.user-dash-table thead th,
+    html body:not(.dark) .user-dashboard-content table.user-dash-table thead th:first-child,
+    html body:not(.dark) .user-dashboard-content table.user-dash-table thead th:nth-child(2),
+    html body:not(.dark) .user-dashboard-content table.user-dash-table thead th:nth-child(3),
+    html body:not(.dark) .user-dashboard-content table.user-dash-table thead th:nth-child(4) {
+        background: #f5f3ff !important;
+        color: #4c2db3 !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        padding: 10px 12px !important;
+        border-top: none !important;
+        border-bottom: 1.5px solid rgba(96, 60, 216, 0.14) !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        text-align: left !important;
+        white-space: nowrap !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content table.user-dash-table tbody td,
+    html body:not(.dark) .user-dashboard-content table.user-dash-table tbody td:first-child,
+    html body:not(.dark) .user-dashboard-content table.user-dash-table tbody td:nth-child(2),
+    html body:not(.dark) .user-dashboard-content table.user-dash-table tbody td:nth-child(3),
+    html body:not(.dark) .user-dashboard-content table.user-dash-table tbody td:nth-child(4) {
+        background: #ffffff !important;
+        padding: 11px 12px !important;
+        border-top: none !important;
+        border-bottom: 1px solid rgba(96, 60, 216, 0.08) !important;
+        vertical-align: middle !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        text-align: left !important;
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+        font-size: 12.5px !important;
+        color: #334155 !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content table.user-dash-table tbody tr:last-child td {
+        border-bottom: none !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content table.user-dash-table tbody tr:hover td {
+        background: #faf8ff !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content table.subject-progress-table tbody td:first-child {
+        width: 46% !important;
+        font-weight: 600 !important;
+        color: #1e1b4b !important;
+        font-size: 12.5px !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content table.subject-progress-table tbody td:nth-child(2) {
+        width: 54% !important;
+    }
+
+    .dash-progress-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 5px;
+    }
+
+    .dash-progress-pct {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #5b21b6;
+        background: rgba(96, 60, 216, 0.09);
+        border: 1px solid rgba(96, 60, 216, 0.16);
+        border-radius: 999px;
+        padding: 1px 8px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .user-dashboard-content .progress.progress-minibar {
+        height: 7px !important;
+        border-radius: 999px !important;
+        background: #ede9fe !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        margin-bottom: 0 !important;
+    }
+
+    .user-dashboard-content .progress.progress-minibar .progress-bar {
+        background: linear-gradient(90deg, #603cd8 0%, #c44ecc 100%) !important;
+        border-radius: 999px !important;
+        box-shadow: none !important;
+    }
+
+    .user-dashboard-content .progress.progress-minibar .progress-bar.is-high {
+        background: linear-gradient(90deg, #10b981 0%, #059669 100%) !important;
+    }
+
+    .dash-book-no-pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 7px;
+        background: rgba(96, 60, 216, 0.09);
+        color: #5b21b6;
+        font-weight: 700;
+        font-size: 11.5px;
+        white-space: nowrap;
+    }
+
+    .dash-book-author {
+        display: block;
+        font-size: 11.5px;
+        color: #64748b;
+        margin-top: 2px;
+    }
+
+    /* Modern Soft-Lavender Cards for List Widgets */
+    .user-dashboard-content ul.user-progress {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content ul.user-progress li.lecture-list,
+    html body:not(.dark) .user-dashboard-content ul.user-progress li.doc-file-type {
+        background: linear-gradient(135deg, #ffffff 0%, #f5f1ff 100%) !important;
+        border: 1px solid rgba(96, 60, 216, 0.20) !important;
+        border-left: 3.5px solid #7c3aed !important;
+        border-radius: 14px !important;
+        padding: 11px 14px !important;
+        margin-bottom: 10px !important;
+        box-shadow: 0 3px 10px rgba(96, 60, 216, 0.06) !important;
+        transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content ul.user-progress li.lecture-list:last-child,
+    html body:not(.dark) .user-dashboard-content ul.user-progress li.doc-file-type:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content ul.user-progress li.lecture-list:hover,
+    html body:not(.dark) .user-dashboard-content ul.user-progress li.doc-file-type:hover {
+        background: linear-gradient(135deg, #ffffff 0%, #ede7ff 100%) !important;
+        border-color: rgba(96, 60, 216, 0.38) !important;
+        border-left-color: #603cd8 !important;
+        box-shadow: 0 6px 16px rgba(96, 60, 216, 0.12) !important;
+        transform: translateY(-1px);
+    }
+
+    .user-dashboard-content ul.user-progress li.lecture-list img.img-circle {
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px !important;
+        border: 2px solid #d8b4fe !important;
+        padding: 1.5px;
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(96, 60, 216, 0.14);
+    }
+
+    .user-dashboard-content ul.user-progress li.lecture-list .media-title {
+        color: #1e1b4b !important;
+        font-weight: 700 !important;
+        font-size: 13px !important;
+        line-height: 1.3;
+    }
+
+    .dash-subject-pill {
+        display: inline-block;
+        margin-top: 4px;
+        padding: 2px 8px;
+        border-radius: 7px;
+        background: rgba(96, 60, 216, 0.10);
+        border: 1px solid rgba(96, 60, 216, 0.18);
+        color: #5b21b6;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    .dash-room-pill {
+        display: inline-block;
+        padding: 2px 9px;
+        border-radius: 8px;
+        background: #ede9fe;
+        color: #5b21b6;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 4px;
+    }
+
+    .dash-time-meta {
+        font-size: 11.5px;
+        color: #64748b;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .dash-teacher-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 4px;
+    }
+
+    .dash-emp-pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 7px;
+        background: rgba(96, 60, 216, 0.09);
+        border: 1px solid rgba(96, 60, 216, 0.16);
+        color: #5b21b6;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .user-dashboard-content ul.user-progress li.lecture-list .ms-auto {
+        text-align: right;
+        flex-shrink: 0;
+        padding-left: 10px;
+    }
+
+    .user-dashboard-content ul.user-progress li.lecture-list .set-flex .text-muted {
+        font-size: 11.5px;
+        color: #64748b !important;
+        margin-bottom: 0 !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content ul.user-progress li.doc-file-type {
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    html body:not(.dark) .user-dashboard-content ul.user-progress li.doc-file-type:last-child {
+        border-bottom: 1px solid rgba(96, 60, 216, 0.20) !important;
+    }
+
+    .user-dashboard-content ul.user-progress li.doc-file-type .set-flex {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .user-dashboard-content ul.user-progress li.doc-file-type .media-title a {
+        color: #1e1b4b !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+    }
+
+    .user-dashboard-content ul.user-progress li.doc-file-type .media-title a:hover {
+        color: #603cd8 !important;
+    }
+
+    .dash-cert-row {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        width: 100% !important;
+        text-decoration: none !important;
+    }
+
+    .dash-cert-left {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .dash-cert-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border: 1px solid rgba(245, 158, 11, 0.30);
+        color: #b45309;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        box-shadow: 0 2px 6px rgba(245, 158, 11, 0.16);
+    }
+
+    .dash-cert-info {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .dash-cert-name {
+        display: block;
+        color: #1e1b4b;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .dash-cert-sub {
+        display: block;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 500;
+        margin-top: 2px;
+    }
+
+    .dash-cert-arrow {
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+        border-radius: 50%;
+        background: rgba(96, 60, 216, 0.10);
+        color: #603cd8;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .dash-cert-row:hover .dash-cert-name {
+        color: #603cd8;
+    }
+
+    .dash-cert-row:hover .dash-cert-arrow {
+        background: #603cd8;
+        color: #ffffff;
+        transform: translateX(2px);
+    }
+
+    .user-dashboard-content .list-group-unbordered > .list-group-item {
+        border-left: none !important;
+        border-right: none !important;
+        border-color: rgba(96, 60, 216, 0.10) !important;
+        padding: 9px 4px !important;
+        font-size: 12.5px;
+    }
+</style>
 <div class="content-wrapper">
-    <section class="content pb0">
+    <section class="content pb0 user-dashboard-content">
 		<?php
         foreach ($unread_notifications as $notice_key => $notice_value) {
         ?>
@@ -10,63 +662,124 @@
         <?php
         }
         ?>
-    	<div class="row">
+    	<div class="row welcome-notice-row">
     		<?php 
 
     		if ($this->customlib->get_user_dashboard_setting_status('welcome_student')) { ?>
     		<div class="col-lg-6 col-md-6 col-sm-12">
-	    		<div class="box borderwhite shadow">
-	                <div class="box-body direct-top-equal-scroll-22">
-	                	<div class="row">
-	                		<div class="col-lg-3 col-md-3 col-sm-3">
-								<?php   
-									if (!empty($student_data["image"])) {
-                                        $file = base_url() . $student_data["image"].img_time();
-                                    } else {                            
-                                        if ($student_data['gender'] == 'Female') {
-                                            $file = base_url() . "uploads/student_images/default_female.jpg".img_time();
-                                        } else {
-                                            $file = base_url() . "uploads/student_images/default_male.jpg".img_time();
-                                        }
+                <?php
+                    if (!empty($student_data["image"])) {
+                        $file = base_url() . $student_data["image"] . img_time();
+                    } else {
+                        if (isset($student_data['gender']) && $student_data['gender'] == 'Female') {
+                            $file = base_url() . "uploads/student_images/default_female.jpg" . img_time();
+                        } else {
+                            $file = base_url() . "uploads/student_images/default_male.jpg" . img_time();
+                        }
+                    }
+
+                    $welcome_name = trim((string) $studentsession_username);
+                    if ($welcome_name === '' && !empty($student_detail)) {
+                        $welcome_name = trim(implode(' ', array_filter(array(
+                            isset($student_detail['firstname']) ? $student_detail['firstname'] : '',
+                            isset($student_detail['middlename']) ? $student_detail['middlename'] : '',
+                            isset($student_detail['lastname']) ? $student_detail['lastname'] : ''
+                        ))));
+                    }
+
+                    $student_id_val = !empty($student_data['student_id']) ? $student_data['student_id'] : '';
+                    $qr_rel = 'uploads/student_id_card/qrcode/' . $student_id_val . '.png';
+                    $bc_rel = 'uploads/student_id_card/barcodes/' . $student_id_val . '.png';
+                    $has_qr = ($student_id_val !== '' && file_exists(FCPATH . $qr_rel));
+                    $has_bc = ($student_id_val !== '' && file_exists(FCPATH . $bc_rel));
+                ?>
+	    		<div class="student-welcome-card">
+                    <div class="student-welcome-top">
+                        <div class="student-welcome-avatar-wrap">
+                            <img src="<?php echo $file; ?>" class="student-welcome-avatar" alt="Student Photo">
+                            <span class="student-welcome-status-dot"></span>
+                        </div>
+                        <div class="student-welcome-heading">
+                            <span class="student-welcome-eyebrow">
+                                <i class="fa fa-graduation-cap"></i>
+                                <?php echo $this->lang->line('welcome'); ?><?php
+                                    if ($attendence_percentage > 0 && $attendence_percentage < $low_attendance_limit && $low_attendance_limit != '0.00') {
+                                        echo ' &bull; ' . $this->lang->line('need_improvement');
+                                    } elseif ($attendence_percentage > 0 && $attendence_percentage >= $low_attendance_limit && $low_attendance_limit != '0.00') {
+                                        echo ' &bull; ' . $this->lang->line('keep_going');
                                     }
-								?>
-							
-	                			<img src="<?php echo $file.''.img_time(); ?>" class="img-rounded img-responsive img-h-150 mb-xs-1">											
-											
-	                		</div><!--./col-lg-3-->
-	                		<div class="col-lg-9 col-md-9 col-sm-9">
-								
-								<?php 								
-								if($attendence_percentage == '-1' ){ ?>
-								
-									<h4 class="mt0"><?php echo $this->lang->line('welcome'); ?>, <?php echo $studentsession_username; ?></h4>
-									
-								<?php } elseif($attendence_percentage > 0 && $attendence_percentage < $low_attendance_limit && $low_attendance_limit != '0.00' ){ ?>
-								
-									<h4 class="mt0"><?php echo $this->lang->line('welcome'); ?>, <?php echo $studentsession_username; ?>! <?php echo $this->lang->line('need_improvement'); ?>.</h4>
-									<p class="text-danger"><?php echo $this->lang->line('your_current_attendance_is'); ?> <?php echo $attendence_percentage ; ?>% <?php echo $this->lang->line('which_is_lower_than');?> <?php echo $low_attendance_limit; ?>% <?php echo $this->lang->line('of_minimum_attendance_mark'); ?>. </p>				
-								
-								<?php } elseif($attendence_percentage > 0 && $attendence_percentage >= $low_attendance_limit && $low_attendance_limit != '0.00'){ ?>
-								
-									<h4 class="mt0"><?php echo $this->lang->line('welcome'); ?>, <?php echo $studentsession_username; ?>! <?php echo $this->lang->line('keep_going'); ?>.</h4>
-									<p class="text-success"><?php echo $this->lang->line('your_current_attendance_is'); ?> <?php echo $attendence_percentage ; ?>% <?php echo $this->lang->line('which_is_above'); ?> <?php echo $low_attendance_limit; ?>% <?php echo $this->lang->line('of_minimum_attendance_mark'); ?>.</p>	
-									
-								<?php }else{ ?>	
-									
-									<h4 class="mt0"><?php echo $this->lang->line('welcome'); ?>, <?php echo $studentsession_username; ?></h4>
-								<?php } ?>
-								<div class="d-flex align-items-center" style="gap:10px; margin-top:10px; flex-wrap: wrap;">	
-									<a class="text-aqua" href="<?php echo $this->media_storage->getImageURL('uploads/student_id_card/qrcode/' . $student_data['student_id'] . '.png'); ?>" target="_blank">
-                                            <img class="h-50 qrcodeimg" src="<?php echo $this->media_storage->getImageURL('uploads/student_id_card/qrcode/' . $student_data['student_id'] . '.png'); ?>" width="auto" height="auto" /></a>
-									<a class="text-aqua" href="<?php echo $this->media_storage->getImageURL('uploads/student_id_card/barcodes/' . $student_data['student_id'] . '.png'); ?>" target="_blank">&nbsp;&nbsp;
-                                            <img src="<?php echo base_url('uploads/student_id_card/barcodes/' . $student_data['student_id'] . '.png'); ?>" width="auto" height="auto" /></a>
-									<a href="javascript:void(0);" class="btn btn-primary btn-sm btn_student_analysis" data-student_id="<?php echo $student_data['student_id']; ?>" style="border-radius: 4px; font-weight:600; margin-left: 10px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border:none;">
-										<i class="fa fa-line-chart"></i> Child Performance Analysis & AI Insights
-									</a>
-	                		    </div>
-	                		</div><!--./col-lg-10-->
-	                	</div><!--./row-->
-	                </div>
+                                ?>
+                            </span>
+                            <h4 class="student-welcome-name">
+                                <?php echo ($welcome_name !== '') ? $welcome_name : $this->lang->line('student'); ?>
+                            </h4>
+                            <?php if ($attendence_percentage > 0 && $attendence_percentage < $low_attendance_limit && $low_attendance_limit != '0.00') { ?>
+                                <p class="student-welcome-subtext is-warning">
+                                    <?php echo $this->lang->line('your_current_attendance_is'); ?> <?php echo $attendence_percentage; ?>% <?php echo $this->lang->line('which_is_lower_than'); ?> <?php echo $low_attendance_limit; ?>% <?php echo $this->lang->line('of_minimum_attendance_mark'); ?>.
+                                </p>
+                            <?php } elseif ($attendence_percentage > 0 && $attendence_percentage >= $low_attendance_limit && $low_attendance_limit != '0.00') { ?>
+                                <p class="student-welcome-subtext is-good">
+                                    <?php echo $this->lang->line('your_current_attendance_is'); ?> <?php echo $attendence_percentage; ?>% <?php echo $this->lang->line('which_is_above'); ?> <?php echo $low_attendance_limit; ?>% <?php echo $this->lang->line('of_minimum_attendance_mark'); ?>.
+                                </p>
+                            <?php } else { ?>
+                                <p class="student-welcome-subtext">
+                                    <?php echo $this->setting_model->getCurrentSchoolName(); ?>
+                                </p>
+                            <?php } ?>
+                        </div>
+                    </div>
+
+                    <div class="student-welcome-chips">
+                        <?php if (!empty($student_detail['class'])) { ?>
+                            <span class="student-welcome-chip">
+                                <i class="fa fa-university"></i>
+                                <?php echo $this->lang->line('class'); ?>: <?php echo $student_detail['class'] . (!empty($student_detail['section']) ? ' (' . $student_detail['section'] . ')' : ''); ?>
+                            </span>
+                        <?php } ?>
+                        <?php if (!empty($student_detail['admission_no'])) { ?>
+                            <span class="student-welcome-chip">
+                                <i class="fa fa-id-badge"></i>
+                                <?php echo $this->lang->line('admission_no'); ?>: <?php echo $student_detail['admission_no']; ?>
+                            </span>
+                        <?php } ?>
+                        <?php if (!empty($student_detail['roll_no'])) { ?>
+                            <span class="student-welcome-chip">
+                                <i class="fa fa-hashtag"></i>
+                                <?php echo $this->lang->line('roll_no'); ?>: <?php echo $student_detail['roll_no']; ?>
+                            </span>
+                        <?php } ?>
+                        <?php if ($attendence_percentage >= 0 && $attendence_percentage != '-1') { ?>
+                            <span class="student-welcome-chip">
+                                <i class="fa fa-calendar-check-o"></i>
+                                <?php echo $this->lang->line('attendance'); ?>: <?php echo $attendence_percentage; ?>%
+                            </span>
+                        <?php } ?>
+                    </div>
+
+                    <div class="student-welcome-footer">
+                        <?php if ($has_qr || $has_bc || $student_id_val !== '') { ?>
+                            <div class="student-welcome-codes">
+                                <?php if ($has_qr) { ?>
+                                    <a class="student-welcome-code-pill" href="<?php echo $this->media_storage->getImageURL($qr_rel); ?>" target="_blank" title="QR Code">
+                                        <img class="qrcodeimg" src="<?php echo $this->media_storage->getImageURL($qr_rel); ?>" alt="QR Code" onerror="this.parentElement.style.display='none'" />
+                                    </a>
+                                <?php } elseif ($student_id_val !== '') { ?>
+                                    <a class="student-welcome-code-pill" id="welcome_qr_link" href="#" title="QR Code" style="display:none;">
+                                        <img class="qrcodeimg" id="welcome_qr_img" src="" alt="QR Code" />
+                                    </a>
+                                <?php } ?>
+                                <?php if ($has_bc) { ?>
+                                    <a class="student-welcome-code-pill" href="<?php echo $this->media_storage->getImageURL($bc_rel); ?>" target="_blank" title="Barcode">
+                                        <img src="<?php echo base_url($bc_rel); ?>" alt="Barcode" onerror="this.parentElement.style.display='none'" />
+                                    </a>
+                                <?php } ?>
+                            </div>
+                        <?php } ?>
+
+                        <a href="javascript:void(0);" class="btn btn-primary btn-sm btn_student_analysis" data-student_id="<?php echo $student_id_val; ?>">
+                            <i class="fa fa-line-chart"></i> Child Performance Analysis &amp; AI Insights
+                        </a>
+                    </div>
 	            </div>   
 	        </div><!--./col-lg-6-->
 
@@ -128,28 +841,34 @@
                     <div class="box-body direct-chat-messages">
                     	<div class="table-responsive">
 							<?php   if (!empty($subjects_data)) {  ?>
-                    		<table class="table table-striped table-hover">
-                    			<tr class="">
+                    		<table class="table table-hover user-dash-table subject-progress-table">
+                    			<thead>
+                    			<tr>
                     				<th><?php echo $this->lang->line('subject'); ?></th>
                     				<th><?php echo $this->lang->line('progress'); ?></th>
-                    				<!-- <th>Duration</th> -->
                     			</tr>
+                    			</thead>
+                    			<tbody>
                     		<?php 
                                     foreach ($subjects_data as $key => $value) {
+                                        $pct = isset($value['complete']) ? (int) $value['complete'] : 0;
                             ?>
                     			<tr>
                     				<td><?php echo $value['lebel']; ?></td>
-                    				<td><?php echo $value['complete']; ?>%
+                    				<td>
+                    					<div class="dash-progress-row">
+                    						<span class="text-muted" style="font-size:11.5px;">Completed</span>
+                    						<span class="dash-progress-pct"><?php echo $pct; ?>%</span>
+                    					</div>
                     					<div class="progress progress-minibar">
-										  <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow=""
-										  aria-valuemin="0" aria-valuemax="100" style="width:<?php if($value['complete'] !=0){ echo $value['complete'];} ?>%">
+										  <div class="progress-bar <?php echo ($pct >= 80) ? 'is-high' : ''; ?>" role="progressbar" aria-valuenow="<?php echo $pct; ?>"
+										  aria-valuemin="0" aria-valuemax="100" style="width:<?php echo ($pct != 0) ? $pct : 0; ?>%">
 										  </div>
 										</div>
                     				</td>
-                    				<!-- <td>2 Months</td> -->
                     			</tr>
                     		<?php }  ?>
-                    			
+                    			</tbody>
                     		</table>
 							<?php }else{  ?>
 								<img src="https://smart-school.in/ssappresource/images/addnewitem.svg"  width="150" class="center-block mt20">
@@ -217,20 +936,20 @@
 				                <div class="set-flex">
 					                <div class="media-title bmedium"><?php echo $timetablelist->name.' '.$timetablelist->surname.' (' . $timetablelist->employee_id .')'; ?> 
 					                </div>
-					                <div class="text-muted mb8">
-					                	<?php
+					                <div>
+					                	<span class="dash-subject-pill"><?php
 					                	if(!empty($timetablelist)){
                                             echo $timetablelist->subject_name;
                                             if ($timetablelist->code != '') {
                                                 echo " (" . $timetablelist->code . ")";
                                             }
                                         }
-                                        ?>                          	
+                                        ?></span>
                                     </div>
 			            		</div>    
 				                 <div class="ms-auto">
-					                <div class="bmedium"><?php echo $this->lang->line('room_no'); ?>:<?php echo $timetablelist->room_no; ?></div>
-					                <div class="text-muted mb8"><?php echo $timetablelist->time_from ?>-<?php echo $timetablelist->time_to; ?></div>
+					                <div><span class="dash-room-pill"><?php echo $this->lang->line('room_no'); ?>: <?php echo $timetablelist->room_no; ?></span></div>
+					                <div class="dash-time-meta"><i class="fa fa-clock-o"></i> <?php echo $timetablelist->time_from ?> - <?php echo $timetablelist->time_to; ?></div>
 				                 </div>
 			                </li>
 			           <?php } } } }  ?>
@@ -346,9 +1065,11 @@
 			                    <img src="<?php echo base_url(); ?><?php echo $profile_pic.img_time(); ?>" alt="" class="img-circle msr-3 object-fit-cover fit-image-40" width="40" height="40">
 
 				                <div class="set-flex">
-					                <div class="media-title bmedium"><?php echo $teacher[0]->name . " " . $teacher[0]->surname . "<br> (" . $teacher[0]->employee_id . ") " . $class_teacher ?>	 
+					                <div class="media-title bmedium"><?php echo $teacher[0]->name . " " . $teacher[0]->surname; ?></div>
+					                <div class="dash-teacher-meta">
+					                    <span class="dash-emp-pill">ID: <?php echo $teacher[0]->employee_id; ?></span>
+					                    <?php echo $class_teacher; ?>
 					                </div>
-					                 
 			            		</div>  
 			                </li>
 							
@@ -404,50 +1125,59 @@
                     </div>
 
                     <div class="box-body direct-chat-messages">
+                        <?php
+                        $unreturned_books = array();
+                        if (!empty($bookList)) {
+                            foreach ($bookList as $bk_val) {
+                                if (isset($bk_val['is_returned']) && $bk_val['is_returned'] == 0) {
+                                    $unreturned_books[] = $bk_val;
+                                }
+                            }
+                        }
+                        ?>
+                        <?php if (empty($unreturned_books)) { ?>
+                            <img src="https://smart-school.in/ssappresource/images/addnewitem.svg" width="150" class="center-block mt20">
+                        <?php } else { ?>
                     	<div class="table-responsive">
-                    		<table class="table table-striped table-hover">
-                    			<tr class="">
+                    		<table class="table table-hover user-dash-table library-issue-table">
+                    			<thead>
+                    			<tr>
                     				<th><?php echo $this->lang->line('book_no')?></th>
                     				<th><?php echo $this->lang->line('book_title')?></th>
                     				<th><?php echo $this->lang->line('issue_date')?></th>                    				 
                     				<th><?php echo $this->lang->line('due_return')?></th>
-                    			</tr>                    			
-                                
-                                <?php if (empty($bookList)) { ?>
-									<tr>
-										<td colspan="6">
-											<img src="https://smart-school.in/ssappresource/images/addnewitem.svg"  width="150" class="center-block mt20">
-										</td>
-									</tr>
-                                <?php
-                                    } else {									 
-									foreach($bookList as $key => $value){ 
-									if($value['is_returned'] == 0){
-                                ?>
+                    			</tr>
+                    			</thead>
+                    			<tbody>
+                                <?php foreach ($unreturned_books as $value) { ?>
                                     <tr>	
-										<td class="mailbox-name"> <?php echo $value['book_no'] ?></td>
-                                        <td class="mailbox-name"> <?php echo $value['book_title'] ?> <br> (<?php echo $value['author'] ?>)</td>                                                         
-                                        <td class="mailbox-name"> 
+										<td><span class="dash-book-no-pill"><?php echo $value['book_no']; ?></span></td>
+                                        <td>
+                                            <strong style="color:#1e1b4b;"><?php echo $value['book_title']; ?></strong>
+                                            <?php if (!empty($value['author'])) { ?>
+                                                <span class="dash-book-author"><?php echo $value['author']; ?></span>
+                                            <?php } ?>
+                                        </td>                                                         
+                                        <td> 
                                             <?php
                                             if ($value['issue_date'] != '') {
                                                 echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($value['issue_date']));
                                             }
                                             ?>
                                         </td> 
-                                        <td >
-
+                                        <td>
                                             <?php
                                             if ($value['duereturn_date'] != '') {
                                                 echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($value['duereturn_date']));
                                             }
                                             ?> 
-											
                                         </td>                                   
                                     </tr>
-									<?php } } } ?>                                 
-                                
+								<?php } ?>
+                    			</tbody>
                             </table>                    			
                     	</div>
+                        <?php } ?>
                     </div>
                 </div>    
 			</div><!--./col-lg-4-->
@@ -467,13 +1197,16 @@
                             <ul class="user-progress ps mb0">
                                 <?php foreach (array_slice($certificateList, 0, 5) as $cert) { ?>
                                     <li class="doc-file-type">
-                                        <div class="set-flex">
-                                            <div class="media-title font-16">
-                                                <a href="<?php echo base_url(); ?>user/certificate" class="displayinline text-muted">
-                                                    <i class="fa fa-certificate text-gold"></i> &nbsp;<?php echo $cert->certificate_name; ?>
-                                                </a>
+                                        <a href="<?php echo base_url(); ?>user/certificate" class="dash-cert-row">
+                                            <div class="dash-cert-left">
+                                                <span class="dash-cert-icon"><i class="fa fa-certificate"></i></span>
+                                                <div class="dash-cert-info">
+                                                    <span class="dash-cert-name"><?php echo $cert->certificate_name; ?></span>
+                                                    <span class="dash-cert-sub"><?php echo $this->lang->line('certificate'); ?> &bull; <?php echo $this->lang->line('view'); ?></span>
+                                                </div>
                                             </div>
-                                        </div>
+                                            <span class="dash-cert-arrow"><i class="fa fa-angle-right"></i></span>
+                                        </a>
                                     </li>
                                 <?php } ?>
                             </ul>
@@ -506,8 +1239,8 @@
                                     }
                                 }
                             ?>
-                            <img src="<?php echo $file; ?>" class="img-circle" width="60" height="60" style="border: 2px solid #00c0ef;">
-                            <h4 class="mt5 mb0"><b><?php echo $studentsession_username; ?></b></h4>
+                            <img src="<?php echo $file; ?>" class="img-circle" width="60" height="60" style="border: 2px solid #603cd8; object-fit: cover;">
+                            <h4 class="mt5 mb0"><b><?php echo !empty($welcome_name) ? $welcome_name : $studentsession_username; ?></b></h4>
                         </div>
                         <ul class="list-group list-group-unbordered mb0">
                             <?php if (!empty($student_detail['admission_no'])) { ?>
@@ -613,11 +1346,11 @@
 <div class="modal fade" id="modal_student_analysis" tabindex="-1" role="dialog" aria-labelledby="studentAnalysisModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="width: 90%; max-width: 1050px;">
         <div class="modal-content" style="border-radius: 8px; overflow: hidden; box-shadow: 0 5px 25px rgba(0,0,0,0.25);">
-            <div class="modal-header" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #fff; padding: 15px 20px;">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color: #fff; opacity: 0.9; font-size: 24px;">&times;</button>
-                <div style="display:flex; justify-content:space-between; align-items:center; padding-right: 20px;">
-                    <h4 class="modal-title" style="font-weight: 600; font-size: 18px;"><i class="fa fa-line-chart"></i> Comprehensive Student Analysis & Performance Insights</h4>
-                    <a href="#" id="btn_modal_export_top" target="_blank" class="btn btn-warning btn-sm" style="font-weight: 600; border-radius: 4px;"><i class="fa fa-print"></i> Export / Print Report</a>
+            <div class="modal-header analysis-modal-header">
+                <h4 class="modal-title"><i class="fa fa-line-chart"></i> Comprehensive Student Analysis &amp; Performance Insights</h4>
+                <div class="analysis-header-actions">
+                    <a href="#" id="btn_modal_export_top" target="_blank" class="btn btn-primary btn-sm"><i class="fa fa-print"></i> Export / Print Report</a>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
                 </div>
             </div>
 
@@ -1015,4 +1748,50 @@ $(document).ready(function() {
         });
     });
 });
-</script>	
+</script>
+<?php if (isset($has_qr) && !$has_qr && !empty($student_id_val)) { ?>
+<script src="<?php echo base_url(); ?>backend/js/qrcode.min.js"></script>
+<script type="text/javascript">
+(function() {
+    if (typeof QRCode === 'undefined') return;
+    var qrEl = document.getElementById('welcome_qr_img');
+    var qrLink = document.getElementById('welcome_qr_link');
+    if (!qrEl || !qrLink) return;
+
+    var tempDiv = document.createElement('div');
+    tempDiv.style.display = 'none';
+    document.body.appendChild(tempDiv);
+
+    try {
+        new QRCode(tempDiv, {
+            text: <?php echo json_encode((string) $student_id_val); ?>,
+            width: 128,
+            height: 128,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+        });
+        var canvas = tempDiv.querySelector('canvas');
+        var dataUrl = canvas ? canvas.toDataURL("image/png") : '';
+        if (dataUrl) {
+            qrEl.src = dataUrl;
+            qrLink.style.display = 'inline-flex';
+            qrLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                var w = window.open('', '_blank');
+                if (w) {
+                    w.document.write('<html><body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f4f1fc;"><img src="' + dataUrl + '" alt="QR Code" style="padding:16px;background:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,0.12);" /></body></html>');
+                    w.document.close();
+                }
+            });
+        }
+    } catch (err) {
+        console.error("Welcome QR generation error:", err);
+    } finally {
+        if (tempDiv.parentNode) {
+            tempDiv.parentNode.removeChild(tempDiv);
+        }
+    }
+})();
+</script>
+<?php } ?>

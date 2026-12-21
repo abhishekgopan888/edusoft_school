@@ -1,19 +1,9 @@
 <aside class="main-sidebar" id="alert2">
-    <?php if ($this->rbac->hasPrivilege('student', 'can_view')) { ?>
-        <form class="navbar-form navbar-left search-form2" role="search"
-            action="<?php echo site_url('admin/admin/search'); ?>" method="POST">
-            <?php echo $this->customlib->getCSRF(); ?>
-            <div class="input-group ">
-                <input type="text" name="search_text" class="form-control search-form"
-                    placeholder="<?php echo $this->lang->line('search_by_student_name'); ?>">
-                <span class="input-group-btn">
-                    <button type="submit" name="search" id="search-btn"
-                        style="padding: 3px 12px !important;border-radius: 0px 30px 30px 0px;"
-                        class="btn btn-flat search-btn-sm"><i class="fa fa-search"></i></button>
-                </span>
-            </div>
-        </form>
-    <?php } ?>
+    <div class="sidebar-mobile-close">
+        <button type="button" class="sidebar-close-btn" onclick="event.stopPropagation(); document.body.classList.remove('sidebar-open');" aria-label="Close Sidebar">
+            <i class="fa fa-times"></i>
+        </button>
+    </div>
     <section class="sidebar" id="sibe-box">
         <ul class="sidebar-menu verttop">
             <li class="home-menu-item <?php echo ($this->router->fetch_class() == 'admin' && $this->router->fetch_method() == 'dashboard') ? 'active' : ''; ?>">

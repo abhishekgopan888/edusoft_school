@@ -110,6 +110,49 @@
             <div class="col-md-6">
                 <!-- general form elements -->
                 <div class="box box-primary" id="holist">
+                    <style>
+                        #holist .qrtabs {
+                            display: inline-flex !important;
+                            align-items: center !important;
+                            gap: 8px !important;
+                        }
+                        #holist .qrtabs > .btn {
+                            display: inline-flex !important;
+                            align-items: center !important;
+                            justify-content: center !important;
+                            height: 34px !important;
+                            line-height: 1 !important;
+                            margin: 0 !important;
+                            border-radius: 6px !important;
+                            box-sizing: border-box !important;
+                        }
+                        #holist ol.sortable li {
+                            margin-bottom: 10px !important;
+                        }
+                        #holist ol.sortable li:last-child {
+                            margin-bottom: 0 !important;
+                        }
+                        #holist .divsortable {
+                            display: flex !important;
+                            align-items: center !important;
+                            justify-content: space-between !important;
+                            padding: 8px 12px !important;
+                        }
+                        #holist ol.sortable li .divsortable:after {
+                            content: none !important;
+                            display: none !important;
+                        }
+                        #holist .divsortable .pull-right {
+                            display: inline-flex !important;
+                            align-items: center !important;
+                            gap: 6px !important;
+                            float: none !important;
+                        }
+                        #holist .divsortable .pull-right .btn {
+                            padding: 6px 8px !important;
+                            line-height: 1 !important;
+                        }
+                    </style>
                     <div class="box-header ptbnull">
                         <h3 class="box-title titlefix"><?php echo $this->lang->line('menu_item_list'); ?></h3>
 

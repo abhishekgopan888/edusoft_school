@@ -25,7 +25,7 @@
                             <div class="box-body table-responsive">
                                 <div>
                                     
-                                    <table class="table table-hover table-striped table-bordered example" data-export-title="<?php echo $this->lang->line('homework_list'); ?>">
+                                    <table class="table table-hover table-striped table-bordered example user-homework-table" data-export-title="<?php echo $this->lang->line('homework_list'); ?>">
                                         <thead>
                                             <tr>
                                                 <th><?php echo $this->lang->line('class') ?></th>
@@ -38,7 +38,7 @@
                                                 <th><?php echo $this->lang->line('marks_obtained'); ?></th>
                                                 <th><?php echo $this->lang->line('note'); ?></th>
                                                 <th><?php echo $this->lang->line('status'); ?></th>
-                                                <th class="text-right noExport"><?php echo $this->lang->line('action') ?></th>
+                                                <th class="text-center noExport"><?php echo $this->lang->line('action') ?></th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -91,7 +91,7 @@
                                                         <label <?php echo $status_class; ?>><?php echo $status_homework; ?></label>
 
                                                     </td>
-                                                    <td class="mailbox-date pull-right">
+                                                    <td class="mailbox-date text-center">
                                                         <span data-toggle="tooltip" title="<?php echo $this->lang->line('view_edit'); ?>"><a class="btn btn-primary btn-xs" onclick="evaluation(<?php echo $homework['id']; ?>,<?php echo $h_status; ?>);" title="" data-target="#evaluation" data-toggle="modal" data-original-title="Evaluation">
                                                                 <i class="fa fa-reorder"></i></a></span>
                                                     </td>
@@ -106,7 +106,7 @@
                             <div class="box-body table-responsive">
                                 <div>
                              
-                                    <table class="table table-hover table-striped table-bordered example" data-export-title="<?php echo $this->lang->line('homework_list'); ?>">
+                                    <table class="table table-hover table-striped table-bordered example user-homework-table" data-export-title="<?php echo $this->lang->line('homework_list'); ?>">
                                         <thead>
                                             <tr>
                                                 <th><?php echo $this->lang->line('class') ?></th>
@@ -119,7 +119,7 @@
                                                 <th><?php echo $this->lang->line('marks_obtained'); ?></th>
                                                 <th><?php echo $this->lang->line('note'); ?></th>
                                                 <th><?php echo $this->lang->line('status'); ?></th>
-                                                <th class="text-right noExport"><?php echo $this->lang->line('action') ?></th>
+                                                <th class="text-center noExport"><?php echo $this->lang->line('action') ?></th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -171,7 +171,7 @@
                                                         ?>
                                                         <label <?php echo $status_class; ?>><?php echo $status_homework; ?></label>
                                                     </td>
-                                                    <td class="mailbox-date pull-right ss">
+                                                    <td class="mailbox-date text-center ss">
 
                                                         <span data-toggle="tooltip" title="<?php echo $this->lang->line('view_edit'); ?>"><a class="btn btn-primary btn-xs" onclick="evaluation(<?php echo $closedhomework['id']; ?>,<?php echo $h_status; ?>);" title="" data-target="#evaluation" data-toggle="modal" data-original-title="Evaluation">
                                                                 <i class="fa fa-reorder"></i></a></span>

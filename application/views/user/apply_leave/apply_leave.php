@@ -6,7 +6,7 @@
             <div class="col-md-12">
                 <div class="box box-info">
                     <div class="box-header with-border">
-                        <h3 class="box-title"><i class="fa fa-users"></i> <?php echo $this->lang->line('leave_list'); ?></h3>
+                        <h3 class="box-title"><?php echo $this->lang->line('leave_list'); ?></h3>
 
                         <div class="box-tools pull-right">
                             <button type="button" onclick="add_leave()" class="btn btn-sm btn-primary " data-toggle="tooltip"  ><i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?></button>
@@ -134,7 +134,7 @@ if ($value['status'] == 0) {
                     </div>
                 </div>
                 <div class="box-footer">
-                    <div class="col-md-12">
+                    <div class="col-md-12 text-right" style="display: flex; justify-content: flex-end;">
                         <button type="submit" class="btn btn-info pull-right" id="submit" data-loading-text="<i class='fa fa-spinner fa-spin '></i> <?php echo $this->lang->line('please_wait'); ?>"><?php echo $this->lang->line('save') ?></button>
                     </div>
                 </div>
