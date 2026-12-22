@@ -3539,6 +3539,38 @@ class Student extends Admin_Controller
         }
     }
 
+    public function ajax_disable()
+    {
+        $this->form_validation->set_error_delimiters('', '');
+        $this->form_validation->set_rules('student[]', $this->lang->line('student'), 'trim|required|xss_clean');
+
+        if ($this->form_validation->run() == false) {
+            $msg = array(
+                'student[]' => form_error('student[]')
+            );
+            echo json_encode(array('status' => 0, 'error' => $msg, 'message' => ''));
+            return;
+        }
+
+        $students = $this->input->post('student');
+        $disable_data = array('is_active' => 'no', 'disable_at' => date('Y-m-d'));
+
+        $this->db->trans_begin();
+        foreach ($students as $id) {
+            $this->student_model->disableStudent((int) $id, $disable_data);
+        }
+
+        if ($this->db->trans_status() === FALSE) {
+            $this->db->trans_rollback();
+            echo json_encode(array('status' => 0, 'error' => array('db' => $this->lang->line('error_occurred_please_try_again')), 'message' => ''));
+            return;
+        }
+
+        $this->db->trans_commit();
+        echo json_encode(array('status' => 1, 'error' => '', 'message' => 'Selected student(s) disabled successfully and moved to Inactive Students.'));
+        return;
+    }
+
     public function profilesetting()
     {
         if (!$this->rbac->hasPrivilege('student_profile_update', 'can_view')) {

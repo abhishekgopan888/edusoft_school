@@ -197,7 +197,32 @@ class Sidebarmenu_model extends MY_Model
         $this->db->where('sidebar_sub_menus.is_active',1);        
         $this->db->order_by('level', 'asc');
         $query = $this->db->get();
-        return $query->result();
+        $result = $query->result();
+
+        if (!empty($result) && $menu_id == 3) {
+            $fees_order = array(
+                'collect_fees' => 1,
+                'fees_type' => 2,
+                'fees_group' => 3,
+                'fees_master' => 4,
+                'fees_discount' => 5,
+                'offline_bank_payments' => 6,
+                'search_fees_payment' => 7,
+                'search_due_fees' => 8,
+                'fees_carry_forward' => 9,
+                'fees_reminder' => 10,
+            );
+            usort($result, function ($a, $b) use ($fees_order) {
+                $pos_a = isset($fees_order[$a->lang_key]) ? $fees_order[$a->lang_key] : 999;
+                $pos_b = isset($fees_order[$b->lang_key]) ? $fees_order[$b->lang_key] : 999;
+                if ($pos_a === $pos_b) {
+                    return ((int) $a->level) <=> ((int) $b->level);
+                }
+                return $pos_a <=> $pos_b;
+            });
+        }
+
+        return $result;
     }
 
     public function getSubmenuById($id)

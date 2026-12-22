@@ -939,7 +939,13 @@ class Student_model extends MY_Model
             $this->datatables->group_end();
         }
         $this->datatables->group_start();
-        $this->datatables->or_like_string('students.firstname,students.middlename,students.lastname,school_houses.house_name,students.guardian_name,students.adhar_no,students.samagra_id,students.roll_no,students.admission_no,students.mobileno,students.email,students.religion,students.cast,students.gender,students.current_address,students.permanent_address,students.blood_group,students.bank_name,students.ifsc_code,students.father_name,students.father_phone,students.father_occupation,students.mother_name,students.mother_phone,students.mother_occupation,students.guardian_name,students.guardian_relation,students.guardian_phone,students.guardian_occupation,students.guardian_address,students.guardian_email,students.previous_school,students.note', $searchterm);
+        $clean_search = trim(preg_replace('/\s+/', ' ', (string) $searchterm));
+        $this->datatables->or_like_string('students.firstname,students.middlename,students.lastname,school_houses.house_name,students.guardian_name,students.adhar_no,students.samagra_id,students.roll_no,students.admission_no,students.mobileno,students.email,students.religion,students.cast,students.gender,students.current_address,students.permanent_address,students.blood_group,students.bank_name,students.ifsc_code,students.father_name,students.father_phone,students.father_occupation,students.mother_name,students.mother_phone,students.mother_occupation,students.guardian_name,students.guardian_relation,students.guardian_phone,students.guardian_occupation,students.guardian_address,students.guardian_email,students.previous_school,students.note', $clean_search);
+        if ($clean_search !== '') {
+            $esc_search = $this->db->escape_like_str($clean_search);
+            $this->datatables->or_where("TRIM(CONCAT_WS(' ', NULLIF(students.firstname, ''), NULLIF(students.middlename, ''), NULLIF(students.lastname, ''))) LIKE '%" . $esc_search . "%'", null, false);
+            $this->datatables->or_where("TRIM(CONCAT_WS(' ', NULLIF(students.firstname, ''), NULLIF(students.lastname, ''))) LIKE '%" . $esc_search . "%'", null, false);
+        }
         $this->datatables->group_end();
         $this->datatables->where('student_session.session_id', $this->current_session);
         $this->datatables->where('students.is_active', 'yes');
@@ -2600,10 +2606,14 @@ class Student_model extends MY_Model
 
         $fields = explode(',', $find_string);
 
+        $clean_search = trim(preg_replace('/\s+/', ' ', (string) $searchterm));
+        $esc_search   = addslashes($clean_search);
         // Use array_map to create "field LIKE '%searchterm%'" for each field
-        $like_clauses = array_map(function ($field) use ($searchterm) {
-            return $field . " LIKE '%" . addslashes($searchterm) . "%'";
+        $like_clauses = array_map(function ($field) use ($esc_search) {
+            return $field . " LIKE '%" . $esc_search . "%'";
         }, $fields);
+        $like_clauses[] = "TRIM(CONCAT_WS(' ', NULLIF(firstname, ''), NULLIF(middlename, ''), NULLIF(lastname, ''))) LIKE '%" . $esc_search . "%'";
+        $like_clauses[] = "TRIM(CONCAT_WS(' ', NULLIF(firstname, ''), NULLIF(lastname, ''))) LIKE '%" . $esc_search . "%'";
         // Join all conditions with OR
         $where_find_clause = " (" . implode(' OR ', $like_clauses) . ")";
 
@@ -2676,10 +2686,14 @@ class Student_model extends MY_Model
 
         $fields = explode(',', $find_string);
 
+        $clean_search = trim(preg_replace('/\s+/', ' ', (string) $searchterm));
+        $esc_search   = addslashes($clean_search);
         // Use array_map to create "field LIKE '%searchterm%'" for each field
-        $like_clauses = array_map(function ($field) use ($searchterm) {
-            return $field . " LIKE '%" . addslashes($searchterm) . "%'";
+        $like_clauses = array_map(function ($field) use ($esc_search) {
+            return $field . " LIKE '%" . $esc_search . "%'";
         }, $fields);
+        $like_clauses[] = "TRIM(CONCAT_WS(' ', NULLIF(firstname, ''), NULLIF(middlename, ''), NULLIF(lastname, ''))) LIKE '%" . $esc_search . "%'";
+        $like_clauses[] = "TRIM(CONCAT_WS(' ', NULLIF(firstname, ''), NULLIF(lastname, ''))) LIKE '%" . $esc_search . "%'";
         // Join all conditions with OR
         $where_find_clause = " (" . implode(' OR ', $like_clauses) . ")";
 

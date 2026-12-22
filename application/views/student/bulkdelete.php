@@ -64,6 +64,7 @@
                                             if (!empty($resultlist)) {
                                                 ?>                              
                                                 <button type="submit" class="btn btn-primary pull-right btn-sm mb5" id="load" data-loading-text="<i class='fa fa-spinner fa-spin '></i>  <?php echo $this->lang->line('please_wait'); ?>"> <?php echo $this->lang->line('delete') ?></button>
+                                                <button type="button" class="btn btn-warning pull-right btn-sm mb5" id="disable_bulk_btn" style="margin-right: 8px;" data-loading-text="<i class='fa fa-spinner fa-spin '></i>  <?php echo $this->lang->line('please_wait'); ?>"><i class="fa fa-ban"></i> <?php echo $this->lang->line('disable') ?: 'Disable'; ?></button>
                                                 <?php
                                             }
                                             ?>
@@ -271,6 +272,51 @@
             }
         }
 
+    });
+
+    $("#disable_bulk_btn").on('click', function () {
+        var checkCount = $("input[name='student[]']:checked").length;
+
+        if (checkCount == 0) {
+            alert("<?php echo $this->lang->line('atleast_one_student_should_be_select'); ?>");
+            return;
+        }
+
+        if (confirm("Are you sure you want to disable the selected student(s)? They will be moved to Inactive Students.")) {
+            var form = $("#deletebulk");
+            var disable_btn = $(this);
+
+            $.ajax({
+                type: "POST",
+                url: "<?php echo site_url('student/ajax_disable'); ?>",
+                data: form.serialize(),
+                dataType: "JSON",
+                beforeSend: function () {
+                    disable_btn.button('loading');
+                },
+                success: function (data) {
+                    var message = "";
+                    if (!data.status) {
+                        if (data.error) {
+                            $.each(data.error, function (index, value) {
+                                message += value;
+                            });
+                        }
+                        errorMsg(message || "<?php echo $this->lang->line('error_occurred_please_try_again'); ?>");
+                    } else {
+                        successMsg(data.message);
+                        location.reload();
+                    }
+                },
+                error: function () {
+                    disable_btn.button('reset');
+                    alert("<?php echo $this->lang->line('error_occurred_please_try_again'); ?>");
+                },
+                complete: function () {
+                    disable_btn.button('reset');
+                }
+            });
+        }
     });
 
     $("input[name='checkAll']").click(function () {

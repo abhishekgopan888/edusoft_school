@@ -224,8 +224,8 @@ class Admin extends Admin_Controller
         $start_date           = date('Y-m-01');
         $end_date             = date('Y-m-t');
         $current_month        = date('F');
-        $student_due_fee       = $this->studentfeemaster_model->getFeesAwaiting($start_date, $end_date);
-        $student_transport_fee = $this->studentfeemaster_model->getTransportFeesByDueDate($start_date, $end_date);
+        $student_due_fee       = $this->studentfeemaster_model->getFeesAwaiting();
+        $student_transport_fee = $this->studentfeemaster_model->getTransportFeesByDueDate();
         $data['fees_awaiting'] = $student_due_fee;
 
         $total_fess    = 0;
@@ -248,13 +248,15 @@ class Admin extends Admin_Controller
                     if (is_string($transport_fees_value->amount_detail) && is_array(json_decode($transport_fees_value->amount_detail, true)) && (json_last_error() == JSON_ERROR_NONE)) {
                         $amount_paid_details = (json_decode($transport_fees_value->amount_detail));
                         $amt_                = 0;
+                        $amt_discount        = 0;
                         foreach ($amount_paid_details as $amount_paid_detail_key => $amount_paid_detail_value) {
-                            $amt_ = $amt_ + $amount_paid_detail_value->amount;
+                            $amt_         = $amt_ + $amount_paid_detail_value->amount;
+                            $amt_discount = $amt_discount + $amount_paid_detail_value->amount_discount;
                         }
 
-                        if (($amt_ + $amount_paid_detail_value->amount_discount) >= $amount_to_be_taken) {
+                        if (($amt_ + $amt_discount) >= $amount_to_be_taken) {
                             $total_paid++;
-                        } elseif (($amt_ + $amount_paid_detail_value->amount_discount) < $amount_to_be_taken) {
+                        } elseif (($amt_ + $amt_discount) < $amount_to_be_taken) {
                             $total_partial++;
                         }
                     } else {
@@ -286,13 +288,15 @@ class Admin extends Admin_Controller
                     if (is_string($awaiting_value->amount_detail) && is_array(json_decode($awaiting_value->amount_detail, true)) && (json_last_error() == JSON_ERROR_NONE)) {
                         $amount_paid_details = (json_decode($awaiting_value->amount_detail));
                         $amt_                = 0;
+                        $amt_discount        = 0;
                         foreach ($amount_paid_details as $amount_paid_detail_key => $amount_paid_detail_value) {
-                            $amt_ = $amt_ + $amount_paid_detail_value->amount;
+                            $amt_         = $amt_ + $amount_paid_detail_value->amount;
+                            $amt_discount = $amt_discount + $amount_paid_detail_value->amount_discount;
                         }
 
-                        if (($amt_ + $amount_paid_detail_value->amount_discount) >= $amount_to_be_taken) {
+                        if (($amt_ + $amt_discount) >= $amount_to_be_taken) {
                             $total_paid++;
-                        } elseif (($amt_ + $amount_paid_detail_value->amount_discount) < $amount_to_be_taken) {
+                        } elseif (($amt_ + $amt_discount) < $amount_to_be_taken) {
                             $total_partial++;
                         }
                     } else {
