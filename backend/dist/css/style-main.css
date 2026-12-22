@@ -19364,7 +19364,7 @@ div[class*="col-"] .topprograssstart:hover i.ftlayer::before,
 .content .box .box-body,
 .container-fluid .box .box-body,
 .box .box-body {
-    padding: 20px !important;
+    padding: 20px;
 }
 
 /* Maintenance Expiry Alerts Card */
@@ -40793,7 +40793,7 @@ body:not(.dark) .content-wrapper .box .box-header .box-title>i {
 }
 
 body:not(.dark) .content-wrapper .box .box-body {
-    padding: 20px 22px !important;
+    padding: 20px 22px;
 }
 
 /* Pill Action Buttons in Card Headers & Form Footers */
@@ -46103,7 +46103,8 @@ body:not(.dark) .modal-content .input-group .input-group-addon {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    height: 40px !important;
+    align-self: stretch !important;
+    height: auto !important;
     min-width: 38px !important;
     width: auto !important;
     padding: 0 12px !important;

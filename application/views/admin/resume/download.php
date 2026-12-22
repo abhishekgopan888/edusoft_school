@@ -13,6 +13,17 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         width: auto !important;
         min-width: 0 !important;
     }
+    html body .content-wrapper .content table.example tbody td .btn.download_pdf {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 7px 11px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+        border-radius: 8px !important;
+        font-size: 13px !important;
+        line-height: 1 !important;
+    }
 </style>
 <div class="content-wrapper">
  <section class="content-header">

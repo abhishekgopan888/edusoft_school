@@ -48,6 +48,298 @@
         box-shadow: 0 4px 12px rgba(217, 119, 6, 0.26) !important;
         transition: transform 0.18s ease, box-shadow 0.18s ease !important;
     }
+
+    html body .content-wrapper a.studentsideopen {
+        position: fixed !important;
+        right: 0 !important;
+        top: 84px !important;
+        z-index: 1020 !important;
+        width: 44px !important;
+        height: 44px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 12px 0 0 12px !important;
+        background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+        color: #ffffff !important;
+        border: 1.5px solid rgba(255, 255, 255, 0.8) !important;
+        border-right: none !important;
+        box-shadow: -4px 6px 18px rgba(234, 88, 12, 0.34) !important;
+        font-size: 17px !important;
+        text-decoration: none !important;
+        cursor: pointer !important;
+        transition: width 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
+    }
+
+    html body .content-wrapper a.studentsideopen:hover,
+    html body .content-wrapper a.studentsideopen:focus {
+        color: #ffffff !important;
+        width: 50px !important;
+        box-shadow: -6px 8px 22px rgba(234, 88, 12, 0.45) !important;
+        outline: none !important;
+    }
+
+    html body .content-wrapper a.studentsideopen:active {
+        width: 46px !important;
+        box-shadow: -3px 4px 12px rgba(234, 88, 12, 0.30) !important;
+    }
+
+    html body .content-wrapper a.studentsideopen i {
+        line-height: 1 !important;
+        color: #ffffff !important;
+    }
+
+    @media (max-width: 767px) {
+        html body .content-wrapper a.studentsideopen {
+            top: 108px !important;
+            right: 0 !important;
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 10px 0 0 10px !important;
+            font-size: 15px !important;
+        }
+    }
+
+    /* Modern Student Quick-Switch Side Overlay */
+    html body .content-wrapper aside.studentsidebar {
+        position: fixed !important;
+        top: 60px !important;
+        right: -310px !important;
+        width: 290px !important;
+        height: calc(100vh - 60px) !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        border-left: 1px solid #e2e8f0 !important;
+        border-radius: 16px 0 0 0 !important;
+        box-shadow: -12px 0 36px rgba(15, 23, 42, 0.14) !important;
+        z-index: 1050 !important;
+        overflow: hidden !important;
+        transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar.active {
+        right: 0 !important;
+        top: 60px !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .stutop {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100% !important;
+        padding-top: 0 !important;
+        overflow: hidden !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .studentsidetopfixed {
+        position: relative !important;
+        width: 100% !important;
+        flex-shrink: 0 !important;
+        z-index: 2 !important;
+        background: #ffffff !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .classtap {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        margin: 0 !important;
+        padding: 14px 16px !important;
+        background: linear-gradient(135deg, #3730a3 0%, #2563eb 100%) !important;
+        color: #ffffff !important;
+        font-size: 15px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.2px !important;
+        border-radius: 16px 0 0 0 !important;
+        box-shadow: 0 2px 10px rgba(37, 99, 235, 0.24) !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .classtap a.studentsideclose {
+        float: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 30px !important;
+        height: 30px !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.18) !important;
+        color: #ffffff !important;
+        font-size: 14px !important;
+        text-decoration: none !important;
+        transition: background 0.18s ease, transform 0.18s ease !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .classtap a.studentsideclose:hover {
+        background: rgba(255, 255, 255, 0.30) !important;
+        color: #ffffff !important;
+        transform: rotate(90deg) !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar ul.studenttaps {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 8px 10px !important;
+        gap: 6px !important;
+        background: #f1f5f9 !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar ul.studenttaps::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar ul.studenttaps > li {
+        display: block !important;
+        flex: 1 0 auto !important;
+        border: none !important;
+        margin: 0 !important;
+        float: none !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar ul.studenttaps > li > a {
+        display: block !important;
+        padding: 6px 12px !important;
+        text-align: center !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        color: #475569 !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 8px !important;
+        transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar ul.studenttaps > li > a:hover {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar ul.studenttaps > li.active > a {
+        background: #ffffff !important;
+        color: #0d9488 !important;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .mCustomScrollBox,
+    html body .content-wrapper aside.studentsidebar .mCSB_container {
+        height: 100% !important;
+        max-height: 100% !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .tab-content {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        padding: 10px 10px 18px 10px !important;
+        background: #ffffff !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .tab-content::-webkit-scrollbar {
+        width: 5px !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .tab-content::-webkit-scrollbar-track {
+        background: transparent !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .tab-content::-webkit-scrollbar-thumb {
+        background: #cbd5e1 !important;
+        border-radius: 10px !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .tab-content::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8 !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .studentname {
+        border: none !important;
+        margin-bottom: 4px !important;
+        border-radius: 10px !important;
+        overflow: visible !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .studentname a {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        padding: 8px 10px !important;
+        border-radius: 10px !important;
+        color: #1e293b !important;
+        text-decoration: none !important;
+        border-left: 3px solid transparent !important;
+        transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .studentname a:hover {
+        background: #f0fdfa !important;
+        color: #0f766e !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .studentname a.active {
+        background: #ccfbf1 !important;
+        color: #0f766e !important;
+        font-weight: 600 !important;
+        border-left-color: #0d9488 !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .studentname .icon {
+        float: none !important;
+        padding: 0 !important;
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 50% !important;
+        overflow: hidden !important;
+        background: #f1f5f9 !important;
+        border: 2px solid #e2e8f0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .studentname a.active .icon {
+        border-color: #0d9488 !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .studentname img {
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 50% !important;
+        object-fit: cover !important;
+        display: block !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .student-tittle {
+        padding-left: 0 !important;
+        line-height: 1.3 !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        word-break: break-word !important;
+        flex: 1 1 auto !important;
+    }
+
+    html body .content-wrapper aside.studentsidebar .studentname a.active .student-tittle {
+        font-weight: 600 !important;
+    }
+
+    @media (max-width: 767px) {
+        html body .content-wrapper aside.studentsidebar,
+        html body .content-wrapper aside.studentsidebar.active {
+            top: 90px !important;
+            height: calc(100vh - 90px) !important;
+            width: 270px !important;
+        }
+    }
 </style>
 <?php
 $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
@@ -57,12 +349,12 @@ $language_name   = $language["short_code"];
 <div class="content-wrapper">
     <div class="row">
         <div>
-            <a id="sidebarCollapse" class="studentsideopen"><i class="fa fa-navicon"></i></a>
+            <a id="sidebarCollapse" class="studentsideopen" title="Student List" aria-label="Student List"><i class="fa fa-navicon"></i></a>
             <aside class="studentsidebar">
                 <div class="stutop" id="">
                     <!-- Create the tabs -->
                     <div class="studentsidetopfixed">
-                        <p class="classtap"><?php echo $student["class"]; ?><a href="#" data-toggle="control-sidebar" class="studentsideclose"><i class="fa fa-times"></i></a></p>
+                        <p class="classtap"><span><?php echo $this->lang->line('class') . ' ' . $student["class"]; ?></span><a href="#" data-toggle="control-sidebar" class="studentsideclose" title="Close" aria-label="Close"><i class="fa fa-times"></i></a></p>
                         <ul class="nav nav-justified studenttaps">
                             <?php foreach ($class_section as $skey => $svalue) { ?>
                                 <li <?php
@@ -86,21 +378,16 @@ if ($student["section_id"] == $snvalue["section_id"]) {
 foreach ($studentlistbysection as $stkey => $stvalue) {
         if ($stvalue['section_id'] == $snvalue["section_id"]) { ?>
                                         <div class="studentname">
-                                            <a class="" href="<?php echo base_url() . "studentfee/addfee/" . $stvalue["student_session_id"] ?>">
-
-                                            
-
-                                                <div class="icon"><img src="<?php 
-                                            if (!empty($stvalue["image"])) {
-                                                echo $this->media_storage->getImageURL($stvalue["image"]);
-                                            } else {
+                                            <a class="<?php echo ($stvalue['student_session_id'] == $student['student_session_id']) ? 'active' : ''; ?>" href="<?php echo base_url() . "studentfee/addfee/" . $stvalue["student_session_id"] ?>">
+                                                <?php
                                                 if ($stvalue['gender'] == 'Female') {
-                                                    echo $this->media_storage->getImageURL("uploads/student_images/default_female.jpg");
-                                                } elseif ($stvalue['gender'] == 'Male') {
-                                                    echo $this->media_storage->getImageURL("uploads/student_images/default_male.jpg");
+                                                    $default_avatar = $this->media_storage->getImageURL("uploads/student_images/default_female.jpg");
+                                                } else {
+                                                    $default_avatar = $this->media_storage->getImageURL("uploads/student_images/default_male.jpg");
                                                 }
-                                            } 
-                                            ?>" alt="User Image"></div>
+                                                $student_avatar = !empty($stvalue["image"]) ? $this->media_storage->getImageURL($stvalue["image"]) : $default_avatar;
+                                                ?>
+                                                <div class="icon"><img src="<?php echo $student_avatar; ?>" alt="<?php echo htmlspecialchars($stvalue["firstname"], ENT_QUOTES, 'UTF-8'); ?>" onerror="this.onerror=null;this.src='<?php echo $default_avatar; ?>';"></div>
                                                 <div class="student-tittle"><?php echo $stvalue["firstname"] . " " . $stvalue["lastname"]; ?></div></a>
                                         </div>
                                         <?php
@@ -1492,6 +1779,15 @@ $("#myFeesModal").on('shown.bs.modal', function (e) {
         
         // Only select/deselect checkboxes within the same table
         $table.find('.fee_checkbox_session').prop('checked', isChecked);
+    });
+
+    // Use native scrolling inside the student overlay so header/tabs stay pinned
+    $(document).ready(function () {
+        setTimeout(function () {
+            if ($.fn.mCustomScrollbar) {
+                $('.studentsidebar').mCustomScrollbar('destroy');
+            }
+        }, 0);
     });
 </script>
 

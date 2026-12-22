@@ -65,9 +65,20 @@ if ((isset($search_type)) && ($search_type == $key)) {
                                         <?php echo $this->customlib->getCSRF(); ?>
                                         <div class="col-sm-12">
                                             <div class="form-group">
-                                                <label><?php echo $this->lang->line('search'); ?></label><small class="req"> *</small>
-                                                <input autofocus="" type="text" value="<?php echo set_value('search_text', ""); ?>" name="search_text" id="search_text" class="form-control" placeholder="<?php echo $this->lang->line('search_by_income'); ?>">
-                                               <span class="text-danger" id="error_search_text"></span>
+                                                <label><?php echo $this->lang->line('income_head'); ?></label><small class="req"> *</small>
+                                                <select name="income_head_id" id="income_head_id" class="form-control">
+                                                    <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                                    <?php
+                                                    if (!empty($incheadlist)) {
+                                                        foreach ($incheadlist as $inchead) {
+                                                            ?>
+                                                            <option value="<?php echo $inchead['id']; ?>" <?php echo set_select('income_head_id', $inchead['id']); ?>><?php echo $inchead['income_category']; ?></option>
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>
+                                                </select>
+                                                <span class="text-danger" id="error_income_head_id"></span>
                                             </div>
                                         </div>
                                         <div class="col-sm-12">
@@ -216,7 +227,7 @@ function resetFields(search_type){
         if(search_type == "search_full"){
             $('#search_type').val('');
         }else if (search_type == "search_filter") {
-             $('#search_text').val("");
+             $('#income_head_id').val('');
         }
     }
 

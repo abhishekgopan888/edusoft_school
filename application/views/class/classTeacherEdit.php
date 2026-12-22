@@ -67,7 +67,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="exampleInputEmail1"><?php echo $this->lang->line('class_teacher'); ?></label><small class="req"> *</small>
+                                    <label for="exampleInputEmail1" style="display: inline-block;"><?php echo $this->lang->line('class_teacher'); ?> <small class="req">*</small></label>
 
                                     <?php foreach ($result as $result_key => $result_value) {
                                         ?>

@@ -133,6 +133,25 @@
     }
 </script>
 
+<style>
+    table.call-list {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    table.call-list colgroup col,
+    table.call-list thead th,
+    table.call-list tbody td {
+        width: 16.6667% !important;
+        box-sizing: border-box;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    table.call-list thead th {
+        white-space: normal !important;
+        vertical-align: middle;
+    }
+</style>
+
 <script>
     ( function ( $ ) {
     'use strict';
@@ -140,6 +159,10 @@
         initDatatable('call-list','admin/generalcall/getcalllist', [],[], 50,
            
 [
+  {
+    targets: '_all',
+    width: '16.6667%'
+  },
   {
     targets: [-1], // last column
     orderable: false,

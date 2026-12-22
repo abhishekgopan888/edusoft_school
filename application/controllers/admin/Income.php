@@ -294,7 +294,8 @@ class Income extends Admin_Controller
         if (!$this->rbac->hasPrivilege('search_income', 'can_view')) {
             access_denied();
         }
-        $data['searchlist'] = $this->customlib->get_searchtype();
+        $data['searchlist']  = $this->customlib->get_searchtype();
+        $data['incheadlist'] = $this->incomehead_model->get();
         $this->session->set_userdata('top_menu', 'Income');
         $this->session->set_userdata('sub_menu', 'income/incomesearch');
         $data['search_type'] = '';
@@ -365,7 +366,7 @@ class Income extends Admin_Controller
         if ($button_type == "search_filter") {
             $this->form_validation->set_rules('search_type', $this->lang->line('search') . " " . $this->lang->line('type'), 'required|trim|xss_clean');
         } elseif ($button_type == "search_full") {
-            $this->form_validation->set_rules('search_text', $this->lang->line('keyword'), 'required|trim|xss_clean');
+            $this->form_validation->set_rules('income_head_id', $this->lang->line('income_head'), 'required|trim|xss_clean');
         }
         
         if ($this->form_validation->run() == false) {
@@ -373,16 +374,17 @@ class Income extends Admin_Controller
             if ($button_type == "search_filter") {
                 $error['search_type'] = form_error('search_type');
             } elseif ($button_type == "search_full") {
-                $error['search_text'] = form_error('search_text');
+                $error['income_head_id'] = form_error('income_head_id');
             }
 
             $array = array('status' => 0, 'error' => $error);
             echo json_encode($array);
         } else {
-            $button_type = $this->input->post('button_type');
-            $search_text = $this->input->post('search_text');
-            $date_from   = "";
-            $date_to     = "";
+            $button_type    = $this->input->post('button_type');
+            $search_text    = $this->input->post('search_text');
+            $income_head_id = $this->input->post('income_head_id');
+            $date_from      = "";
+            $date_to        = "";
 
             $search_type = $this->input->post('search_type');
             if ($search_type == 'period') {
@@ -390,7 +392,7 @@ class Income extends Admin_Controller
                 $date_to   = $this->input->post('date_to');
             }
 
-            $params = array('button_type' => $button_type, 'search_type' => $search_type, 'search_text' => $search_text, 'date_from' => $date_from, 'date_to' => $date_to);
+            $params = array('button_type' => $button_type, 'search_type' => $search_type, 'search_text' => $search_text, 'income_head_id' => $income_head_id, 'date_from' => $date_from, 'date_to' => $date_to);
             $array  = array('status' => 1, 'error' => '', 'params' => $params);
             echo json_encode($array);
         }
@@ -423,9 +425,8 @@ class Income extends Admin_Controller
             $resultList        = $this->income_model->search("", $date_from, $date_to);
 
         } else {
-            $search_text = $this->input->post('search_text');
-            $resultList  = $this->income_model->search($search_text, "", "");
-            $resultList  = $resultList;
+            $income_head_id = $this->input->post('income_head_id');
+            $resultList     = $this->income_model->search("", "", "", $income_head_id);
         }
 
         $m               = json_decode($resultList);

@@ -35,17 +35,19 @@
                                     <input autofocus="" id="category" name="name" placeholder="" type="text" class="form-control"  value="<?php echo set_value('name'); ?>" />
                                     <span class="text-danger"><?php echo form_error('name'); ?></span>
                                 </div>
-                                <?php
-                                foreach ($subject_types as $subject_type_key => $subject_type_value) {
-                                    ?>
-
-                                    <label class="radio-inline">
-                                        <input type="radio" value="<?php echo $subject_type_key ?>" name="type" <?php echo set_radio('type', $subject_type_key, set_value('type')); ?> >&nbsp;&nbsp;<?php echo $subject_type_value; ?> 
-                                    </label>
+                                <div class="form-group">
                                     <?php
-                                }
-                                ?>
-                                <span class="text-danger"><?php echo form_error('type'); ?></span>
+                                    foreach ($subject_types as $subject_type_key => $subject_type_value) {
+                                        ?>
+
+                                        <label class="radio-inline">
+                                            <input type="radio" value="<?php echo $subject_type_key ?>" name="type" <?php echo set_radio('type', $subject_type_key, set_value('type')); ?> >&nbsp;&nbsp;<?php echo $subject_type_value; ?> 
+                                        </label>
+                                        <?php
+                                    }
+                                    ?>
+                                    <span class="text-danger"><?php echo form_error('type'); ?></span>
+                                </div>
 
                                 <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('subject_code'); ?></label>

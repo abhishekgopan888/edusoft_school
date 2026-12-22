@@ -1161,6 +1161,51 @@ if ($sch_setting->guardian_phone) {
                             </div>
                         </div>
                         <?php }?>
+                        <div class="bozero">
+                            <h4 class="pagetitleh2">
+                                <?php echo $this->lang->line('student_address_details'); ?></h4>
+
+                            <div class="row around10">
+                                <?php if ($sch_setting->current_address) {?>
+                                <div class="col-md-6">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input type="checkbox" id="autofill_current_address"
+                                                onclick="return auto_fill_guardian_address();">
+                                            <?php echo $this->lang->line('if_guardian_address_is_current_address'); ?>
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label
+                                            for="exampleInputEmail1"><?php echo $this->lang->line('current_address'); ?></label><small class="req"> *</small>
+                                        <textarea id="current_address" name="current_address" placeholder=""
+                                            class="form-control" minlength="5" required><?php echo set_value('current_address'); ?></textarea>
+                                        <span
+                                            class="text-danger"><?php echo form_error('current_address'); ?></span>
+                                    </div>
+                                </div>
+                                <?php }if ($sch_setting->permanent_address) {?>
+                                <div class="col-md-6">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input type="checkbox" id="autofill_address"
+                                                onclick="return auto_fill_address();">
+                                            <?php echo $this->lang->line('if_permanent_address_is_current_address'); ?>
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label
+                                            for="exampleInputEmail1"><?php echo $this->lang->line('permanent_address'); ?></label>
+                                        <textarea id="permanent_address" name="permanent_address"
+                                            placeholder=""
+                                            class="form-control"><?php echo set_value('permanent_address'); ?></textarea>
+                                        <span
+                                            class="text-danger"><?php echo form_error('permanent_address'); ?></span>
+                                    </div>
+                                </div>
+                                <?php }?>
+                            </div>
+                        </div>
                         <div class="box-group collapsed-box">
                             <div class="panel box collapsed-box border0 mb0">
                                 <div class="addmoredetail-title">
@@ -1171,52 +1216,6 @@ if ($sch_setting->guardian_phone) {
                                     </a>
                                 </div>
                                 <div class="box-body">
-                                    <div class="mb25 bozero">
-                                        <h4 class="pagetitleh2">
-                                            <?php echo $this->lang->line('student_address_details'); ?></h4>
-
-                                        <div class="row around10">
-                                            <?php if ($sch_setting->current_address) {?>
-                                            <div class="col-md-6">
-                                                <div class="checkbox">
-                                                    <label>
-                                                        <input type="checkbox" id="autofill_current_address"
-                                                            onclick="return auto_fill_guardian_address();">
-                                                        <?php echo $this->lang->line('if_guardian_address_is_current_address'); ?>
-                                                    </label>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label
-                                                        for="exampleInputEmail1"><?php echo $this->lang->line('current_address'); ?></label><small class="req"> *</small>
-                                                    <textarea id="current_address" name="current_address" placeholder=""
-                                                        class="form-control" minlength="5" required><?php echo set_value('current_address'); ?></textarea>
-                                                    <span
-                                                        class="text-danger"><?php echo form_error('current_address'); ?></span>
-                                                </div>
-                                            </div>
-                                            <?php }if ($sch_setting->permanent_address) {?>
-                                            <div class="col-md-6">
-                                                <div class="checkbox">
-                                                    <label>
-                                                        <input type="checkbox" id="autofill_address"
-                                                            onclick="return auto_fill_address();">
-                                                        <?php echo $this->lang->line('if_permanent_address_is_current_address'); ?>
-                                                    </label>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label
-                                                        for="exampleInputEmail1"><?php echo $this->lang->line('permanent_address'); ?></label>
-                                                    <textarea id="permanent_address" name="permanent_address"
-                                                        placeholder=""
-                                                        class="form-control"><?php echo set_value('permanent_address'); ?></textarea>
-                                                    <span
-                                                        class="text-danger"><?php echo form_error('permanent_address'); ?></span>
-                                                </div>
-                                            </div>
-                                            <?php }?>
-                                        </div>
-                                    </div>
-
                                     <div class="tshadow mb25 bozero">
                                         <h4 class="pagetitleh2">
                                             <?php echo $this->lang->line('miscellaneous_details'); ?>
@@ -1327,6 +1326,32 @@ echo set_value('rte') == "no" ? "checked" : "";
                                     </div>
                                     <div id='upload_documents_hide_show'>
                                         <?php if ($sch_setting->upload_documents) {?>
+                                        <style>
+                                            body .content-wrapper .box #upload_documents_hide_show .bozero .around10 table.table > tbody > tr > td,
+                                            body:not(.dark) .content-wrapper .box:has(#admission_no) #upload_documents_hide_show .bozero .around10 table.table > tbody > tr > td {
+                                                vertical-align: top !important;
+                                                padding-top: 8px !important;
+                                                padding-bottom: 8px !important;
+                                            }
+                                            body .content-wrapper .box #upload_documents_hide_show .bozero .around10 table.table > tbody > tr > td:first-child,
+                                            body:not(.dark) .content-wrapper .box:has(#admission_no) #upload_documents_hide_show .bozero .around10 table.table > tbody > tr > td:first-child {
+                                                padding-top: 22px !important;
+                                            }
+                                            body .content-wrapper #upload_documents_hide_show table.table > tbody > tr > td input[type="text"].form-control {
+                                                height: 48px !important;
+                                                margin-top: 0 !important;
+                                            }
+                                            body .content-wrapper #upload_documents_hide_show table.table > tbody > tr > td .dropify-wrapper {
+                                                margin-top: 0 !important;
+                                                height: 48px !important;
+                                                min-height: 48px !important;
+                                            }
+                                            body .content-wrapper #upload_documents_hide_show table.table > tbody > tr > td small.text-muted {
+                                                display: block;
+                                                margin-top: 6px;
+                                                line-height: 1.35;
+                                            }
+                                        </style>
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="tshadow bozero">

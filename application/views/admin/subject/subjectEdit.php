@@ -37,7 +37,8 @@ if ($this->rbac->hasPrivilege('subject', 'can_add') || $this->rbac->hasPrivilege
                                     <input autofocus="" id="category" name="name" placeholder="" type="text" class="form-control"  value="<?php echo set_value('name', $subject['name']); ?>" />
                                     <span class="text-danger"><?php echo form_error('name'); ?></span>
                                 </div>
-                                <?php
+                                <div class="form-group">
+                                    <?php
 foreach ($subject_types as $subject_type_key => $subject_type_value) {
         ?>
                                     <label class="radio-inline">
@@ -46,6 +47,7 @@ foreach ($subject_types as $subject_type_key => $subject_type_value) {
                                     <?php
 }
     ?>
+                                </div>
                                 <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('subject_code'); ?></label>
                                     <input id="category" name="code" placeholder="" type="text" class="form-control"  value="<?php echo set_value('code', $subject['code']); ?>" />

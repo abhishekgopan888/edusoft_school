@@ -37,7 +37,6 @@
                             $this->session->unset_userdata('msg'); ?>
                         <?php } ?>
                         <div class="table-responsive overflow-visible">  
-                            <table class>
                                 <div class="mailbox-controls">
                                     <div class="pull-right">
                                     </div><!-- /.pull-right -->

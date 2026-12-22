@@ -173,10 +173,6 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                 <h3 class="box-title"><?php echo $this->lang->line('staff_details'); ?></h3>
                             </div>
                             <div class="col-md-8 ">
-                                <div class="btn-group pull-right">
-                                    <a href="<?php echo base_url() ?>admin/payroll" type="button" class="btn btn-primary btn-xs">
-                                        <i class="fa fa-arrow-left"></i> </a>
-                                </div>
                             </div>
                         </div>
                     </div><!--./box-header-->

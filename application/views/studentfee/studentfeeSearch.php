@@ -132,6 +132,34 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
     </section>
 </div>
 
+<style>
+    html body .content-wrapper table.student-list thead th {
+        white-space: nowrap !important;
+        vertical-align: middle !important;
+        box-sizing: border-box !important;
+    }
+    html body .content-wrapper table.student-list colgroup col:first-child,
+    html body .content-wrapper table.student-list thead th:first-child,
+    html body .content-wrapper table.student-list tbody td:first-child {
+        min-width: 110px !important;
+        width: 110px !important;
+    }
+    html body .content-wrapper table.student-list thead th:first-child {
+        padding-left: 12px !important;
+        padding-right: 32px !important;
+    }
+    html body .content-wrapper table.student-list thead th.dt-orderable-asc,
+    html body .content-wrapper table.student-list thead th.dt-orderable-desc,
+    html body .content-wrapper table.student-list thead th.sorting,
+    html body .content-wrapper table.student-list thead th.sorting_asc,
+    html body .content-wrapper table.student-list thead th.sorting_desc {
+        padding-right: 30px !important;
+    }
+    html body .content-wrapper table.student-list thead th span.dt-column-order {
+        right: 8px !important;
+    }
+</style>
+
 <script>
 $(document).ready(function() {
      emptyDatatable('student-list','fees_data');

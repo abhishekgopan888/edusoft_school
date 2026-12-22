@@ -107,7 +107,7 @@
                             <div class="box-header with-border">
                                 <h3 class="box-title"><?php echo $this->lang->line('sidebar_setting'); ?></h3>
                                 <div class="box-tools pull-right">
-                                    <button class="btn btn-box-tool" data-placement="bottom" data-widget="collapse" data-toggle="tooltip"  title="<?php echo $this->lang->line('collapse'); ?>"><i class="fa fa-minus"></i></button>
+                                    <button type="button" class="btn btn-box-tool" data-placement="bottom" data-widget="collapse" data-toggle="tooltip"  title="<?php echo $this->lang->line('collapse'); ?>"><i class="fa fa-minus"></i></button>
                                 </div><!-- /.box-tools -->
                             </div><!-- /.box-header -->
 
@@ -128,7 +128,7 @@
                             <div class="box-header with-border">
                                 <h3 class="box-title"><?php echo $this->lang->line('featured_image'); ?></h3>
                                 <div class="box-tools pull-right">
-                                    <button class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip"  title="<?php echo $this->lang->line('collapse'); ?>"><i class="fa fa-minus"></i></button>
+                                    <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip"  title="<?php echo $this->lang->line('collapse'); ?>"><i class="fa fa-minus"></i></button>
                                 </div><!-- /.box-tools -->
                             </div><!-- /.box-header -->
 

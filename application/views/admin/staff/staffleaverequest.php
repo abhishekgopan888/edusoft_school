@@ -1,3 +1,24 @@
+<style type="text/css">
+    html body .content-wrapper .content table.example.leave-request-table {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+
+    html body .content-wrapper .content table.example.leave-request-table colgroup col,
+    html body .content-wrapper .content table.example.leave-request-table thead th,
+    html body .content-wrapper .content table.example.leave-request-table tbody td,
+    html body .content-wrapper .content table.example.leave-request-table thead th:nth-child(2),
+    html body .content-wrapper .content table.example.leave-request-table tbody td:nth-child(2),
+    html body .content-wrapper .content table.example.leave-request-table thead th:nth-child(3),
+    html body .content-wrapper .content table.example.leave-request-table tbody td:nth-child(3) {
+        width: 12.5% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        box-sizing: border-box !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+    }
+</style>
 <div class="content-wrapper">
     <section class="content-header">
         <h1><i class="fa fa-sitemap"></i> <?php //echo $this->lang->line('human_resource'); ?>
@@ -26,7 +47,7 @@ if ($this->rbac->hasPrivilege('approve_leave_request', 'can_add')) {
                             <div class="col-md-12">
                                 <div class="tab-pane active table-responsive no-padding">
                                     <div class="download_label"><?php echo $this->lang->line('approve_leave_request'); ?></div>
-                                    <table class="table table-striped table-bordered table-hover example" data-export-title="<?php echo $this->lang->line('approve_leave_request');?>">
+                                    <table class="table table-striped table-bordered table-hover example leave-request-table" data-export-title="<?php echo $this->lang->line('approve_leave_request');?>">
                                         <thead>
                                         <th><?php echo $this->lang->line('staff'); ?></th>
                                         <th><?php echo $this->lang->line('leave_type'); ?></th>
@@ -301,15 +322,18 @@ if ($this->rbac->hasPrivilege('approve_leave_request', 'can_edit')) {
                         </div>
                     
                         <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6">
-                            <label><?php echo $this->lang->line('status'); ?> </label>
-                            <br/>
-                            <label class="radio-inline">
-                                <input type="radio" value="<?php echo "pending" ?>" name="addstatus" checked>&nbsp;&nbsp;<?php echo $status["pending"] ?>
-                            </label>
-                            <label class="radio-inline">
-                                <input type="radio" value="<?php echo "approved" ?>"  name="addstatus" >&nbsp;&nbsp;<?php echo $status["approve"] ?></label>
-                            <label class="radio-inline">
-                                <input type="radio" value="<?php echo "disapproved" ?>"  name="addstatus">&nbsp;&nbsp;<?php echo $status["disapprove"] ?></label>
+                            <label style="margin-bottom: 6px;"><?php echo $this->lang->line('status'); ?> </label>
+                            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;">
+                                <label class="radio-inline" style="margin: 0; padding-left: 0; display: inline-flex; align-items: center; gap: 6px;">
+                                    <input type="radio" value="<?php echo "pending" ?>" name="addstatus" style="margin: 0; position: static;" checked><?php echo $status["pending"] ?>
+                                </label>
+                                <label class="radio-inline" style="margin: 0; padding-left: 0; display: inline-flex; align-items: center; gap: 6px;">
+                                    <input type="radio" value="<?php echo "approved" ?>" name="addstatus" style="margin: 0; position: static;"><?php echo $status["approve"] ?>
+                                </label>
+                                <label class="radio-inline" style="margin: 0; padding-left: 0; display: inline-flex; align-items: center; gap: 6px;">
+                                    <input type="radio" value="<?php echo "disapproved" ?>" name="addstatus" style="margin: 0; position: static;"><?php echo $status["disapprove"] ?>
+                                </label>
+                            </div>
                             <span class="text-danger"><?php echo form_error('addstatus'); ?></span>
                         </div>
                     </div>

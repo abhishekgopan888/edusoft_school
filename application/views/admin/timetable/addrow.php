@@ -6,9 +6,22 @@
     }
 
     .table-responsiveb {
-    overflow-x: visible !important;
-    overflow-y: visible !important;
-}
+        overflow-x: visible !important;
+        overflow-y: visible !important;
+    }
+
+    #add_row.addbtnright {
+        top: -60px !important;
+        right: 15px !important;
+    }
+
+    @media (max-width: 767px) {
+        #add_row.addbtnright {
+            position: static !important;
+            float: right !important;
+            margin-bottom: 10px !important;
+        }
+    }
 </style>
 
 

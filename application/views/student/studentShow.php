@@ -1484,7 +1484,7 @@ $currency_symbol = $admin_session['currency_symbol'];
                             <div class="d-xl-flex justify-content-lg-end gap-1">  
 
                                <?php if ($this->rbac->hasPrivilege('student', 'can_add')) { ?>
-                                    <button type="button" data-student-session-id="<?php echo $student['student_session_id'] ?>" class="btn btn-xs btn-primary myTransportFeeBtn mb5"> <i class="fa fa-upload"></i> <?php echo $this->lang->line('upload_documents'); ?></button>
+                                    <button type="button" data-student-session-id="<?php echo $student['student_session_id'] ?>" class="btn btn-sm btn-primary myTransportFeeBtn mb5" style="padding: 7px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important; border: none !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28) !important;"> <i class="fa fa-upload" style="margin-right: 4px; color: #ffffff !important;"></i> <?php echo $this->lang->line('upload_documents'); ?></button>
                                 <?php } ?>
 
 
@@ -2901,9 +2901,11 @@ $currency_symbol = $admin_session['currency_symbol'];
                                             <span class="text-danger"><?php echo form_error('timeline_doc'); ?></span>
                                         </div>
                                     </div>
-                                    <div class="form-group">
-                                        <label class="labeltopmb0"><?php echo $this->lang->line('visible_to_this_person'); ?></label>
-                                        <input class="valign-top" id="visible_check" checked="checked" name="visible_check" value="yes" placeholder="" type="checkbox" />
+                                    <div class="form-group" style="margin-top: 8px; margin-bottom: 6px;">
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <input id="visible_check" checked="checked" name="visible_check" value="yes" type="checkbox" style="margin: 0; position: static; width: 16px; height: 16px; flex-shrink: 0; cursor: pointer;" />
+                                            <label for="visible_check" style="position: static !important; transform: none !important; margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; background: transparent !important; border: none !important; font-weight: 500; font-size: 13px; color: #1e293b; cursor: pointer;"><?php echo $this->lang->line('visible_to_this_person'); ?></label>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -2985,7 +2987,7 @@ $currency_symbol = $admin_session['currency_symbol'];
                                 </div>
                             </div>
                             <div class="modal-footer" style="clear:both">
-                            <button type="submit" id="authorize_button"  class="btn btn-xs btn-primary "> <i class="fa fa-upload"></i> <?php 
+                            <button type="submit" id="authorize_button"  class="btn btn-sm btn-primary" style="padding: 7px 14px; border-radius: 8px; font-size: 13px; background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important; border: none !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28) !important;"> <i class="fa fa-upload" style="margin-right: 4px; color: #ffffff !important;"></i> <?php 
                             echo $this->lang->line('upload_documents'); ?></button>
                             </div>
                         </form>

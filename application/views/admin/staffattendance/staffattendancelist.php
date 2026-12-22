@@ -115,10 +115,124 @@
         background-color: var(--bs-primary);
     }
 
+    .attendance-radio-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 12px;
+        align-items: start;
+        text-align: left;
+    }
+
+    .attendance-radio-grid .radio.radio-inline {
+        display: flex !important;
+        align-items: flex-start;
+        margin: 0 !important;
+        padding: 0 0 0 20px !important;
+        border: none !important;
+        background: transparent !important;
+        border-radius: 0 !important;
+        min-width: 0;
+        position: relative;
+        line-height: 1.3;
+    }
+
+    .attendance-radio-grid .radio.radio-inline:hover,
+    .attendance-radio-grid .radio.radio-inline:has(input[type="radio"]:checked) {
+        background: transparent !important;
+        border: none !important;
+    }
+
+    .attendance-radio-grid .radio label {
+        padding-left: 0 !important;
+        margin: 0 !important;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.3;
+        cursor: pointer;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: normal;
+    }
+
+    .attendance-radio-grid .radio input[type="radio"] {
+        position: absolute;
+        left: 0;
+        top: 1px;
+        margin: 0 !important;
+    }
+
+    .attendance-radio-grid .radio label::before {
+        top: 1px;
+        transform: none;
+        width: 15px;
+        height: 15px;
+        left: 0;
+        margin-left: -20px;
+    }
+
+    .attendance-radio-grid .radio label::after {
+        top: 4px;
+        margin-top: 0;
+        width: 9px;
+        height: 9px;
+        left: 3px;
+        margin-left: -20px;
+    }
+
+    html body .content-wrapper .content table.example.staff-attendance-table,
+    html body .content-wrapper table.staff-attendance-table {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+
+    html body .content-wrapper .content table.example.staff-attendance-table colgroup col,
+    html body .content-wrapper .content table.example.staff-attendance-table thead th,
+    html body .content-wrapper .content table.example.staff-attendance-table tbody td,
+    html body .content-wrapper .content table.example.staff-attendance-table thead th:nth-child(2),
+    html body .content-wrapper .content table.example.staff-attendance-table tbody td:nth-child(2),
+    html body .content-wrapper .content table.example.staff-attendance-table thead th:nth-child(3),
+    html body .content-wrapper .content table.example.staff-attendance-table tbody td:nth-child(3) {
+        width: <?php echo $sch_setting->biometric ? '8%' : '9.5%'; ?> !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        box-sizing: border-box !important;
+    }
+
+    html body .content-wrapper .content table.example.staff-attendance-table colgroup col:nth-child(1),
+    html body .content-wrapper .content table.example.staff-attendance-table thead th:nth-child(1),
+    html body .content-wrapper .content table.example.staff-attendance-table tbody td:nth-child(1) {
+        width: 5% !important;
+        padding-right: 22px !important;
+    }
+
+    html body .content-wrapper .content table.example.staff-attendance-table colgroup col:nth-child(5),
+    html body .content-wrapper .content table.example.staff-attendance-table thead th.attendance-col,
+    html body .content-wrapper .content table.example.staff-attendance-table tbody td.attendance-col {
+        width: <?php echo $sch_setting->biometric ? '23%' : '26%'; ?> !important;
+        min-width: 240px !important;
+        text-align: left !important;
+    }
+
+    html body .content-wrapper .content table.example.staff-attendance-table colgroup col:last-child,
+    html body .content-wrapper .content table.example.staff-attendance-table thead th:last-child,
+    html body .content-wrapper .content table.example.staff-attendance-table tbody td:last-child {
+        width: 12% !important;
+    }
+
+    html body .content-wrapper .content table.example.staff-attendance-table tbody td input.form-control {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
     @media (max-width:767px) {
         .radio.radio-inline {
             display: block;
             margin-left: 0;
+        }
+        .attendance-radio-grid .radio.radio-inline {
+            display: inline-flex !important;
         }
     }
 
@@ -235,18 +349,18 @@
                                     <input type="hidden" name="section_id" value="">
                                     <input type="hidden" name="date" value="<?php echo $date; ?>">
                                     <div class="table-responsive">
-                                        <table class="table table-hover table-striped example">
+                                        <table class="table table-hover table-striped example staff-attendance-table">
                                             <thead>
                                                 <tr>
                                                     <th>#</th>
-                                                    <th><?php echo $this->lang->line('staff_id'); ?></th>
+                                                    <th class="staff-id-col"><?php echo $this->lang->line('staff_id'); ?></th>
                                                     <th><?php echo $this->lang->line('name'); ?></th>
                                                     <th><?php echo $this->lang->line('role'); ?></th>
-                                                    <th ><?php echo $this->lang->line('attendance'); ?></th>
+                                                    <th class="attendance-col"><?php echo $this->lang->line('attendance'); ?></th>
                                                     <?php  if ($sch_setting->biometric) {  ?>
-                                                        <th width="10%"><?php echo $this->lang->line('date'); ?></th>
+                                                        <th><?php echo $this->lang->line('date'); ?></th>
                                                     <?php  }  ?>
-                                                    <th width="8%" ><?php echo $this->lang->line('source'); ?></th>
+                                                    <th><?php echo $this->lang->line('source'); ?></th>
                                                     <th class="white-space-nowrap"><?php echo $this->lang->line('entry_time'); ?></th>
                                                     <th class="white-space-nowrap"><?php echo $this->lang->line('exit_time'); ?></th>
                                                     <th class="text-right"><?php echo $this->lang->line('note'); ?></th>
@@ -266,14 +380,15 @@
                                                             <input type="hidden" value="<?php echo $attendendence_id ?>" name="attendendence_id<?php echo $value["staff_id"]; ?>">
                                                             <?php echo $row_count; ?>
                                                         </td>
-                                                        <td>
+                                                        <td class="staff-id-col">
                                                             <?php echo $value['employee_id']; ?>
                                                         </td>                                                      
                                                         <td>
                                                             <?php echo $value['name'] . " " . $value['surname']; ?>
                                                         </td>
                                                         <td><?php echo $value['user_type']; ?></td>
-                                                        <td>
+                                                        <td class="attendance-col">
+                                                            <div class="attendance-radio-grid">
                                                             <?php
                                                             $c     = 1;
                                                             $count = 0;
@@ -329,6 +444,7 @@
                                                                     
                                                                 }
                                                                             ?>
+                                                            </div>
                                                         </td>
                                                         <?php
                                                         if ($sch_setting->biometric) {

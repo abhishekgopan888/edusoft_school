@@ -1174,3 +1174,52 @@ if (isset($_POST['date_from']) && $_POST['date_from'] != '' && isset($_POST['dat
         wrapper.insertBefore(bar, wrapper.firstChild);
     })();
 </script>
+<style type="text/css">
+    html body .content-wrapper .uploadbarfixes .box .box-header.with-border {
+        transition: border-bottom-color 0.28s ease !important;
+    }
+
+    html body .content-wrapper .uploadbarfixes .box .box-body {
+        display: block !important;
+        overflow: hidden !important;
+        max-height: 400px !important;
+        padding: 20px 22px !important;
+        opacity: 1 !important;
+        transition: max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                    padding-top 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                    padding-bottom 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.22s ease !important;
+    }
+
+    html body .content-wrapper .uploadbarfixes .box.is-collapsed .box-header.with-border {
+        border-bottom-color: transparent !important;
+    }
+
+    html body .content-wrapper .uploadbarfixes .box.is-collapsed .box-body {
+        max-height: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        opacity: 0 !important;
+    }
+</style>
+<script type="text/javascript">
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.uploadbarfixes [data-widget="collapse"]');
+        if (!btn) {
+            return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        var box = btn.closest('.box');
+        if (!box) {
+            return;
+        }
+        var isCollapsed = box.classList.toggle('is-collapsed');
+        var icon = btn.querySelector('i');
+        if (icon) {
+            icon.classList.toggle('fa-minus', !isCollapsed);
+            icon.classList.toggle('fa-plus', isCollapsed);
+        }
+    }, true);
+</script>

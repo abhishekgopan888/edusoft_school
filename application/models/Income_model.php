@@ -21,9 +21,17 @@ class Income_model extends My_Model
      * @return mixed
      */
 
-    public function search($text = null, $start_date = null, $end_date = null)
+    public function search($text = null, $start_date = null, $end_date = null, $head_id = null)
     {
-        if (!empty($text)) {
+        if (!empty($head_id)) {
+            $this->datatables
+                ->select('income.id,income.date,income.name,income.invoice_no,income.amount,income.documents,income.note,income_head.income_category,income.income_head_id')
+                ->searchable('income.name,income.invoice_no,income.date,income_head.income_category,income.amount')
+                ->orderable('income.name,income.invoice_no,income.date,income_head.income_category,income.amount')
+                ->join("income_head", "income.income_head_id = income_head.id")
+                ->where('income.income_head_id', $head_id)
+                ->from('income');
+        } elseif (!empty($text)) {
             $this->datatables
                 ->select('income.id,income.date,income.name,income.invoice_no,income.amount,income.documents,income.note,income_head.income_category,income.income_head_id')
                 ->searchable('income.name,income.invoice_no,income.date,income_head.income_category,income.amount')

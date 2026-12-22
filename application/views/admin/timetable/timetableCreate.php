@@ -34,6 +34,43 @@
         bottom: 5px;
     }
 
+    #universal_from .input-group {
+        display: flex !important;
+        align-items: stretch !important;
+        width: 100% !important;
+    }
+
+    #universal_from .input-group .form-control {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        border-top-right-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+    }
+
+    #universal_from .input-group .input-group-addon {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 38px !important;
+        width: 38px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        height: auto !important;
+        line-height: 1 !important;
+        border-top-left-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        vertical-align: middle !important;
+    }
+
+    #universal_from .input-group .input-group-addon .fa,
+    #universal_from .input-group .input-group-addon .glyphicon {
+        display: inline-block !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 14px !important;
+    }
+
 
     @media(max-width:767px) {
         .timeresponsive {

@@ -58,9 +58,9 @@
                                     <?php
                                     foreach ($vehiclelist as $vehicle) {
                                         ?>
-                                        <div class="checkbox">
-                                            <label>
-                                                <input type="checkbox" name="sections[]" value="<?php echo $vehicle['id'] ?>" <?php echo set_checkbox('sections[]', $vehicle['id'], check_in_array($vehicle['id'], $vehroute[0]->vehicles)); ?> >&nbsp;&nbsp;<?php echo $vehicle['section'] ?>
+                                        <div class="checkbox" style="margin: 6px 0;">
+                                            <label style="padding-left: 0; display: inline-flex; align-items: center; gap: 8px; margin: 0; cursor: pointer;">
+                                                <input type="checkbox" name="sections[]" value="<?php echo $vehicle['id'] ?>" style="margin: 0; position: static;" <?php echo set_checkbox('sections[]', $vehicle['id'], check_in_array($vehicle['id'], $vehroute[0]->vehicles)); ?> ><?php echo $vehicle['section'] ?>
                                             </label>
                                         </div>
                                         <?php
