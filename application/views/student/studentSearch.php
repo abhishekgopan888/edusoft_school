@@ -99,7 +99,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <?php if ($sch_setting->roll_no) { ?>
                                                 <th><?php echo $this->lang->line('roll_no'); ?></th>
                                             <?php } ?>
-                                            <th width="15%"><?php echo $this->lang->line('class'); ?></th>
+                                            <th><?php echo $this->lang->line('class'); ?></th>
                                             <?php if ($sch_setting->father_name) { ?>
                                                 <th data-orderable="false"><?php echo $this->lang->line('father_name'); ?></th>
                                             <?php } ?>
@@ -217,6 +217,34 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
     </section>
 </div>
 
+<style>
+    html body .content-wrapper table.student-list thead th {
+        white-space: nowrap !important;
+        vertical-align: middle !important;
+        box-sizing: border-box !important;
+    }
+    html body .content-wrapper table.student-list colgroup col:first-child,
+    html body .content-wrapper table.student-list thead th:first-child,
+    html body .content-wrapper table.student-list tbody td:first-child {
+        min-width: 155px !important;
+        width: 155px !important;
+    }
+    html body .content-wrapper table.student-list thead th:first-child {
+        padding-left: 12px !important;
+        padding-right: 32px !important;
+    }
+    html body .content-wrapper table.student-list thead th.dt-orderable-asc,
+    html body .content-wrapper table.student-list thead th.dt-orderable-desc,
+    html body .content-wrapper table.student-list thead th.sorting,
+    html body .content-wrapper table.student-list thead th.sorting_asc,
+    html body .content-wrapper table.student-list thead th.sorting_desc {
+        padding-right: 30px !important;
+    }
+    html body .content-wrapper table.student-list thead th span.dt-column-order {
+        right: 8px !important;
+    }
+</style>
+
 <script type="text/javascript">
     function getSectionByClass(class_id, section_id) {
         if (class_id != "" && section_id != "") {
@@ -320,7 +348,8 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             [{
                                     targets: [0],
                                     orderable: true,
-                                    className: 'dt-body-left dt-head-left'
+                                    width: '155px',
+                                    className: 'dt-body-left dt-head-left white-space-nowrap'
                                 },
                                 {
                                     targets: [-2],
