@@ -430,16 +430,16 @@ $general_header = $this->setting_model->get_general_purpose_header();
         <div class="school-header-wrapper">
             <?php if (!empty($header_image)) { ?>
                 <div class="school-header-banner">
-                    <img src="<?php echo $this->media_storage->getImageURL('uploads/print_headerfooter/online_exam/' . $header_image); ?>" class="school-header-img" alt="Header">
+                    <img src="<?php echo (isset($this->media_storage) && method_exists($this->media_storage, 'getImageURL')) ? $this->media_storage->getImageURL('uploads/print_headerfooter/online_exam/' . $header_image) : base_url('uploads/print_headerfooter/online_exam/' . $header_image); ?>" class="school-header-img" alt="Header">
                 </div>
             <?php } elseif (!empty($general_header)) { ?>
                 <div class="school-header-banner">
-                    <img src="<?php echo $this->media_storage->getImageURL('uploads/print_headerfooter/general_purpose/' . $general_header); ?>" class="school-header-img" alt="Header">
+                    <img src="<?php echo (isset($this->media_storage) && method_exists($this->media_storage, 'getImageURL')) ? $this->media_storage->getImageURL('uploads/print_headerfooter/general_purpose/' . $general_header) : base_url('uploads/print_headerfooter/general_purpose/' . $general_header); ?>" class="school-header-img" alt="Header">
                 </div>
             <?php } else { ?>
                 <div class="school-branding-box">
                     <?php if (!empty($admin_logo)) { ?>
-                        <img src="<?php echo $this->media_storage->getImageURL('uploads/school_content/admin_logo/' . $admin_logo); ?>" class="school-logo-img" alt="Logo">
+                        <img src="<?php echo (isset($this->media_storage) && method_exists($this->media_storage, 'getImageURL')) ? $this->media_storage->getImageURL('uploads/school_content/admin_logo/' . $admin_logo) : base_url('uploads/school_content/admin_logo/' . $admin_logo); ?>" class="school-logo-img" alt="Logo">
                     <?php } ?>
                     <div class="school-info-center">
                         <h1 class="school-title"><?php echo htmlspecialchars(!empty($school_name) ? $school_name : 'DEMO PUBLIC SCHOOL'); ?></h1>

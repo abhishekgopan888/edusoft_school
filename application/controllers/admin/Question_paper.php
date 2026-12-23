@@ -369,6 +369,7 @@ class Question_paper extends Admin_Controller
 
     public function print_paper($id)
     {
+        $this->load->library('media_storage');
         $data['paper'] = $this->question_paper_model->get($id);
         if (!$data['paper']) {
             redirect('admin/question_paper');
