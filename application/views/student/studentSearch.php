@@ -316,22 +316,12 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         $(document).on('submit', '.class_search_form', function(e) {
             e.preventDefault(); // avoid to execute the actual submit of the form.
             var $this = $("button[type=submit][clicked=true]");
-            var search_type = $this.attr('value');
-            if (!search_type) {
-                if ($.trim($('#search_text').val() || '') !== '') {
-                    search_type = 'search_full';
-                    $this = $("button[type=submit][value='search_full']");
-                } else {
-                    search_type = 'search_filter';
-                    $this = $("button[type=submit][value='search_filter']");
-                }
-            }
             var form = $(this);
             var url = form.attr('action');
             var form_data = form.serializeArray();
             form_data.push({
                 name: 'search_type',
-                value: search_type
+                value: $this.attr('value')
             });
             $.ajax({
                 url: url,
@@ -340,10 +330,8 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                 data: form_data, // serializes the form's elements.
                 beforeSend: function() {
                     $('[id^=error]').html("");
-                    if ($this.length) {
-                        $this.button('loading');
-                    }
-                    resetFields(search_type);
+                    $this.button('loading');
+                    resetFields($this.attr('value'));
                 },
                 success: function(response) { // your success handler
 
@@ -388,25 +376,10 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     $this.button('reset');
                 },
                 complete: function() {
-                    if ($this.length) {
-                        $this.button('reset');
-                    }
+                    $this.button('reset');
                 }
             });
 
-        });
-
-        var searchTextTimer = null;
-        $('#search_text').on('input', function() {
-            var val = $.trim($(this).val() || '');
-            clearTimeout(searchTextTimer);
-            searchTextTimer = setTimeout(function() {
-                if (val.length >= 1) {
-                    $("button[type=submit][value='search_full']").parents("form").find("button[type=submit]").removeAttr("clicked");
-                    $("button[type=submit][value='search_full']").attr("clicked", "true");
-                    $('.class_search_form').trigger('submit');
-                }
-            }, 350);
         });
 
     });

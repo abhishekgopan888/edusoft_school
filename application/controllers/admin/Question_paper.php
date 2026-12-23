@@ -6,7 +6,7 @@ if (!defined('BASEPATH')) {
 
 class Question_paper extends Admin_Controller
 {
-    private $ai_api_url = 'http://43.205.138.36:8002/api/generate-questions';
+    private $ai_api_url = 'http://13.235.134.150:8002/api/generate-questions';
 
     public function __construct()
     {
@@ -235,16 +235,16 @@ class Question_paper extends Admin_Controller
                     foreach ($raw_opts as $k => $val) {
                         $opt_str = '';
                         if (is_string($val) || is_numeric($val)) {
-                            $opt_str = (string)$val;
+                            $opt_str = (string) $val;
                         } elseif (is_array($val)) {
                             if (isset($val['text'])) {
-                                $opt_str = (string)$val['text'];
+                                $opt_str = (string) $val['text'];
                             } elseif (isset($val['option'])) {
-                                $opt_str = (string)$val['option'];
+                                $opt_str = (string) $val['option'];
                             } elseif (isset($val['value'])) {
-                                $opt_str = (string)$val['value'];
+                                $opt_str = (string) $val['value'];
                             } elseif (!empty($val)) {
-                                $opt_str = (string)reset($val);
+                                $opt_str = (string) reset($val);
                             }
                         }
                         if ($opt_str !== '') {
@@ -262,7 +262,7 @@ class Question_paper extends Admin_Controller
                 if (is_array($raw_ans)) {
                     $ans_text = implode(', ', array_map('strval', $raw_ans));
                 } else {
-                    $ans_text = (string)$raw_ans;
+                    $ans_text = (string) $raw_ans;
                 }
 
                 $normalized[] = array(

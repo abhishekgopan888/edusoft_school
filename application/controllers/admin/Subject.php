@@ -20,9 +20,9 @@ class Subject extends Admin_Controller
         }
         $this->session->set_userdata('top_menu', 'Academics');
         $this->session->set_userdata('sub_menu', 'Academics/subject');
-        $data['title']         = 'Add subject';
-        $subject_result        = $this->subject_model->get();
-        $data['subjectlist']   = $subject_result;
+        $data['title'] = 'Add subject';
+        $subject_result = $this->subject_model->get();
+        $data['subjectlist'] = $subject_result;
         $data['subject_types'] = $this->customlib->subjectType();
         $this->form_validation->set_rules('name', $this->lang->line('subject_name'), 'trim|required|xss_clean|callback__check_name_exists');
         $this->form_validation->set_rules('type', $this->lang->line('type'), 'trim|required|xss_clean');
@@ -50,8 +50,8 @@ class Subject extends Admin_Controller
         if (!$this->rbac->hasPrivilege('subject', 'can_view')) {
             access_denied();
         }
-        $data['title']   = 'Subject List';
-        $subject         = $this->subject_model->get($id);
+        $data['title'] = 'Subject List';
+        $subject = $this->subject_model->get($id);
         $data['subject'] = $subject;
         $this->load->view('layout/header', $data);
         $this->load->view('admin/subject/subjectShow', $data);
@@ -162,10 +162,10 @@ class Subject extends Admin_Controller
                                 'is_active' => 'yes'
                             );
                             $this->db->insert('chapters', $chapter_data);
-                    // Also populate subject_chapters table if exists
-                    if ($this->db->table_exists('subject_chapters')) {
-                        $this->db->insert('subject_chapters', $chapter_data);
-                    }
+                            // Also populate subject_chapters table if exists
+                            if ($this->db->table_exists('subject_chapters')) {
+                                $this->db->insert('subject_chapters', $chapter_data);
+                            }
                         }
                     }
                 }
@@ -179,16 +179,16 @@ class Subject extends Admin_Controller
 
     public function getSubjctByClassandSection()
     {
-        $class_id   = $this->input->post('class_id');
+        $class_id = $this->input->post('class_id');
         $section_id = $this->input->post('section_id');
-        $date       = $this->teachersubject_model->getSubjectByClsandSection($class_id, $section_id);
+        $date = $this->teachersubject_model->getSubjectByClsandSection($class_id, $section_id);
         echo json_encode($data);
     }
 
 
-        private function _process_syllabus_ai($file_path, $subject_name, $subject_code)
+    private function _process_syllabus_ai($file_path, $subject_name, $subject_code)
     {
-        $ai_url = 'http://43.205.138.36:8002/api/extract-syllabus';
+        $ai_url = 'http://13.235.134.150:8002/api/extract-syllabus';
         $result = array(
             'syllabus_content' => '',
             'ai_extracted_data' => '',
@@ -202,8 +202,8 @@ class Subject extends Admin_Controller
         // Try AI Developer Service via cURL multipart POST
         if (function_exists('curl_init')) {
             $ch = curl_init();
-            $cfile = function_exists('curl_file_create') 
-                ? curl_file_create($file_path, 'application/pdf', basename($file_path)) 
+            $cfile = function_exists('curl_file_create')
+                ? curl_file_create($file_path, 'application/pdf', basename($file_path))
                 : '@' . realpath($file_path);
 
             $post_fields = array(

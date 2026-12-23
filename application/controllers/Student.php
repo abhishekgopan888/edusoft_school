@@ -8,7 +8,7 @@ class Student extends Admin_Controller
 {
 
     public $sch_setting_detail = array();
-    private $ai_insights_url = 'http://43.205.138.36:8002/api/generate-insights';
+    private $ai_insights_url = 'http://13.235.134.150:8002/api/generate-insights';
 
     public function __construct()
     {
@@ -840,7 +840,7 @@ class Student extends Admin_Controller
                         // Determine base URL (hard‑coded fallback)
                         $base_url = $this->input->get('base_url')
                             ? $this->input->get('base_url')
-                            : ($this->input->post('base_url') ? $this->input->post('base_url') : 'http://43.205.138.36:8000');
+                            : ($this->input->post('base_url') ? $this->input->post('base_url') : 'http://13.235.134.150:8000');
 
                         // Pull student_id and password from the local add‑student response
                         $student_id = $response['data']['student_id'] ?? '';
@@ -1826,7 +1826,7 @@ class Student extends Admin_Controller
         $msg = $this->mailsmsconf->mailsms('student_login_credential', $parent_login_detail);
     }
 
-    private function send_external_student_registration($payload, $base_url = 'http://43.205.138.36:8000', $credentials = null)
+    private function send_external_student_registration($payload, $base_url = 'http://13.235.134.150:8000', $credentials = null)
     {
         $url = rtrim($base_url, '/') . '/api/v1/register-student';
 
@@ -1967,7 +1967,7 @@ class Student extends Admin_Controller
         return array('success' => true, 'message' => '');
     }
 
-    private function send_external_student_update($payload, $base_url = 'http://43.205.138.36:8000')
+    private function send_external_student_update($payload, $base_url = 'http://13.235.134.150:8000')
     {
         if (!function_exists('curl_init')) {
             return array('success' => false, 'message' => 'cURL is not enabled');
@@ -2356,7 +2356,7 @@ class Student extends Admin_Controller
                                     'guardian_name' => !empty($student_data[$i]['guardian_name']) ? $student_data[$i]['guardian_name'] : '',
                                     'guardian_phone' => $guardian_phone,
                                     'link' => 'https://school.onedusoft.in/site/userlogin'
-                                ], 'http://43.205.138.36:8000', [
+                                ], 'http://13.235.134.150:8000', [
                                     'username' => $this->student_login_prefix . $insert_id,
                                     'password' => $user_password,
                                     'admission_no' => $import_adm_no,
@@ -3038,7 +3038,7 @@ class Student extends Admin_Controller
                 $sync_name = trim($this->input->post('firstname') . ' ' . $this->input->post('lastname'));
                 $sync_base_url = $this->input->get('base_url')
                     ? $this->input->get('base_url')
-                    : ($this->input->post('base_url') ? $this->input->post('base_url') : 'http://43.205.138.36:8000');
+                    : ($this->input->post('base_url') ? $this->input->post('base_url') : 'http://13.235.134.150:8000');
 
                 $this->send_external_student_update([
                     'edusoft_student_id' => (string)$id,

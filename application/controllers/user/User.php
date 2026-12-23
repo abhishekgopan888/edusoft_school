@@ -10,7 +10,7 @@ class User extends Student_Controller
     public $school_setting;
     public $setting;
     public $payment_method;
-    private $ai_insights_url = 'http://43.205.138.36:8002/api/generate-insights';
+    private $ai_insights_url = 'http://13.235.134.150:8002/api/generate-insights';
 
     public function __construct()
     {
