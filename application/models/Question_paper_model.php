@@ -12,6 +12,52 @@ class Question_paper_model extends MY_Model
     {
         parent::__construct();
         $this->current_session = $this->setting_model->getCurrentSession();
+        $this->ensure_tables_exist();
+    }
+
+    private function ensure_tables_exist()
+    {
+        if (!$this->db->table_exists('generated_question_papers')) {
+            $this->db->query("CREATE TABLE IF NOT EXISTS `generated_question_papers` (
+                `id` int NOT NULL AUTO_INCREMENT,
+                `title` varchar(255) NOT NULL,
+                `session_id` int NOT NULL,
+                `center_id` int DEFAULT NULL,
+                `class_id` int NOT NULL,
+                `section_id` int DEFAULT NULL,
+                `subject_id` int NOT NULL,
+                `chapter_ids` text,
+                `total_marks` int DEFAULT '100',
+                `duration_minutes` int DEFAULT '60',
+                `instructions` text,
+                `ai_suggestions` text,
+                `ai_endpoint_used` text,
+                `created_by` int NOT NULL,
+                `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                PRIMARY KEY (`id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;");
+        }
+
+        if (!$this->db->table_exists('generated_question_paper_items')) {
+            $this->db->query("CREATE TABLE IF NOT EXISTS `generated_question_paper_items` (
+                `id` int NOT NULL AUTO_INCREMENT,
+                `question_paper_id` int NOT NULL,
+                `question_no` int NOT NULL,
+                `chapter_name` varchar(255) DEFAULT NULL,
+                `question_type` varchar(50) DEFAULT 'Descriptive',
+                `question_text` text NOT NULL,
+                `options_json` text,
+                `marks` decimal(5,2) DEFAULT '1.00',
+                `answer_key` text,
+                `explanation` text,
+                `step_marking_json` text,
+                `difficulty` varchar(50) DEFAULT NULL,
+                `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (`id`),
+                KEY `fk_qp_items` (`question_paper_id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;");
+        }
     }
 
     public function get($id = null)

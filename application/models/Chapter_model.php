@@ -12,6 +12,29 @@ class Chapter_model extends MY_Model
     {
         parent::__construct();
         $this->current_session = $this->setting_model->getCurrentSession();
+        $this->ensure_table_exists();
+    }
+
+    private function ensure_table_exists()
+    {
+        if (!$this->db->table_exists('chapters')) {
+            $this->db->query("CREATE TABLE IF NOT EXISTS `chapters` (
+                `id` int NOT NULL AUTO_INCREMENT,
+                `session_id` int NOT NULL,
+                `class_id` int NOT NULL,
+                `section_id` int DEFAULT NULL,
+                `subject_group_subject_id` int DEFAULT NULL,
+                `subject_id` int NOT NULL,
+                `chapter_no` varchar(50) DEFAULT NULL,
+                `chapter_name` varchar(255) NOT NULL,
+                `description` text,
+                `is_active` varchar(10) DEFAULT 'yes',
+                `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                PRIMARY KEY (`id`),
+                KEY `idx_class_subject` (`class_id`,`subject_id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;");
+        }
     }
 
     public function get($id = null)
