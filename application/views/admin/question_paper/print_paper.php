@@ -143,14 +143,18 @@ $general_header = $this->setting_model->get_general_purpose_header();
         }
 
         .school-header-banner {
+            width: 100%;
             text-align: center;
-            margin-bottom: 10px;
+            margin: 0 0 12px 0;
         }
 
         .school-header-img {
+            width: 100%;
             max-width: 100%;
             height: auto;
-            max-height: 105px;
+            max-height: 180px;
+            display: block;
+            margin: 0 auto;
             object-fit: contain;
         }
 

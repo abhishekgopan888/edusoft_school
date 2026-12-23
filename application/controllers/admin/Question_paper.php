@@ -7,6 +7,8 @@ if (!defined('BASEPATH')) {
 class Question_paper extends Admin_Controller
 {
     private $ai_api_url = 'http://13.235.134.150:8002/api/generate-questions';
+    private $ai_eval_url = 'http://13.235.134.150:8002/api/evaluate-papers';
+    private $ai_eval_list_url = 'http://13.235.134.150:8002/api/evaluations';
     private $last_api_error = '';
 
     public function __construct()
@@ -384,5 +386,177 @@ class Question_paper extends Admin_Controller
         $this->question_paper_model->delete($id);
         $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">' . $this->lang->line('delete_message') . '</div>');
         redirect('admin/question_paper');
+    }
+
+    public function get_students_by_class()
+    {
+        header('Content-Type: application/json');
+        $class_id = (int) $this->input->post('class_id');
+        $section_id = (int) $this->input->post('section_id');
+        if ($class_id <= 0) {
+            echo json_encode(array());
+            return;
+        }
+
+        $current_session = $this->setting_model->getCurrentSession();
+        $this->db->select('students.id, students.admission_no, students.firstname, students.middlename, students.lastname, students.roll_no');
+        $this->db->from('students');
+        $this->db->join('student_session', 'student_session.student_id = students.id');
+        $this->db->where('student_session.session_id', $current_session);
+        $this->db->where('student_session.class_id', $class_id);
+        if ($section_id > 0) {
+            $this->db->where('student_session.section_id', $section_id);
+        }
+        $this->db->where('students.is_active', 'yes');
+        $this->db->order_by('students.firstname', 'ASC');
+        echo json_encode($this->db->get()->result_array());
+    }
+
+    public function evaluate_paper()
+    {
+        header('Content-Type: application/json');
+        @set_time_limit(180);
+
+        $paper_id = (int) $this->input->post('question_paper_id');
+        $student_id = (int) $this->input->post('student_id');
+
+        if ($paper_id <= 0) {
+            echo json_encode(array('status' => 'fail', 'message' => 'Please select a Question Paper.'));
+            return;
+        }
+
+        if ($student_id <= 0) {
+            echo json_encode(array('status' => 'fail', 'message' => 'Please select a Student.'));
+            return;
+        }
+
+        if (!isset($_FILES['answer_sheet']) || empty($_FILES['answer_sheet']['name'])) {
+            echo json_encode(array('status' => 'fail', 'message' => 'Please upload a student answer sheet image or PDF.'));
+            return;
+        }
+
+        if ($_FILES['answer_sheet']['error'] !== UPLOAD_ERR_OK) {
+            echo json_encode(array('status' => 'fail', 'message' => 'Upload failed (PHP error code: ' . (int) $_FILES['answer_sheet']['error'] . '). Server upload_max_filesize: ' . ini_get('upload_max_filesize')));
+            return;
+        }
+
+        $ext = strtolower(pathinfo($_FILES['answer_sheet']['name'], PATHINFO_EXTENSION));
+        $allowed = array('jpg', 'jpeg', 'png', 'webp', 'pdf');
+        if (!in_array($ext, $allowed, true)) {
+            echo json_encode(array('status' => 'fail', 'message' => 'Invalid file type. Allowed: JPG, JPEG, PNG, WEBP, PDF.'));
+            return;
+        }
+
+        $paper = $this->question_paper_model->get($paper_id);
+        if (!$paper || empty($paper->questions)) {
+            echo json_encode(array('status' => 'fail', 'message' => 'Selected Question Paper has no questions saved.'));
+            return;
+        }
+
+        $student = $this->db->select('id, admission_no, firstname, middlename, lastname')->from('students')->where('id', $student_id)->get()->row();
+        $student_name = $student ? trim(preg_replace('/\s+/', ' ', $student->firstname . ' ' . $student->middlename . ' ' . $student->lastname)) : ('Student #' . $student_id);
+
+        $upload_dir = FCPATH . 'uploads/answer_sheets/';
+        if (!is_dir($upload_dir)) {
+            mkdir($upload_dir, 0755, true);
+        }
+        $safe_name = 'ans_' . $paper_id . '_' . $student_id . '_' . time() . '.' . $ext;
+        $target_path = $upload_dir . $safe_name;
+        if (!move_uploaded_file($_FILES['answer_sheet']['tmp_name'], $target_path)) {
+            echo json_encode(array('status' => 'fail', 'message' => 'Failed to save answer sheet file on server.'));
+            return;
+        }
+
+        $qp_list = array();
+        $ak_list = array();
+        foreach ($paper->questions as $q) {
+            $opts = !empty($q->options_json) ? json_decode($q->options_json, true) : array();
+            $steps = !empty($q->step_marking_json) ? json_decode($q->step_marking_json, true) : array();
+            $qp_list[] = array(
+                'id' => (int) $q->question_no,
+                'question' => (string) $q->question_text,
+                'type' => (string) $q->question_type,
+                'marks' => (float) $q->marks,
+                'options' => is_array($opts) ? $opts : array(),
+                'correct_answer' => (string) $q->answer_key,
+                'step_marking' => is_array($steps) ? $steps : array(),
+            );
+            $ak_list[] = array(
+                'id' => (int) $q->question_no,
+                'answer' => (string) $q->answer_key,
+                'marks' => (float) $q->marks,
+                'step_marking' => is_array($steps) ? $steps : array(),
+            );
+        }
+
+        $mime = function_exists('mime_content_type') ? mime_content_type($target_path) : ($ext === 'pdf' ? 'application/pdf' : 'image/jpeg');
+        $cfile = function_exists('curl_file_create')
+            ? curl_file_create($target_path, $mime, basename($target_path))
+            : '@' . realpath($target_path);
+
+        $post_fields = array(
+            'question_paper' => json_encode($qp_list),
+            'answer_key' => json_encode($ak_list),
+            'student_answer_sheet' => $cfile,
+            'answer_sheet' => $cfile,
+            'student_id' => (string) $student_id,
+            'student_name' => $student_name,
+            'admission_no' => $student ? (string) $student->admission_no : '',
+            'class_name' => (string) $paper->class_name,
+            'subject_name' => (string) $paper->subject_name,
+            'paper_title' => (string) $paper->title,
+        );
+
+        $ch = curl_init($this->ai_eval_url);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $post_fields);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 120);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 15);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+
+        $response_body = curl_exec($ch);
+        $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curl_error = curl_error($ch);
+        curl_close($ch);
+
+        if ($http_code >= 200 && $http_code < 300 && !empty($response_body)) {
+            $decoded = json_decode($response_body, true);
+            if (is_array($decoded)) {
+                echo json_encode(array(
+                    'status' => 'success',
+                    'student_name' => $student_name,
+                    'paper_title' => $paper->title,
+                    'answer_sheet_url' => base_url('uploads/answer_sheets/' . $safe_name),
+                    'evaluation' => $decoded,
+                ));
+                return;
+            }
+        }
+
+        $snippet = !empty($response_body) ? substr($response_body, 0, 300) : '';
+        echo json_encode(array(
+            'status' => 'fail',
+            'message' => 'AI Evaluation failed (HTTP ' . $http_code . ($curl_error ? ' | ' . $curl_error : '') . ($snippet ? ' | ' . $snippet : '') . ').',
+        ));
+    }
+
+    public function list_evaluations()
+    {
+        header('Content-Type: application/json');
+        $ch = curl_init($this->ai_eval_list_url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 15);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 8);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        $body = curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($code >= 200 && $code < 300 && !empty($body)) {
+            echo $body;
+        } else {
+            echo json_encode(array('status' => 'error', 'data' => array(), 'count' => 0));
+        }
     }
 }

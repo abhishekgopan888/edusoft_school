@@ -12,6 +12,7 @@
                     <ul class="nav nav-tabs">
                         <li class="active"><a href="#tab_generate" data-toggle="tab"><i class="fa fa-magic text-aqua"></i> <?php echo $this->lang->line('question_paper_generator'); ?></a></li>
                         <li><a href="#tab_list" data-toggle="tab"><i class="fa fa-list text-purple"></i> <?php echo $this->lang->line('question_paper_list'); ?> (<?php echo count($question_papers); ?>)</a></li>
+                        <li><a href="#tab_evaluate" data-toggle="tab"><i class="fa fa-check-square-o text-green"></i> Evaluate Papers (AI OCR &amp; Marks)</a></li>
                     </ul>
 
                     <div class="tab-content">
@@ -222,6 +223,93 @@
                                         } ?>
                                     </tbody>
                                 </table>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: AI PAPER EVALUATION -->
+                        <div class="tab-pane" id="tab_evaluate">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="box box-success box-solid">
+                                        <div class="box-header with-border">
+                                            <h3 class="box-title"><i class="fa fa-upload"></i> Upload Student Answer Sheet</h3>
+                                        </div>
+                                        <form id="form_evaluate_paper" enctype="multipart/form-data">
+                                            <div class="box-body">
+                                                <div class="form-group">
+                                                    <label>Question Paper <small class="req">*</small></label>
+                                                    <select id="eval_paper_id" name="question_paper_id" class="form-control" required>
+                                                        <option value="">Select Question Paper</option>
+                                                        <?php if (!empty($question_papers)) {
+                                                            foreach ($question_papers as $qp) { ?>
+                                                                <option value="<?php echo $qp->id; ?>" data-class-id="<?php echo $qp->class_id; ?>" data-section-id="<?php echo $qp->section_id; ?>">
+                                                                    <?php echo htmlspecialchars($qp->title . ' (' . $qp->class_name . ' - ' . $qp->subject_name . ', ' . $qp->total_marks . ' Marks)'); ?>
+                                                                </option>
+                                                        <?php }
+                                                        } ?>
+                                                    </select>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label>Class <small class="req">*</small></label>
+                                                    <select id="eval_class_id" class="form-control">
+                                                        <option value="">Select Class</option>
+                                                        <?php foreach ($classlist as $class) { ?>
+                                                            <option value="<?php echo $class['id']; ?>"><?php echo $class['class']; ?></option>
+                                                        <?php } ?>
+                                                    </select>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label>Section</label>
+                                                    <select id="eval_section_id" class="form-control">
+                                                        <option value="">All Sections</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label>Student <small class="req">*</small></label>
+                                                    <select id="eval_student_id" name="student_id" class="form-control" required>
+                                                        <option value="">Select Class first...</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label>Answer Sheet Image / PDF <small class="req">*</small></label>
+                                                    <input type="file" id="eval_answer_sheet" name="answer_sheet" class="form-control" accept=".jpg,.jpeg,.png,.webp,.pdf" required>
+                                                    <small class="text-muted">Upload handwritten/scanned answer sheet (JPG, PNG, WEBP, PDF).</small>
+                                                </div>
+
+                                                <button type="submit" id="btn_evaluate_submit" class="btn btn-success btn-block btn-lg" style="margin-top: 10px;">
+                                                    <i class="fa fa-magic"></i> Evaluate &amp; Extract Marks
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-8">
+                                    <div class="box box-default box-solid">
+                                        <div class="box-header with-border">
+                                            <h3 class="box-title"><i class="fa fa-bar-chart"></i> AI Evaluation Result &amp; Marks</h3>
+                                        </div>
+                                        <div class="box-body" style="min-height: 260px;">
+                                            <div id="eval_loading" style="display:none; text-align:center; padding: 50px 20px;">
+                                                <i class="fa fa-spinner fa-spin fa-3x text-green"></i>
+                                                <h4 style="margin-top:15px;">AI is reading the answer sheet &amp; grading marks...</h4>
+                                                <p class="text-muted">Please wait (OCR + grading may take 15–45 seconds).</p>
+                                            </div>
+
+                                            <div id="eval_empty" style="text-align:center; padding: 55px 20px; color:#999;">
+                                                <i class="fa fa-file-image-o fa-4x" style="opacity:0.3;"></i>
+                                                <h4>No Evaluation Yet</h4>
+                                                <p>Select a Question Paper, choose a Student, upload the answer sheet image/PDF, and click <strong>"Evaluate &amp; Extract Marks"</strong>.</p>
+                                            </div>
+
+                                            <div id="eval_result_container" style="display:none;"></div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -843,4 +931,136 @@
         $('#questions_rendered_list').html(html);
         $('#save_total_marks').val(total_marks_calc);
     }
+
+    // --- AI Paper Evaluation Handlers ---
+    $(document).on('change', '#eval_paper_id', function () {
+        var opt = $(this).find('option:selected');
+        var cid = opt.data('class-id');
+        var sid = opt.data('section-id') || '';
+        if (cid) {
+            $('#eval_class_id').val(cid);
+            loadEvalSections(cid, sid);
+            loadEvalStudents(cid, sid);
+        }
+    });
+
+    $(document).on('change', '#eval_class_id', function () {
+        var cid = $(this).val();
+        loadEvalSections(cid, '');
+        loadEvalStudents(cid, '');
+    });
+
+    $(document).on('change', '#eval_section_id', function () {
+        loadEvalStudents($('#eval_class_id').val(), $(this).val());
+    });
+
+    function loadEvalSections(class_id, selected_section) {
+        $('#eval_section_id').html('<option value="">All Sections</option>');
+        if (!class_id) return;
+        $.ajax({
+            type: 'GET',
+            url: base_url + 'sections/getByClass',
+            data: { class_id: class_id },
+            dataType: 'json',
+            success: function (data) {
+                var html = '<option value="">All Sections</option>';
+                $.each(data || [], function (i, s) {
+                    var sel = (selected_section && String(selected_section) === String(s.id)) ? 'selected' : '';
+                    html += '<option value="' + s.id + '" ' + sel + '>' + s.section + '</option>';
+                });
+                $('#eval_section_id').html(html);
+            }
+        });
+    }
+
+    function loadEvalStudents(class_id, section_id) {
+        if (!class_id) {
+            $('#eval_student_id').html('<option value="">Select Class first...</option>');
+            return;
+        }
+        $('#eval_student_id').html('<option value="">Loading students...</option>');
+        $.ajax({
+            type: 'POST',
+            url: base_url + 'admin/question_paper/get_students_by_class',
+            data: { class_id: class_id, section_id: section_id },
+            dataType: 'json',
+            success: function (students) {
+                if (students && students.length > 0) {
+                    var html = '<option value="">Select Student</option>';
+                    $.each(students, function (i, st) {
+                        var name = $.trim([st.firstname, st.middlename, st.lastname].filter(Boolean).join(' '));
+                        var meta = st.admission_no ? ' (' + st.admission_no + ')' : '';
+                        html += '<option value="' + st.id + '">' + name + meta + '</option>';
+                    });
+                    $('#eval_student_id').html(html);
+                } else {
+                    $('#eval_student_id').html('<option value="">No active students found</option>');
+                }
+            }
+        });
+    }
+
+    $(document).on('submit', '#form_evaluate_paper', function (e) {
+        e.preventDefault();
+        var fd = new FormData(this);
+        var btn = $('#btn_evaluate_submit');
+
+        $('#eval_empty').hide();
+        $('#eval_result_container').hide();
+        $('#eval_loading').show();
+        btn.prop('disabled', true);
+
+        $.ajax({
+            url: base_url + 'admin/question_paper/evaluate_paper',
+            type: 'POST',
+            data: fd,
+            contentType: false,
+            processData: false,
+            dataType: 'json',
+            success: function (res) {
+                $('#eval_loading').hide();
+                btn.prop('disabled', false);
+
+                if (res.status === 'success' && res.evaluation) {
+                    var ev = res.evaluation.data || res.evaluation;
+                    var obtained = ev.total_marks_obtained !== undefined ? ev.total_marks_obtained : (ev.marks_obtained !== undefined ? ev.marks_obtained : (ev.score !== undefined ? ev.score : '-'));
+                    var total = ev.total_marks !== undefined ? ev.total_marks : (ev.max_marks !== undefined ? ev.max_marks : '-');
+                    var pct = ev.percentage !== undefined ? ev.percentage + '%' : '';
+                    var grade = ev.grade ? ' | Grade: <strong>' + ev.grade + '</strong>' : '';
+
+                    var html = '<div class="alert alert-success" style="margin-bottom:15px;">';
+                    html += '<h4 style="margin:0 0 6px 0;"><i class="fa fa-check-circle"></i> ' + $('<div>').text(res.student_name).html() + ' &mdash; ' + $('<div>').text(res.paper_title).html() + '</h4>';
+                    html += '<div style="font-size:15px;"><strong>Total Marks: ' + obtained + ' / ' + total + '</strong>' + (pct ? ' (' + pct + ')' : '') + grade + '</div>';
+                    html += '</div>';
+
+                    var items = ev.questions || ev.evaluations || ev.results || ev.question_wise_results || [];
+                    if ($.isArray(items) && items.length > 0) {
+                        html += '<div class="table-responsive"><table class="table table-bordered table-striped">';
+                        html += '<thead><tr><th>Q#</th><th>Recognized Student Answer</th><th>Marks</th><th>Feedback / Remarks</th></tr></thead><tbody>';
+                        $.each(items, function (idx, item) {
+                            var qn = item.question_no || item.id || (idx + 1);
+                            var ans = item.student_answer || item.extracted_answer || item.recognized_text || item.answer || '-';
+                            var mk = (item.marks_awarded !== undefined ? item.marks_awarded : (item.marks_obtained !== undefined ? item.marks_obtained : (item.score !== undefined ? item.score : '-'))) + (item.max_marks !== undefined ? ' / ' + item.max_marks : (item.marks !== undefined ? ' / ' + item.marks : ''));
+                            var fb = item.feedback || item.remarks || item.explanation || '-';
+                            html += '<tr><td><strong>Q' + qn + '</strong></td><td>' + $('<div>').text(ans).html() + '</td><td><span class="badge bg-green">' + mk + '</span></td><td>' + $('<div>').text(fb).html() + '</td></tr>';
+                        });
+                        html += '</tbody></table></div>';
+                    } else {
+                        html += '<pre style="max-height:300px; overflow:auto; background:#f8f9fa; padding:10px; border-radius:4px;">' + $('<div>').text(JSON.stringify(ev, null, 2)).html() + '</pre>';
+                    }
+
+                    $('#eval_result_container').html(html).show();
+                } else {
+                    $('#eval_empty').show();
+                    alert(res.message || 'Evaluation failed. Please check the uploaded file and AI server.');
+                }
+            },
+            error: function () {
+                $('#eval_loading').hide();
+                btn.prop('disabled', false);
+                $('#eval_empty').show();
+                alert('Error connecting to server during AI evaluation.');
+            }
+        });
+    });
 </script>
