@@ -222,6 +222,63 @@ class Sidebarmenu_model extends MY_Model
             });
         }
 
+        // Ensure Question Paper Builder and Chapters appear even if missing in live DB
+        if ($menu_id == 11) {
+            $has_qp = false;
+            foreach ($result as $item) {
+                if ($item->lang_key === 'generate_question_paper' || $item->url === 'admin/question_paper') {
+                    $has_qp = true;
+                    break;
+                }
+            }
+            if (!$has_qp) {
+                $result[] = (object) array(
+                    'id' => 0,
+                    'sidebar_menu_id' => 11,
+                    'menu' => 'question_generator',
+                    'key' => null,
+                    'lang_key' => 'generate_question_paper',
+                    'url' => 'admin/question_paper',
+                    'level' => 10,
+                    'access_permissions' => "('question_paper', 'can_view') || ('exam_group', 'can_view')",
+                    'permission_group_id' => null,
+                    'activate_controller' => 'question_paper',
+                    'activate_methods' => 'index,create,print_paper',
+                    'addon_permission' => '',
+                    'is_active' => 1,
+                    'permission_group_name' => null,
+                    'short_code' => null,
+                );
+            }
+        } elseif ($menu_id == 14) {
+            $has_ch = false;
+            foreach ($result as $item) {
+                if ($item->lang_key === 'chapters' || $item->url === 'admin/chapter') {
+                    $has_ch = true;
+                    break;
+                }
+            }
+            if (!$has_ch) {
+                $result[] = (object) array(
+                    'id' => 0,
+                    'sidebar_menu_id' => 14,
+                    'menu' => 'chapters',
+                    'key' => null,
+                    'lang_key' => 'chapters',
+                    'url' => 'admin/chapter',
+                    'level' => 6,
+                    'access_permissions' => "('chapter', 'can_view') || ('subject_group', 'can_view')",
+                    'permission_group_id' => null,
+                    'activate_controller' => 'chapter',
+                    'activate_methods' => 'index,edit',
+                    'addon_permission' => '',
+                    'is_active' => 1,
+                    'permission_group_name' => null,
+                    'short_code' => null,
+                );
+            }
+        }
+
         return $result;
     }
 
