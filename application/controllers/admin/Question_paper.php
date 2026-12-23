@@ -38,6 +38,7 @@ class Question_paper extends Admin_Controller
         $section_id = $this->input->post('section_id');
         $subject_id = $this->input->post('subject_id');
         $chapter_ids = $this->input->post('chapter_ids');
+        $topics = $this->input->post('topics');
         $question_count = intval($this->input->post('question_count'));
         $difficulty = $this->input->post('difficulty');
         $question_types = $this->input->post('question_types');
@@ -73,10 +74,21 @@ class Question_paper extends Admin_Controller
             }
         }
 
+        $topics_clean = array();
+        if (!empty($topics) && is_array($topics)) {
+            $topics_clean = array_values(array_filter(array_map('trim', $topics)));
+        }
+
+        if (!empty($topics_clean)) {
+            $topics_note = 'Focus specifically on these topics: ' . implode(', ', $topics_clean);
+            $suggestions = !empty($suggestions) ? ($suggestions . "\n" . $topics_note) : $topics_note;
+        }
+
         $payload = array(
             'class_name' => $class_name,
             'subject_name' => $subject_name,
             'chapters' => $chapter_names,
+            'topics' => $topics_clean,
             'question_count' => $question_count,
             'difficulty' => !empty($difficulty) ? $difficulty : 'Medium',
             'question_types' => !empty($question_types) ? $question_types : array('MCQ', 'Short', 'Long'),

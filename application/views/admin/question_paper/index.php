@@ -61,6 +61,16 @@
                                                 </div>
                                             </div>
 
+                                            <div class="form-group">
+                                                <label class="d-flex justify-content-between">
+                                                    <span>Select Topics <small class="text-muted">(Optional)</small></span>
+                                                    <a href="javascript:void(0);" id="btn_toggle_all_topics" style="font-size:11px; float:right;">Select All</a>
+                                                </label>
+                                                <div id="topics_container" style="max-height: 140px; overflow-y: auto; border: 1px solid #d2d6de; padding: 8px; border-radius: 4px; background: #fafafa;">
+                                                    <p class="text-muted" style="margin:0; font-size:12px;">Select chapter(s) to view &amp; pick topics...</p>
+                                                </div>
+                                            </div>
+
                                             <hr style="margin: 10px 0;">
 
                                             <div class="row">
@@ -243,6 +253,7 @@
     var base_url = '<?php echo base_url(); ?>';
     var current_generated_questions = [];
     var current_viewed_paper_id = null;
+    var loaded_chapters_data = [];
 
     $(document).ready(function () {
         // Class change -> load sections and chapters
@@ -265,6 +276,22 @@
                 if (!$(this).prop('checked')) allChecked = false;
             });
             checkboxes.prop('checked', !allChecked);
+            renderTopicsFromSelectedChapters();
+        });
+
+        // Toggle select all topics
+        $('#btn_toggle_all_topics').on('click', function () {
+            var checkboxes = $('#topics_container input[type="checkbox"]');
+            var allChecked = true;
+            checkboxes.each(function () {
+                if (!$(this).prop('checked')) allChecked = false;
+            });
+            checkboxes.prop('checked', !allChecked);
+        });
+
+        // Refresh topics whenever chapter selection changes
+        $(document).on('change', '#chapters_container input[type="checkbox"]', function () {
+            renderTopicsFromSelectedChapters();
         });
 
         // Generate / Regenerate All Questions button click
@@ -279,6 +306,11 @@
             var chapter_ids = [];
             $('#chapters_container input[type="checkbox"]:checked').each(function () {
                 chapter_ids.push($(this).val());
+            });
+
+            var selected_topics = [];
+            $('#topics_container input[type="checkbox"]:checked').each(function () {
+                selected_topics.push($(this).val());
             });
 
             if (!class_id || !subject_id) {
@@ -305,6 +337,7 @@
                     section_id: section_id,
                     subject_id: subject_id,
                     chapter_ids: chapter_ids,
+                    topics: selected_topics,
                     question_count: count,
                     difficulty: difficulty,
                     suggestions: suggestions
@@ -487,6 +520,11 @@
             var chapter_ids = [];
             $('#chapters_container input[type="checkbox"]:checked').each(function () {
                 chapter_ids.push($(this).val());
+            });
+
+            var selected_topics = [];
+            $('#topics_container input[type="checkbox"]:checked').each(function () {
+                selected_topics.push($(this).val());
             });
 
             if (!title) {
@@ -674,6 +712,7 @@
             },
             dataType: "json",
             success: function (data) {
+                loaded_chapters_data = data || [];
                 if (data && data.length > 0) {
                     var html = '';
                     $.each(data, function (i, obj) {
@@ -683,11 +722,46 @@
                         html += '</div>';
                     });
                     $('#chapters_container').html(html);
+                    renderTopicsFromSelectedChapters();
                 } else {
                     $('#chapters_container').html('<p class="text-danger" style="margin:0; font-size:12px;">No chapters found for this selection. You can add chapters under Academics > Chapters.</p>');
+                    $('#topics_container').html('<p class="text-muted" style="margin:0; font-size:12px;">No topics available.</p>');
                 }
             }
         });
+    }
+
+    function renderTopicsFromSelectedChapters() {
+        var selectedIds = [];
+        $('#chapters_container input[type="checkbox"]:checked').each(function () {
+            selectedIds.push(String($(this).val()));
+        });
+
+        var topics = [];
+        $.each(loaded_chapters_data, function (i, ch) {
+            if (selectedIds.indexOf(String(ch.id)) !== -1 && ch.description) {
+                var parts = String(ch.description).split(/[\r\n,;]+/);
+                $.each(parts, function (j, p) {
+                    var t = $.trim(p);
+                    if (t !== '' && topics.indexOf(t) === -1) {
+                        topics.push(t);
+                    }
+                });
+            }
+        });
+
+        if (topics.length > 0) {
+            var html = '';
+            $.each(topics, function (i, t) {
+                var safeVal = $('<div>').text(t).html();
+                html += '<div class="checkbox" style="margin-top:3px; margin-bottom:3px;">';
+                html += '<label><input type="checkbox" name="topics[]" value="' + safeVal + '" checked> ' + safeVal + '</label>';
+                html += '</div>';
+            });
+            $('#topics_container').html(html);
+        } else {
+            $('#topics_container').html('<p class="text-muted" style="margin:0; font-size:12px;">No topics listed in the selected chapter(s). You can add comma-separated topics in chapter description or upload a syllabus PDF.</p>');
+        }
     }
 
     function renderQuestionsPreview(questions) {

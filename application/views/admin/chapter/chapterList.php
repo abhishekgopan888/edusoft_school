@@ -72,6 +72,56 @@
                         </div>
                     </form>
                 </div>
+
+                <!-- Bulk PDF Upload (AI Auto-Extraction) -->
+                <div class="box box-primary" style="margin-top:15px;">
+                    <div class="box-header with-border">
+                        <h3 class="box-title"><i class="fa fa-file-pdf-o text-danger"></i> Bulk Upload PDF (AI Chapters)</h3>
+                    </div>
+                    <form id="bulk_pdf_form" action="<?php echo site_url('admin/chapter/bulk_upload_pdf') ?>" method="post" enctype="multipart/form-data" accept-charset="utf-8">
+                        <div class="box-body">
+                            <?php echo $this->customlib->getCSRF(); ?>
+
+                            <div class="form-group">
+                                <label for="bulk_class_id"><?php echo $this->lang->line('class'); ?></label> <small class="req">*</small>
+                                <select id="bulk_class_id" name="bulk_class_id" class="form-control" required>
+                                    <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                    <?php foreach ($classlist as $class) { ?>
+                                        <option value="<?php echo $class['id'] ?>"><?php echo $class['class'] ?></option>
+                                    <?php } ?>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bulk_section_id"><?php echo $this->lang->line('section'); ?></label>
+                                <select id="bulk_section_id" name="bulk_section_id" class="form-control">
+                                    <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bulk_subject_id"><?php echo $this->lang->line('subject'); ?></label> <small class="req">*</small>
+                                <select id="bulk_subject_id" name="bulk_subject_id" class="form-control" required>
+                                    <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                    <?php foreach ($subjectlist as $subject) { ?>
+                                        <option value="<?php echo $subject['id'] ?>">
+                                            <?php echo $subject['name'] . ($subject['code'] ? ' (' . $subject['code'] . ')' : ''); ?>
+                                        </option>
+                                    <?php } ?>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="syllabus_pdf"><i class="fa fa-file-pdf-o text-danger"></i> Upload Syllabus / Textbook PDF <small class="text-muted">(AI Auto-Extraction)</small></label>
+                                <input type="file" name="syllabus_pdf" id="syllabus_pdf" class="filestyle form-control" accept=".pdf" required />
+                                <small class="text-info"><i class="fa fa-magic"></i> Upload a PDF syllabus to automatically extract &amp; bulk-add chapters &amp; topics with AI.</small>
+                            </div>
+                        </div>
+                        <div class="box-footer">
+                            <button type="submit" id="btn_bulk_pdf" class="btn btn-primary pull-right" data-loading-text="<i class='fa fa-spinner fa-spin'></i> Extracting..."><i class="fa fa-upload"></i> Upload &amp; Extract Chapters</button>
+                        </div>
+                    </form>
+                </div>
             </div>
 
             <div class="col-md-8">
@@ -142,6 +192,30 @@
         $(document).on('change', '#class_id', function (e) {
             var class_id = $(this).val();
             getSectionByClass(class_id, 0);
+        });
+
+        $(document).on('change', '#bulk_class_id', function () {
+            var class_id = $(this).val();
+            $('#bulk_section_id').html('<option value=""><?php echo $this->lang->line('select'); ?></option>');
+            if (class_id !== "" && class_id !== 0) {
+                $.ajax({
+                    type: "GET",
+                    url: base_url + "sections/getByClass",
+                    data: {'class_id': class_id},
+                    dataType: "json",
+                    success: function (data) {
+                        var options = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
+                        $.each(data, function (i, obj) {
+                            options += "<option value='" + obj.id + "'>" + obj.section + "</option>";
+                        });
+                        $('#bulk_section_id').html(options);
+                    }
+                });
+            }
+        });
+
+        $('#bulk_pdf_form').on('submit', function () {
+            $('#btn_bulk_pdf').button('loading');
         });
     });
 
