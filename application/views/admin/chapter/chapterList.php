@@ -156,7 +156,7 @@
                                                 <td>
                                                     <strong><?php echo $chapter->chapter_name; ?></strong>
                                                     <?php if (!empty($chapter->description)) { ?>
-                                                        <br><small class="text-muted"><?php echo character_limiter($chapter->description, 50); ?></small>
+                                                        <br><small class="text-muted"><?php echo htmlspecialchars(function_exists('mb_strimwidth') ? mb_strimwidth($chapter->description, 0, 50, '...') : (strlen($chapter->description) > 50 ? substr($chapter->description, 0, 47) . '...' : $chapter->description)); ?></small>
                                                     <?php } ?>
                                                 </td>
                                                 <td class="text-right no_print">
