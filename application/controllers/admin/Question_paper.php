@@ -7,6 +7,7 @@ if (!defined('BASEPATH')) {
 class Question_paper extends Admin_Controller
 {
     private $ai_api_url = 'http://13.235.134.150:8002/api/generate-questions';
+    private $last_api_error = '';
 
     public function __construct()
     {
@@ -33,6 +34,7 @@ class Question_paper extends Admin_Controller
     public function generate()
     {
         header('Content-Type: application/json');
+        @set_time_limit(180);
 
         $class_id = $this->input->post('class_id');
         $section_id = $this->input->post('section_id');
@@ -108,7 +110,7 @@ class Question_paper extends Admin_Controller
         } else {
             echo json_encode(array(
                 'status' => 'fail',
-                'message' => 'Failed to generate questions from AI endpoint (' . $this->ai_api_url . '). Please ensure the AI service is online and accessible.',
+                'message' => 'Failed to generate questions from AI endpoint (' . $this->ai_api_url . ').' . (!empty($this->last_api_error) ? ' ' . $this->last_api_error : ' Please ensure the AI service is online and accessible.'),
                 'ai_endpoint' => $this->ai_api_url,
                 'questions' => array()
             ));
@@ -174,8 +176,8 @@ class Question_paper extends Admin_Controller
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
         curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json'));
-        curl_setopt($ch, CURLOPT_TIMEOUT, 25);
-        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 8);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 120);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 15);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 
         $response_body = curl_exec($ch);
@@ -183,6 +185,7 @@ class Question_paper extends Admin_Controller
         $curl_error = curl_error($ch);
         curl_close($ch);
 
+        $this->last_api_error = '';
         $questions = array();
         if ($http_code >= 200 && $http_code < 300 && !empty($response_body)) {
             $decoded = json_decode($response_body, true);
@@ -197,7 +200,11 @@ class Question_paper extends Admin_Controller
                     $questions = $this->_normalize_questions($decoded);
                 }
             }
+            if (empty($questions)) {
+                $this->last_api_error = 'AI returned HTTP ' . $http_code . ' with no parsable questions.';
+            }
         } else {
+            $this->last_api_error = 'HTTP ' . $http_code . ($curl_error ? ' (' . $curl_error . ')' : '');
             log_message('error', 'AI Question Generator connection (URL: ' . $this->ai_api_url . '): HTTP ' . $http_code . ' ' . $curl_error);
         }
 

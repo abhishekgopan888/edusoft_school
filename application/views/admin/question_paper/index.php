@@ -358,7 +358,7 @@
                         $('#save_title').val(class_text + ' ' + sub_text + ' Assessment Paper');
                     } else {
                         $('#empty_placeholder').show();
-                        alert('Could not generate questions. Please verify parameters.');
+                        alert(res.message || 'Could not generate questions. Please verify parameters.');
                     }
                 },
                 error: function () {
