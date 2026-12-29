@@ -425,7 +425,7 @@
             <div class="login-left">
                 <div class="login-card-inner">
                     <div class="brand-logo-wrap">
-                        <img src="<?php echo base_url('uploads/school_content/admin_logo/eduronex_ai_logo.png?v=2'); ?>" alt="EDURONEX AI - The NextGen Robotic ERP" style="width:100%; max-width:310px; height:auto; object-fit:contain;" />
+                        <img src="<?php echo base_url('backend/images/eduronex_ai_logo.png?v=3'); ?>" alt="EDURONEX AI - The NextGen Robotic ERP" style="width:100%; max-width:310px; height:auto; object-fit:contain;" />
                     </div>
 
                     <div class="login-badge">
