@@ -344,11 +344,6 @@
     var loaded_chapters_data = [];
 
     $(document).ready(function () {
-        // Open Evaluate tab directly when linked from sidebar (?tab=evaluate)
-        if (window.location.search.indexOf('tab=evaluate') !== -1 || window.location.hash === '#tab_evaluate') {
-            $('.nav-tabs a[href="#tab_evaluate"]').tab('show');
-        }
-
         // Class change -> load sections and chapters
         $('#gen_class_id').on('change', function () {
             var class_id = $(this).val();
