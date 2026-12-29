@@ -111,7 +111,7 @@
     $this->load->view('layout/theme-color');
     ?>	 
 		
-        <link href="<?php echo $this->customlib->getBaseUrl(); ?>uploads/school_content/admin_small_logo/<?php echo $this->setting_model->getAdminsmalllogo();?>" rel="shortcut icon" type="image/x-icon">
+        <link href="<?php echo $this->customlib->getBaseUrl(); ?>backend/images/eduronex_ai_favicon.png?v=2" rel="shortcut icon" type="image/png">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/bootstrap/css/bootstrap.min.css">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/dist/css/jquery.mCustomScrollbar.min.css">
        <?php
