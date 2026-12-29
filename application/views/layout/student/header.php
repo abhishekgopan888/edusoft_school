@@ -220,9 +220,9 @@ if ($role == 'guest') {
 }?>
                 <a href="<?php echo base_url(); ?><?php echo $function; ?>" class="logo">
                 
-                    <span class="logo-mini"><img src=" <?php echo base_url('uploads/school_content/admin_small_logo/'. $this->setting_model->getAdminsmalllogo());?>" alt="<?php echo $this->customlib->getAppName() ?>" /></span>
+                    <span class="logo-mini"><img src="<?php echo base_url('uploads/school_content/admin_small_logo/eduronex_ai_logo.png?v=2'); ?>" alt="EDURONEX AI" style="max-width:44px; max-height:36px; height:auto; object-fit:contain;" /></span>
                     
-                    <span class="logo-lg"><img src="<?php echo base_url('uploads/school_content/admin_logo/'.$this->setting_model->getAdminlogo());?>" alt="<?php echo $this->customlib->getAppName() ?>" /></span> 
+                    <span class="logo-lg"><img src="<?php echo base_url('uploads/school_content/admin_logo/eduronex_ai_logo.png?v=2'); ?>" alt="EDURONEX AI - The NextGen Robotic ERP" style="width:100%; max-width:215px; max-height:50px; height:auto; object-fit:contain;" /></span> 
                     
                 </a>
                 <nav class="navbar navbar-static-top" role="navigation">

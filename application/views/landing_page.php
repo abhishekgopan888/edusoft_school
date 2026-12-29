@@ -1,14 +1,14 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-$school_name   = !empty($sch_setting->name) ? $sch_setting->name : 'EduSoft Public School';
+$school_name   = !empty($sch_setting->name) ? $sch_setting->name : 'EDURONEX AI';
 $school_email  = !empty($sch_setting->email) ? $sch_setting->email : '';
 $school_phone  = !empty($sch_setting->phone) ? $sch_setting->phone : '';
 $school_addr   = !empty($sch_setting->address) ? $sch_setting->address : '';
-$admin_logo    = $this->setting_model->getAdminlogo();
-$small_logo    = $this->setting_model->getAdminsmalllogo();
-$logo_url      = !empty($admin_logo) ? base_url('uploads/school_content/admin_logo/' . $admin_logo) : '';
-$favicon_url   = !empty($small_logo) ? base_url('uploads/school_content/admin_small_logo/' . $small_logo) : '';
+$admin_logo    = 'eduronex_ai_logo.png';
+$small_logo    = 'eduronex_ai_logo.png';
+$logo_url      = base_url('uploads/school_content/admin_logo/eduronex_ai_logo.png?v=2');
+$favicon_url   = base_url('uploads/school_content/admin_small_logo/eduronex_ai_logo.png?v=2');
 $is_admin_in   = $this->session->has_userdata('admin');
 $is_student_in = $this->session->has_userdata('student');
 $staff_url     = $is_admin_in ? site_url('admin/admin/dashboard') : site_url('site/login');
