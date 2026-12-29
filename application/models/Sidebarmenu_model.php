@@ -250,6 +250,32 @@ class Sidebarmenu_model extends MY_Model
                     'short_code' => null,
                 );
             }
+            $has_eval = false;
+            foreach ($result as $item) {
+                if ($item->lang_key === 'paper_evaluation' || strpos($item->url, 'tab=evaluate') !== false) {
+                    $has_eval = true;
+                    break;
+                }
+            }
+            if (!$has_eval) {
+                $result[] = (object) array(
+                    'id' => 0,
+                    'sidebar_menu_id' => 11,
+                    'menu' => 'paper_evaluation',
+                    'key' => null,
+                    'lang_key' => 'paper_evaluation',
+                    'url' => 'admin/question_paper?tab=evaluate',
+                    'level' => 11,
+                    'access_permissions' => "('question_paper', 'can_view') || ('exam_group', 'can_view')",
+                    'permission_group_id' => null,
+                    'activate_controller' => 'question_paper',
+                    'activate_methods' => 'evaluate_paper',
+                    'addon_permission' => '',
+                    'is_active' => 1,
+                    'permission_group_name' => null,
+                    'short_code' => null,
+                );
+            }
         } elseif ($menu_id == 14) {
             $has_ch = false;
             foreach ($result as $item) {

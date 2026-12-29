@@ -276,7 +276,7 @@
 
                                                 <div class="form-group">
                                                     <label>Answer Sheet Image / PDF <small class="req">*</small></label>
-                                                    <input type="file" id="eval_answer_sheet" name="answer_sheet" class="form-control" accept=".jpg,.jpeg,.png,.webp,.pdf" required>
+                                                    <input type="file" id="eval_answer_sheet" name="answer_sheet" class="form-control" accept=".jpg,.jpeg,.png,.webp,.pdf" required style="display:block; opacity:1; position:static; width:100%; height:auto; padding:8px; border:1px dashed #6c5ce7; border-radius:6px; background:#faf9ff;">
                                                     <small class="text-muted">Upload handwritten/scanned answer sheet (JPG, PNG, WEBP, PDF).</small>
                                                 </div>
 
@@ -344,6 +344,11 @@
     var loaded_chapters_data = [];
 
     $(document).ready(function () {
+        // Open Evaluate tab directly when linked from sidebar (?tab=evaluate)
+        if (window.location.search.indexOf('tab=evaluate') !== -1 || window.location.hash === '#tab_evaluate') {
+            $('.nav-tabs a[href="#tab_evaluate"]').tab('show');
+        }
+
         // Class change -> load sections and chapters
         $('#gen_class_id').on('change', function () {
             var class_id = $(this).val();
@@ -1023,30 +1028,115 @@
 
                 if (res.status === 'success' && res.evaluation) {
                     var ev = res.evaluation.data || res.evaluation;
-                    var obtained = ev.total_marks_obtained !== undefined ? ev.total_marks_obtained : (ev.marks_obtained !== undefined ? ev.marks_obtained : (ev.score !== undefined ? ev.score : '-'));
-                    var total = ev.total_marks !== undefined ? ev.total_marks : (ev.max_marks !== undefined ? ev.max_marks : '-');
-                    var pct = ev.percentage !== undefined ? ev.percentage + '%' : '';
-                    var grade = ev.grade ? ' | Grade: <strong>' + ev.grade + '</strong>' : '';
+                    var stuEv = ($.isArray(ev.students) && ev.students.length > 0) ? ev.students[0] : ev;
 
-                    var html = '<div class="alert alert-success" style="margin-bottom:15px;">';
+                    var obtained = stuEv.total_marks_obtained !== undefined ? stuEv.total_marks_obtained
+                        : (stuEv.marks_obtained !== undefined ? stuEv.marks_obtained
+                        : (stuEv.total_score !== undefined ? stuEv.total_score
+                        : (stuEv.score !== undefined ? stuEv.score
+                        : (ev.average_score !== undefined ? ev.average_score : 0))));
+                    var total = stuEv.total_marks !== undefined ? stuEv.total_marks
+                        : (stuEv.max_marks !== undefined ? stuEv.max_marks
+                        : (ev.max_marks !== undefined ? ev.max_marks : 50));
+                    var pctVal = (parseFloat(total) > 0) ? ((parseFloat(obtained) / parseFloat(total)) * 100).toFixed(1) : '0.0';
+                    var grade = stuEv.grade ? stuEv.grade : '';
+                    var passStatus = stuEv.result || stuEv.pass_status || '';
+                    var overallFb = stuEv.ai_feedback || stuEv.feedback || ev.ai_feedback || '';
+                    var insights = stuEv.ai_insights || ev.ai_insights || null;
+
+                    var html = '';
+
+                    // Header summary with editable total mark
+                    html += '<div class="alert alert-success" style="margin-bottom:15px;">';
+                    html += '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">';
+                    html += '<div>';
                     html += '<h4 style="margin:0 0 6px 0;"><i class="fa fa-check-circle"></i> ' + $('<div>').text(res.student_name).html() + ' &mdash; ' + $('<div>').text(res.paper_title).html() + '</h4>';
-                    html += '<div style="font-size:15px;"><strong>Total Marks: ' + obtained + ' / ' + total + '</strong>' + (pct ? ' (' + pct + ')' : '') + grade + '</div>';
-                    html += '</div>';
+                    html += '<div style="font-size:15px;">';
+                    html += '<strong>Total Marks: </strong>';
+                    html += '<input type="number" step="0.5" min="0" max="' + total + '" id="eval_total_marks_input" value="' + parseFloat(obtained) + '" style="width:80px; color:#222; font-weight:700; padding:2px 6px; border-radius:4px; border:1px solid #aaa; text-align:center;">';
+                    html += ' <strong>/ <span id="eval_max_marks_val">' + total + '</span></strong> ';
+                    html += '(<span id="eval_percentage_val">' + pctVal + '%</span>)';
+                    if (grade) html += ' | Grade: <strong>' + $('<div>').text(grade).html() + '</strong>';
+                    if (passStatus) html += ' <span class="label label-default" style="margin-left:6px;">' + $('<div>').text(passStatus).html() + '</span>';
+                    html += '</div></div>';
+                    if (res.answer_sheet_url) {
+                        html += '<a href="' + res.answer_sheet_url + '" target="_blank" class="btn btn-default btn-sm"><i class="fa fa-external-link"></i> Open Answer Sheet</a>';
+                    }
+                    html += '</div></div>';
 
-                    var items = ev.questions || ev.evaluations || ev.results || ev.question_wise_results || [];
+                    // Uploaded Answer Sheet Preview
+                    if (res.answer_sheet_url) {
+                        var ext = (res.answer_sheet_ext || '').toLowerCase();
+                        html += '<div class="panel panel-default" style="margin-bottom:15px;">';
+                        html += '<div class="panel-heading" style="font-weight:600;"><i class="fa fa-file-text-o text-purple"></i> Uploaded Answer Sheet Preview</div>';
+                        html += '<div class="panel-body" style="padding:10px; text-align:center; background:#f9f9fb;">';
+                        if (ext === 'pdf') {
+                            html += '<iframe src="' + res.answer_sheet_url + '" style="width:100%; height:420px; border:1px solid #ddd; border-radius:4px;"></iframe>';
+                        } else {
+                            html += '<img src="' + res.answer_sheet_url + '" alt="Answer Sheet" style="max-width:100%; max-height:460px; border:1px solid #ddd; border-radius:4px; object-fit:contain;">';
+                        }
+                        html += '</div></div>';
+                    }
+
+                    // Per-question editable marks table
+                    var items = stuEv.question_results || stuEv.question_wise_results || stuEv.questions || stuEv.evaluations || stuEv.results || stuEv.breakdown || [];
                     if ($.isArray(items) && items.length > 0) {
-                        html += '<div class="table-responsive"><table class="table table-bordered table-striped">';
-                        html += '<thead><tr><th>Q#</th><th>Recognized Student Answer</th><th>Marks</th><th>Feedback / Remarks</th></tr></thead><tbody>';
+                        html += '<div class="panel panel-info" style="margin-bottom:15px;">';
+                        html += '<div class="panel-heading" style="font-weight:600;"><i class="fa fa-pencil-square-o"></i> Question-Wise Marks (Editable)</div>';
+                        html += '<div class="table-responsive"><table class="table table-bordered table-striped" style="margin-bottom:0;">';
+                        html += '<thead><tr><th style="width:55px;">Q#</th><th>Recognized Student Answer</th><th style="width:140px;">Marks (Editable)</th><th>AI Feedback / Remarks</th></tr></thead><tbody>';
                         $.each(items, function (idx, item) {
-                            var qn = item.question_no || item.id || (idx + 1);
-                            var ans = item.student_answer || item.extracted_answer || item.recognized_text || item.answer || '-';
-                            var mk = (item.marks_awarded !== undefined ? item.marks_awarded : (item.marks_obtained !== undefined ? item.marks_obtained : (item.score !== undefined ? item.score : '-'))) + (item.max_marks !== undefined ? ' / ' + item.max_marks : (item.marks !== undefined ? ' / ' + item.marks : ''));
-                            var fb = item.feedback || item.remarks || item.explanation || '-';
-                            html += '<tr><td><strong>Q' + qn + '</strong></td><td>' + $('<div>').text(ans).html() + '</td><td><span class="badge bg-green">' + mk + '</span></td><td>' + $('<div>').text(fb).html() + '</td></tr>';
+                            var qn = item.question_no || item.question_id || item.id || (idx + 1);
+                            var ans = item.student_answer || item.extracted_answer || item.recognized_text || item.ocr_text || item.answer || '-';
+                            var awarded = item.marks_awarded !== undefined ? item.marks_awarded
+                                : (item.marks_obtained !== undefined ? item.marks_obtained
+                                : (item.awarded_marks !== undefined ? item.awarded_marks
+                                : (item.score !== undefined ? item.score : 0)));
+                            var maxMk = item.max_marks !== undefined ? item.max_marks : (item.marks !== undefined ? item.marks : '');
+                            var fb = item.feedback || item.remarks || item.reason || item.explanation || '-';
+                            html += '<tr>';
+                            html += '<td><strong>Q' + qn + '</strong></td>';
+                            html += '<td style="font-size:12.5px;">' + $('<div>').text(ans).html() + '</td>';
+                            html += '<td>';
+                            html += '<input type="number" step="0.5" min="0" ' + (maxMk !== '' ? 'max="' + maxMk + '"' : '') + ' class="form-control input-sm eval-q-mark" value="' + parseFloat(awarded) + '" style="width:70px; display:inline-block; text-align:center; font-weight:700;">';
+                            if (maxMk !== '') html += ' <span class="text-muted">/ ' + maxMk + '</span>';
+                            html += '</td>';
+                            html += '<td style="font-size:12.5px;">' + $('<div>').text(fb).html() + '</td>';
+                            html += '</tr>';
                         });
-                        html += '</tbody></table></div>';
-                    } else {
-                        html += '<pre style="max-height:300px; overflow:auto; background:#f8f9fa; padding:10px; border-radius:4px;">' + $('<div>').text(JSON.stringify(ev, null, 2)).html() + '</pre>';
+                        html += '</tbody></table></div></div>';
+                    }
+
+                    // Overall AI Feedback
+                    if (overallFb) {
+                        html += '<div class="panel panel-default" style="margin-bottom:15px;">';
+                        html += '<div class="panel-heading" style="font-weight:600;"><i class="fa fa-commenting-o text-info"></i> AI Feedback</div>';
+                        html += '<div class="panel-body" style="font-size:13.5px;">' + $('<div>').text(overallFb).html() + '</div>';
+                        html += '</div>';
+                    }
+
+                    // AI Insights
+                    if (insights && typeof insights === 'object') {
+                        var insightHtml = '';
+                        $.each(insights, function (k, val) {
+                            if (!val) return;
+                            var label = k.replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+                            if ($.isArray(val) && val.length > 0) {
+                                insightHtml += '<div style="margin-bottom:8px;"><strong>' + $('<div>').text(label).html() + ':</strong><ul style="margin:4px 0 0 18px;">';
+                                $.each(val, function (vi, v) {
+                                    insightHtml += '<li>' + $('<div>').text(typeof v === 'string' ? v : JSON.stringify(v)).html() + '</li>';
+                                });
+                                insightHtml += '</ul></div>';
+                            } else if (typeof val === 'string' && $.trim(val) !== '') {
+                                insightHtml += '<div style="margin-bottom:6px;"><strong>' + $('<div>').text(label).html() + ':</strong> ' + $('<div>').text(val).html() + '</div>';
+                            }
+                        });
+                        if (insightHtml) {
+                            html += '<div class="panel panel-default" style="margin-bottom:10px;">';
+                            html += '<div class="panel-heading" style="font-weight:600;"><i class="fa fa-lightbulb-o text-warning"></i> AI Insights</div>';
+                            html += '<div class="panel-body" style="font-size:13px;">' + insightHtml + '</div>';
+                            html += '</div>';
+                        }
                     }
 
                     $('#eval_result_container').html(html).show();
@@ -1062,5 +1152,25 @@
                 alert('Error connecting to server during AI evaluation.');
             }
         });
+    });
+
+    // Live recalculate total marks & percentage when teacher edits any question mark
+    $(document).on('input', '.eval-q-mark', function () {
+        var sum = 0;
+        $('.eval-q-mark').each(function () {
+            var v = parseFloat($(this).val());
+            if (!isNaN(v)) sum += v;
+        });
+        $('#eval_total_marks_input').val(Math.round(sum * 100) / 100);
+        var maxM = parseFloat($('#eval_max_marks_val').text()) || 0;
+        var pct = maxM > 0 ? ((sum / maxM) * 100).toFixed(1) : '0.0';
+        $('#eval_percentage_val').text(pct + '%');
+    });
+
+    $(document).on('input', '#eval_total_marks_input', function () {
+        var sum = parseFloat($(this).val()) || 0;
+        var maxM = parseFloat($('#eval_max_marks_val').text()) || 0;
+        var pct = maxM > 0 ? ((sum / maxM) * 100).toFixed(1) : '0.0';
+        $('#eval_percentage_val').text(pct + '%');
     });
 </script>

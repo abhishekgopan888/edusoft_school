@@ -127,7 +127,8 @@ $general_header = $this->setting_model->get_general_purpose_header();
         }
 
         .paper-container {
-            max-width: 920px;
+            max-width: 1100px;
+            width: 96%;
             margin: 0 auto;
             background: #ffffff;
             padding: 35px 45px;
@@ -150,12 +151,9 @@ $general_header = $this->setting_model->get_general_purpose_header();
 
         .school-header-img {
             width: 100%;
-            max-width: 100%;
             height: auto;
-            max-height: 180px;
             display: block;
             margin: 0 auto;
-            object-fit: contain;
         }
 
         .school-branding-box {

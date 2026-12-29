@@ -2606,6 +2606,7 @@ $lang['chapter_list'] = "Chapter List";
 $lang['chapter_name'] = "Chapter Name";
 $lang['chapter_no'] = "Chapter No";
 $lang['generate_question_paper'] = "Question Paper Builder";
+$lang['paper_evaluation'] = "Paper Evaluation";
 $lang['question_paper_generator'] = "AI Question Paper Generator";
 $lang['question_papers'] = "Question Papers";
 $lang['question_paper_list'] = "Question Paper List";

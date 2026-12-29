@@ -399,7 +399,7 @@ class Question_paper extends Admin_Controller
         }
 
         $current_session = $this->setting_model->getCurrentSession();
-        $this->db->select('students.id, students.admission_no, students.firstname, students.middlename, students.lastname, students.roll_no');
+        $this->db->select('DISTINCT students.id, students.admission_no, students.firstname, students.middlename, students.lastname, students.roll_no', false);
         $this->db->from('students');
         $this->db->join('student_session', 'student_session.student_id = students.id');
         $this->db->where('student_session.session_id', $current_session);
@@ -409,7 +409,32 @@ class Question_paper extends Admin_Controller
         }
         $this->db->where('students.is_active', 'yes');
         $this->db->order_by('students.firstname', 'ASC');
-        echo json_encode($this->db->get()->result_array());
+        $rows = $this->db->get()->result_array();
+
+        // Fallback 1: any section in the selected class for current session
+        if (empty($rows) && $section_id > 0) {
+            $this->db->select('DISTINCT students.id, students.admission_no, students.firstname, students.middlename, students.lastname, students.roll_no', false);
+            $this->db->from('students');
+            $this->db->join('student_session', 'student_session.student_id = students.id');
+            $this->db->where('student_session.session_id', $current_session);
+            $this->db->where('student_session.class_id', $class_id);
+            $this->db->where('students.is_active', 'yes');
+            $this->db->order_by('students.firstname', 'ASC');
+            $rows = $this->db->get()->result_array();
+        }
+
+        // Fallback 2: any session for the selected class (active students)
+        if (empty($rows)) {
+            $this->db->select('DISTINCT students.id, students.admission_no, students.firstname, students.middlename, students.lastname, students.roll_no', false);
+            $this->db->from('students');
+            $this->db->join('student_session', 'student_session.student_id = students.id');
+            $this->db->where('student_session.class_id', $class_id);
+            $this->db->where('students.is_active', 'yes');
+            $this->db->order_by('students.firstname', 'ASC');
+            $rows = $this->db->get()->result_array();
+        }
+
+        echo json_encode($rows);
     }
 
     public function evaluate_paper()
@@ -498,7 +523,6 @@ class Question_paper extends Admin_Controller
             'question_paper' => json_encode($qp_list),
             'answer_key' => json_encode($ak_list),
             'student_answer_sheet' => $cfile,
-            'answer_sheet' => $cfile,
             'student_id' => (string) $student_id,
             'student_name' => $student_name,
             'admission_no' => $student ? (string) $student->admission_no : '',
@@ -528,6 +552,7 @@ class Question_paper extends Admin_Controller
                     'student_name' => $student_name,
                     'paper_title' => $paper->title,
                     'answer_sheet_url' => base_url('uploads/answer_sheets/' . $safe_name),
+                    'answer_sheet_ext' => $ext,
                     'evaluation' => $decoded,
                 ));
                 return;
