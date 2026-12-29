@@ -238,7 +238,7 @@ $user_url      = $is_student_in ? site_url('user/user/dashboard') : site_url('si
         }
 
         .brand-logo {
-            max-height: 34px;
+            max-height: 25px;
             width: auto;
             object-fit: contain;
         }
