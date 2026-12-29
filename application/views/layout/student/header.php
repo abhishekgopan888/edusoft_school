@@ -105,7 +105,7 @@ $role            = $this->customlib->getUserRole();
     $this->load->view('layout/theme-color');
     ?>	 
 		
-        <link href="<?php echo base_url('backend/images/eduronex_ai_favicon.png?v=2'); ?>" rel="shortcut icon" type="image/png">
+        <link href="<?php echo base_url('backend/images/eduronex_ai_favicon.png?v=3'); ?>" rel="shortcut icon" type="image/png">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/bootstrap/css/bootstrap.min.css">
 
         <?php

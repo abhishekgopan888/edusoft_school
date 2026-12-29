@@ -6,7 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#8b5cf6" />
         <title>Login : <?php echo $name; ?></title>
-        <link href="<?php echo base_url('backend/images/eduronex_ai_favicon.png?v=2'); ?>" rel="shortcut icon" type="image/png">
+        <link href="<?php echo base_url('backend/images/eduronex_ai_favicon.png?v=3'); ?>" rel="shortcut icon" type="image/png">
         <!-- CSS -->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/usertemplate/assets/bootstrap/css/bootstrap.min.css">
